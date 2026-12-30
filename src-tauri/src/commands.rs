@@ -1,6 +1,6 @@
 use crate::db::Database;
 use crate::models::*;
-use crate::achievements::{award_xp_internal, add_watch_minutes, check_achievements_internal, calculate_level, xp_threshold_for_level, rank_name_for_level};
+use crate::achievements::{award_xp_once, add_watch_minutes, check_achievements_internal, calculate_level, xp_threshold_for_level, rank_name_for_level};
 use crate::sync::log;
 use tauri::State;
 use std::sync::Arc;
@@ -10,10 +10,13 @@ pub fn get_profile(db: State<'_, Arc<Database>>) -> Result<UserProfile, String> 
     let conn = db.conn.lock().map_err(|e| e.to_string())?;
     let (username, avatar_path, remote_id, xp, total_watch_minutes, created_at) = conn.query_row("SELECT username, avatar_path, remote_id, xp, total_watch_minutes, created_at FROM user_profile WHERE id = 1", [], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?, row.get(4)?, row.get(5)?))).map_err(|e| e.to_string())?;
     let level = calculate_level(xp);
-    let current_threshold = xp_threshold_for_level(level);
-    let next_threshold = xp_threshold_for_level(level + 1);
-    let xp_in_current_level = if level == 1 { xp } else { xp - current_threshold };
-    let xp_to_next_level = next_threshold - xp;
+    // calculate_level возвращает уровень, для которого xp < threshold(level).
+    // Значит текущий уровень начинается на threshold(level - 1), а следующий
+    // порог — это threshold(level) (а не level + 1).
+    let current_threshold = if level <= 1 { 0 } else { xp_threshold_for_level(level - 1) };
+    let next_threshold = xp_threshold_for_level(level);
+    let xp_in_current_level = (xp - current_threshold).max(0);
+    let xp_to_next_level = (next_threshold - xp).max(0);
     Ok(UserProfile { username, avatar_path, remote_id, level, xp, total_watch_minutes, created_at, xp_to_next_level, xp_in_current_level, rank_name: rank_name_for_level(level).to_string() })
 }
 
@@ -27,19 +30,77 @@ pub fn update_profile(db: State<'_, Arc<Database>>, username: Option<String>, av
 }
 
 #[tauri::command]
-pub fn award_xp(db: State<'_, Arc<Database>>, amount: i64) -> Result<i64, String> {
-    let conn = db.conn.lock().map_err(|e| e.to_string())?;
-    let result = award_xp_internal(&conn, amount);
+pub fn reset_all_data(db: State<'_, Arc<Database>>) -> Result<(), String> {
+    let mut guard = db.conn.lock().map_err(|e| e.to_string())?;
+    let conn = guard.transaction().map_err(|e| e.to_string())?;
+
+    // Пишем удаления в sync-log, иначе после очистки данные вернутся
+    // с другого устройства при следующей синхронизации.
+    record_all_user_data_deletions(&conn);
+
+    conn.execute_batch("DELETE FROM user_episodes; DELETE FROM episodes; DELETE FROM seasons; DELETE FROM user_showcase; DELETE FROM user_achievements; DELETE FROM user_ribbons; DELETE FROM watch_entries; DELETE FROM collection_items; DELETE FROM collections; DELETE FROM user_titles; DELETE FROM titles; DELETE FROM xp_events; UPDATE user_profile SET xp = 0, level = 1, total_watch_minutes = 0, avatar_path = NULL, updated_at = datetime('now') WHERE id = 1;").map_err(|e| e.to_string())?;
     let _ = log::record_profile(&conn);
-    result
+    conn.commit().map_err(|e| e.to_string())?;
+    Ok(())
 }
 
-#[tauri::command]
-pub fn reset_all_data(db: State<'_, Arc<Database>>) -> Result<(), String> {
-    let conn = db.conn.lock().map_err(|e| e.to_string())?;
-    conn.execute_batch("DELETE FROM user_episodes; DELETE FROM episodes; DELETE FROM seasons; DELETE FROM user_showcase; DELETE FROM user_achievements; DELETE FROM user_ribbons; DELETE FROM watch_entries; DELETE FROM collection_items; DELETE FROM collections; DELETE FROM user_titles; DELETE FROM titles; UPDATE user_profile SET xp = 0, level = 1, total_watch_minutes = 0, avatar_path = NULL, updated_at = datetime('now') WHERE id = 1;").map_err(|e| e.to_string())?;
-    let _ = log::record_profile(&conn);
-    Ok(())
+/// Записывает в sync-log удаление всех пользовательских сущностей.
+/// Нужно перед reset/import, чтобы очистка/замена библиотеки доехала
+/// до других устройств, а не только локально.
+pub(crate) fn record_all_user_data_deletions(conn: &rusqlite::Connection) {
+    let now: String = conn
+        .query_row("SELECT datetime('now')", [], |r| r.get(0))
+        .unwrap_or_default();
+
+    let user_title_keys: Vec<String> = conn
+        .prepare("SELECT t.type, t.tmdb_id FROM user_titles ut JOIN titles t ON t.id = ut.title_id WHERE t.tmdb_id IS NOT NULL")
+        .and_then(|mut stmt| {
+            let rows = stmt.query_map([], |r| Ok(format!("{}:{}", r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))?;
+            rows.collect::<Result<Vec<_>, _>>()
+        })
+        .unwrap_or_default();
+    for key in user_title_keys {
+        let _ = log::record_change(conn, "user_title", &key, "delete", None, &now);
+    }
+
+    let episode_keys: Vec<String> = conn
+        .prepare("SELECT t.type, t.tmdb_id, s.tmdb_season_number, e.tmdb_episode_number FROM user_episodes ue JOIN episodes e ON e.id = ue.episode_id JOIN seasons s ON s.id = e.season_id JOIN titles t ON t.id = s.title_id WHERE t.tmdb_id IS NOT NULL")
+        .and_then(|mut stmt| {
+            let rows = stmt.query_map([], |r| Ok(format!(
+                "{}:{}|{}|{}",
+                r.get::<_, String>(0)?,
+                r.get::<_, i64>(1)?,
+                r.get::<_, i64>(2)?,
+                r.get::<_, i64>(3)?,
+            )))?;
+            rows.collect::<Result<Vec<_>, _>>()
+        })
+        .unwrap_or_default();
+    for key in episode_keys {
+        let _ = log::record_change(conn, "user_episode", &key, "delete", None, &now);
+    }
+
+    let collection_uuids: Vec<String> = conn
+        .prepare("SELECT uuid FROM collections WHERE uuid IS NOT NULL")
+        .and_then(|mut stmt| {
+            let rows = stmt.query_map([], |r| r.get::<_, String>(0))?;
+            rows.collect::<Result<Vec<_>, _>>()
+        })
+        .unwrap_or_default();
+    for uuid in collection_uuids {
+        let _ = log::record_change(conn, "collection", &format!("collection:{}", uuid), "delete", None, &now);
+    }
+
+    let achievement_codes: Vec<String> = conn
+        .prepare("SELECT a.code FROM user_achievements ua JOIN achievements a ON a.id = ua.achievement_id")
+        .and_then(|mut stmt| {
+            let rows = stmt.query_map([], |r| r.get::<_, String>(0))?;
+            rows.collect::<Result<Vec<_>, _>>()
+        })
+        .unwrap_or_default();
+    for code in achievement_codes {
+        let _ = log::record_change(conn, "user_achievement", &format!("achievement:{}", code), "delete", None, &now);
+    }
 }
 
 #[tauri::command]
@@ -119,6 +180,11 @@ pub fn get_user_title_data(db: State<'_, Arc<Database>>, tmdb_id: i64, type_fiel
 
 #[tauri::command]
 pub fn update_rating(db: State<'_, Arc<Database>>, user_title_id: i64, rating: Option<f64>) -> Result<Vec<Achievement>, String> {
+    if let Some(r) = rating {
+        if !(0.5..=10.0).contains(&r) {
+            return Err("Rating must be between 0.5 and 10.0".to_string());
+        }
+    }
     let conn = db.conn.lock().map_err(|e| e.to_string())?;
     conn.execute("UPDATE user_titles SET rating = ?1, updated_at = datetime('now') WHERE id = ?2", rusqlite::params![rating, user_title_id]).map_err(|e| e.to_string())?;
     let _ = log::record_user_title(&conn, user_title_id);
@@ -128,8 +194,17 @@ pub fn update_rating(db: State<'_, Arc<Database>>, user_title_id: i64, rating: O
 
 #[tauri::command]
 pub fn add_to_library(db: State<'_, Arc<Database>>, payload: AddToLibraryPayload) -> Result<Vec<Achievement>, String> {
-    let conn = db.conn.lock().map_err(|e| e.to_string())?;
-    let existing: Option<i64> = conn.query_row("SELECT id FROM titles WHERE tmdb_id = ?1 AND type = ?2 AND title = ?3", rusqlite::params![payload.tmdb_id, payload.type_field, payload.title], |row| row.get(0)).ok();
+    let mut guard = db.conn.lock().map_err(|e| e.to_string())?;
+    let conn = guard.transaction().map_err(|e| e.to_string())?;
+
+    // Ищем только по стабильному внешнему ID и типу. Название зависит от
+    // локали, поэтому его нельзя включать в ключ поиска — иначе после смены
+    // языка в библиотеке появляются дубли одного и того же тайтла.
+    let existing: Option<i64> = conn.query_row(
+        "SELECT id FROM titles WHERE tmdb_id = ?1 AND type = ?2 ORDER BY id LIMIT 1",
+        rusqlite::params![payload.tmdb_id, payload.type_field],
+        |row| row.get(0),
+    ).ok();
 
     let cast_json = serde_json::to_string(&payload.cast_ids.clone().unwrap_or_default()).unwrap_or_else(|_| "[]".to_string());
     let dir_json = serde_json::to_string(&payload.director_ids.clone().unwrap_or_default()).unwrap_or_else(|_| "[]".to_string());
@@ -146,6 +221,29 @@ pub fn add_to_library(db: State<'_, Arc<Database>>, payload: AddToLibraryPayload
 
     let title_id = match existing {
         Some(id) => {
+            conn.execute(
+                "UPDATE titles SET
+                    title = ?1,
+                    original_title = COALESCE(?2, original_title),
+                    year = COALESCE(?3, year),
+                    poster_path = COALESCE(?4, poster_path),
+                    overview = COALESCE(?5, overview),
+                    imdb_rating = COALESCE(?6, imdb_rating),
+                    runtime = COALESCE(?7, runtime),
+                    language = COALESCE(?8, language)
+                 WHERE id = ?9",
+                rusqlite::params![
+                    payload.title,
+                    payload.original_title,
+                    payload.year,
+                    poster_path_clean,
+                    payload.overview,
+                    payload.imdb_rating,
+                    payload.runtime,
+                    payload.locale,
+                    id,
+                ],
+            ).map_err(|e| e.to_string())?;
             conn.execute("INSERT INTO title_metadata (title_id, cast_ids, director_ids, runtime, release_year, collection_id, producer_ids, production_company_ids, keyword_ids) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) ON CONFLICT(title_id) DO UPDATE SET cast_ids = excluded.cast_ids, director_ids = excluded.director_ids, runtime = excluded.runtime, release_year = excluded.release_year, collection_id = COALESCE(excluded.collection_id, title_metadata.collection_id), producer_ids = excluded.producer_ids, production_company_ids = excluded.production_company_ids, keyword_ids = excluded.keyword_ids", rusqlite::params![id, cast_json, dir_json, payload.runtime, payload.year, payload.collection_id, producer_json, company_json, keyword_json]).map_err(|e| e.to_string())?;
             id
         }
@@ -159,33 +257,48 @@ pub fn add_to_library(db: State<'_, Arc<Database>>, payload: AddToLibraryPayload
     };
 
     let already: Option<i64> = conn.query_row("SELECT id FROM user_titles WHERE title_id = ?1", [title_id], |row| row.get(0)).ok();
-    let mut xp_delta = 0; let mut minutes_delta = 0;
-    match payload.status.as_str() {
-        "watching" => xp_delta = 5,
-        "planned" => xp_delta = 1,
-        "completed" => { xp_delta = match payload.type_field.as_str() { "movie" => 15, "tv" => 40, "anime" => 25, _ => 15 }; if payload.type_field == "movie" { minutes_delta = payload.runtime.unwrap_or(0); } }
-        _ => {}
-    }
+    let completion_xp = match payload.type_field.as_str() { "movie" => 15, "tv" => 40, "anime" => 25, _ => 15 };
+    let minutes_delta = if payload.type_field == "movie" { payload.runtime.unwrap_or(0) } else { 0 };
 
     let user_title_id = if let Some(user_title_id) = already {
         let old_status: String = conn.query_row("SELECT status FROM user_titles WHERE id = ?1", [user_title_id], |row| row.get(0)).map_err(|e| e.to_string())?;
-        conn.execute("UPDATE user_titles SET status = ?1, updated_at = datetime('now') WHERE id = ?2", rusqlite::params![payload.status, user_title_id]).map_err(|e| e.to_string())?;
+        conn.execute(
+            "UPDATE user_titles SET
+                status = ?1,
+                started_at = CASE WHEN ?1 = 'watching' AND started_at IS NULL THEN datetime('now') ELSE started_at END,
+                completed_at = CASE WHEN ?1 = 'completed' THEN COALESCE(completed_at, datetime('now')) ELSE NULL END,
+                updated_at = datetime('now')
+             WHERE id = ?2",
+            rusqlite::params![payload.status, user_title_id],
+        ).map_err(|e| e.to_string())?;
         if old_status != "completed" && payload.status == "completed" {
-            award_xp_internal(&conn, xp_delta)?;
-            add_watch_minutes(&conn, minutes_delta)?;
-            conn.execute("INSERT INTO watch_entries (user_title_id, watched_at, is_rewatch) VALUES (?1, datetime('now'), 0)", [user_title_id]).map_err(|e| e.to_string())?;
-        } else if old_status != "completed" {
-            award_xp_internal(&conn, xp_delta)?;
-            add_watch_minutes(&conn, minutes_delta)?;
+            // XP и запись дневника выдаются один раз на этот user_title:
+            // цикл completed → watching → completed больше не накручивает очки.
+            let first_completion = award_xp_once(&conn, &format!("title_completed:{}", user_title_id), completion_xp)?;
+            if first_completion {
+                add_watch_minutes(&conn, minutes_delta)?;
+                conn.execute("INSERT INTO watch_entries (user_title_id, watched_at, is_rewatch) VALUES (?1, datetime('now'), 0)", [user_title_id]).map_err(|e| e.to_string())?;
+            }
         }
         user_title_id
     } else {
-        conn.execute("INSERT INTO user_titles (title_id, status) VALUES (?1, ?2)", rusqlite::params![title_id, payload.status]).map_err(|e| e.to_string())?;
+        conn.execute(
+            "INSERT INTO user_titles (title_id, status, started_at, completed_at)
+             VALUES (?1, ?2,
+                     CASE WHEN ?2 IN ('watching', 'completed') THEN datetime('now') ELSE NULL END,
+                     CASE WHEN ?2 = 'completed' THEN datetime('now') ELSE NULL END)",
+            rusqlite::params![title_id, payload.status],
+        ).map_err(|e| e.to_string())?;
         let new_id = conn.last_insert_rowid();
-        award_xp_internal(&conn, xp_delta)?;
-        add_watch_minutes(&conn, minutes_delta)?;
         if payload.status == "completed" {
+            award_xp_once(&conn, &format!("title_completed:{}", new_id), completion_xp)?;
+            add_watch_minutes(&conn, minutes_delta)?;
             conn.execute("INSERT INTO watch_entries (user_title_id, watched_at, is_rewatch) VALUES (?1, datetime('now'), 0)", [new_id]).map_err(|e| e.to_string())?;
+        } else {
+            let add_xp = match payload.status.as_str() { "watching" => 5, "planned" => 1, _ => 0 };
+            if add_xp > 0 {
+                award_xp_once(&conn, &format!("title_added:{}", new_id), add_xp)?;
+            }
         }
         new_id
     };
@@ -195,7 +308,9 @@ pub fn add_to_library(db: State<'_, Arc<Database>>, payload: AddToLibraryPayload
     let _ = log::record_user_title(&conn, user_title_id);
     let _ = log::record_profile(&conn);
 
-    check_achievements_internal(&conn)
+    let unlocked = check_achievements_internal(&conn)?;
+    conn.commit().map_err(|e| e.to_string())?;
+    Ok(unlocked)
 }
 
 #[tauri::command]
@@ -287,10 +402,6 @@ pub async fn refresh_titles_language(
     api_key: Option<String>,
     locale: String,
 ) -> Result<usize, String> {
-    if locale == "zh-CN" {
-        return Ok(0);
-    }
-
     let titles: Vec<(i64, i64, String)> = {
         let conn = db.conn.lock().map_err(|e| e.to_string())?;
         let mut stmt = conn.prepare("SELECT id, tmdb_id, type FROM titles WHERE tmdb_id IS NOT NULL AND type != 'anime'").map_err(|e| e.to_string())?;
@@ -325,6 +436,12 @@ pub async fn ensure_title_language(
     api_key: Option<String>,
     locale: String,
 ) -> Result<crate::tmdb::TitleDetails, String> {
+    // Аниме хранит MAL ID в titles.tmdb_id и НЕ живёт в TMDB. Если сюда
+    // случайно пришёл type=anime, запрос movie/{mal_id} перезаписал бы
+    // карточку аниме случайным фильмом.
+    if type_field == "anime" {
+        return Err("Anime pages must use /anime/<mal_id>".to_string());
+    }
     let details = crate::tmdb::get_title_details(tmdb_id, &type_field, api_key, &locale).await?;
 
     {
@@ -419,7 +536,9 @@ for (item, mal_id_opt) in items.into_iter().zip(mal_ids.into_iter()) {
             description: item.description,
             cover_url: item.cover_url,
             episodes: item.episodes,
-            average_score: item.average_score.map(|s| s / 10.0),
+            // Bangumi rating.score уже в шкале 0–10 (как и у Shikimori/AniList),
+            // делить его ещё раз на 10 нельзя.
+            average_score: item.average_score,
             format: item.format,
             year: item.year,
         });
@@ -435,66 +554,66 @@ pub async fn get_anime_details(
     mal_id: i64,
     locale: String,
 ) -> Result<crate::shikimori::ShikiAnimeDetails, String> {
-    let from_db: Option<crate::shikimori::ShikiAnimeDetails> = {
+    // Сначала читаем локальный кэш. Он нужен как fallback для оффлайна и
+    // как источник локализованного (например, китайского) названия.
+    let cached: Option<crate::shikimori::ShikiAnimeDetails> = {
         let conn = db.conn.lock().map_err(|e| e.to_string())?;
         conn.query_row(
             "SELECT title, original_title, overview, poster_path, episodes_total,
-                    anime_format, anime_status, studio, year
+                    anime_format, anime_status, studio, year, imdb_rating
              FROM titles WHERE tmdb_id = ?1 AND type = 'anime' LIMIT 1",
             [mal_id],
             |r| {
-                let title: String = r.get(0)?;
-                let original_title: Option<String> = r.get(1)?;
-                let overview: Option<String> = r.get(2)?;
-                let poster_path: Option<String> = r.get(3)?;
-                let episodes: Option<i64> = r.get(4)?;
-                let format: Option<String> = r.get(5)?;
-                let status: Option<String> = r.get(6)?;
-                let studio: Option<String> = r.get(7)?;
-                let year: Option<i64> = r.get(8)?;
-
-                let cover_url = poster_path.and_then(|p| {
-                    if p.starts_with("data:") {
-                        // мусор из старых версий — игнорируем, будет fallback ниже
-                        None
-                    } else if p.starts_with("//") {
-                        Some(format!("https:{}", p))
-                    } else if p.starts_with("http") {
-                        Some(p)
-                    } else {
-                        Some(format!("https://image.tmdb.org/t/p/w500{}", p))
-                    }
+                let poster: Option<String> = r.get(3)?;
+                let cover_url = poster.and_then(|p| {
+                    if p.starts_with("data:") { None }
+                    else if p.starts_with("//") { Some(format!("https:{}", p)) }
+                    else if p.starts_with("http") { Some(p) }
+                    else { Some(format!("https://image.tmdb.org/t/p/w500{}", p)) }
                 });
-
                 Ok(crate::shikimori::ShikiAnimeDetails {
                     mal_id,
-                    title,
-                    title_original: original_title,
-                    description: overview,
+                    title: r.get(0)?,
+                    title_original: r.get(1)?,
+                    description: r.get(2)?,
                     cover_url,
-                    episodes,
+                    episodes: r.get(4)?,
                     duration: None,
-                    average_score: None,
-                    format,
-                    status,
+                    average_score: r.get(9)?,
+                    format: r.get(5)?,
+                    status: r.get(6)?,
                     genres: vec![],
-                    studio,
-                    year,
+                    studio: r.get(7)?,
+                    year: r.get(8)?,
                 })
             },
         ).ok()
     };
 
-    // Из БД — только если постер адекватный
-    if let Some(details) = from_db {
-        if details.cover_url.is_some() {
-            return Ok(details);
+    // Всегда пытаемся получить свежие данные: в БД нет жанров/длительности,
+    // а кэш не знает о смене языка. При ошибке сети/API возвращаем кэш.
+    let mut details = match crate::shikimori::get_anime_details(mal_id, &locale).await {
+        Ok(mut fresh) => {
+            if locale == "zh-CN" {
+                if let Some(c) = &cached {
+                    // Для китайской локали поиск идёт через Bangumi — сохраняем
+                    // китайское название/описание, а оценку/жанры берём свежие.
+                    fresh.title = c.title.clone();
+                    if c.title_original.is_some() { fresh.title_original = c.title_original.clone(); }
+                    if c.description.is_some() { fresh.description = c.description.clone(); }
+                    if fresh.average_score.is_none() { fresh.average_score = c.average_score; }
+                }
+            }
+            fresh
         }
-    }
+        Err(e) => {
+            if let Some(c) = cached {
+                return Ok(c);
+            }
+            return Err(e);
+        }
+    };
 
-    let mut details = crate::shikimori::get_anime_details(mal_id, &locale).await?;
-
-    // Нормализуем protocol-relative URL
     if let Some(c) = &details.cover_url {
         if c.starts_with("//") {
             details.cover_url = Some(format!("https:{}", c));
@@ -503,7 +622,9 @@ pub async fn get_anime_details(
 
     if locale != "ru" {
         if let Some(en_desc) = crate::anilist::get_description_by_mal_id(mal_id).await {
-            details.description = Some(en_desc);
+            if locale != "zh-CN" {
+                details.description = Some(en_desc);
+            }
         }
     }
 
@@ -517,7 +638,8 @@ pub async fn add_anime_to_library(
 ) -> Result<Vec<Achievement>, String> {
     let mal_id = payload.mal_id.ok_or_else(|| "mal_id обязателен".to_string())?;
 
-    let conn = db.conn.lock().map_err(|e| e.to_string())?;
+    let mut guard = db.conn.lock().map_err(|e| e.to_string())?;
+    let conn = guard.transaction().map_err(|e| e.to_string())?;
 
     let existing: Option<i64> = conn.query_row(
         "SELECT id FROM titles WHERE tmdb_id = ?1 AND type = 'anime'",
@@ -532,21 +654,49 @@ pub async fn add_anime_to_library(
     });
 
     let title_id = match existing {
-        Some(id) => id,
-        None => {
+        Some(id) => {
             conn.execute(
-                "INSERT INTO titles (anilist_id, tmdb_id, type, title, overview, poster_path, episodes_total, anime_format, anime_status, studio, year)
-                 VALUES (?1, ?1, 'anime', ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+                "UPDATE titles SET
+                    title = COALESCE(NULLIF(?1, ''), title),
+                    original_title = COALESCE(?2, original_title),
+                    overview = COALESCE(?3, overview),
+                    poster_path = COALESCE(?4, poster_path),
+                    episodes_total = COALESCE(?5, episodes_total),
+                    anime_format = COALESCE(?6, anime_format),
+                    studio = COALESCE(?7, studio),
+                    year = COALESCE(?8, year),
+                    imdb_rating = COALESCE(?9, imdb_rating)
+                 WHERE id = ?10",
                 rusqlite::params![
-                    mal_id,
                     payload.title,
+                    payload.title_original,
                     payload.description,
                     cover_clean,
                     payload.episodes,
                     payload.format,
-                    payload.status,
                     payload.studio,
-                    payload.year
+                    payload.year,
+                    payload.average_score,
+                    id,
+                ],
+            ).map_err(|e| e.to_string())?;
+            id
+        }
+        None => {
+            conn.execute(
+                "INSERT INTO titles (tmdb_id, type, title, original_title, overview, poster_path, episodes_total, anime_format, studio, year, imdb_rating)
+                 VALUES (?1, 'anime', ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+                rusqlite::params![
+                    mal_id,
+                    payload.title,
+                    payload.title_original,
+                    payload.description,
+                    cover_clean,
+                    payload.episodes,
+                    payload.format,
+                    payload.studio,
+                    payload.year,
+                    payload.average_score,
                 ]
             ).map_err(|e| e.to_string())?;
             conn.last_insert_rowid()
@@ -554,13 +704,6 @@ pub async fn add_anime_to_library(
     };
 
     let already: Option<i64> = conn.query_row("SELECT id FROM user_titles WHERE title_id = ?1", [title_id], |r| r.get(0)).ok();
-
-    let xp_delta = match payload.status.as_str() {
-        "watching" => 5,
-        "planned" => 1,
-        "completed" => 25,
-        _ => 0,
-    };
 
     let total_from_db: Option<i64> = conn.query_row(
         "SELECT episodes_total FROM titles WHERE id = ?1", [title_id], |r| r.get(0)
@@ -580,17 +723,25 @@ pub async fn add_anime_to_library(
 
     if already.is_none() {
         conn.execute(
-            "INSERT INTO user_titles (title_id, status, anime_episodes_watched) VALUES (?1, ?2, ?3)",
+            "INSERT INTO user_titles (title_id, status, anime_episodes_watched, started_at, completed_at)
+             VALUES (?1, ?2, ?3,
+                     CASE WHEN ?2 IN ('watching', 'completed') THEN datetime('now') ELSE NULL END,
+                     CASE WHEN ?2 = 'completed' THEN datetime('now') ELSE NULL END)",
             rusqlite::params![title_id, payload.status, watched]
         ).map_err(|e| e.to_string())?;
         let new_id = conn.last_insert_rowid();
-        award_xp_internal(&conn, xp_delta)?;
-        add_watch_minutes(&conn, anime_minutes)?;
         if payload.status == "completed" {
+            award_xp_once(&conn, &format!("title_completed:{}", new_id), 25)?;
+            add_watch_minutes(&conn, anime_minutes)?;
             conn.execute(
                 "INSERT INTO watch_entries (user_title_id, watched_at, is_rewatch) VALUES (?1, datetime('now'), 0)",
                 [new_id]
             ).map_err(|e| e.to_string())?;
+        } else {
+            let add_xp = match payload.status.as_str() { "watching" => 5, "planned" => 1, _ => 0 };
+            if add_xp > 0 {
+                award_xp_once(&conn, &format!("title_added:{}", new_id), add_xp)?;
+            }
         }
     } else {
         let user_title_id = already.unwrap();
@@ -599,14 +750,16 @@ pub async fn add_anime_to_library(
             "UPDATE user_titles
              SET status = ?1,
                  anime_episodes_watched = CASE WHEN ?2 > anime_episodes_watched THEN ?2 ELSE anime_episodes_watched END,
+                 started_at = CASE WHEN ?1 = 'watching' AND started_at IS NULL THEN datetime('now') ELSE started_at END,
+                 completed_at = CASE WHEN ?1 = 'completed' THEN COALESCE(completed_at, datetime('now')) ELSE NULL END,
                  updated_at = datetime('now')
              WHERE title_id = ?3",
             rusqlite::params![payload.status, watched, title_id]
         ).map_err(|e| e.to_string())?;
-        if old_status != "completed" {
-            award_xp_internal(&conn, xp_delta)?;
-            add_watch_minutes(&conn, anime_minutes)?;
-            if payload.status == "completed" {
+        if old_status != "completed" && payload.status == "completed" {
+            let first_completion = award_xp_once(&conn, &format!("title_completed:{}", user_title_id), 25)?;
+            if first_completion {
+                add_watch_minutes(&conn, anime_minutes)?;
                 conn.execute(
                     "INSERT INTO watch_entries (user_title_id, watched_at, is_rewatch) VALUES (?1, datetime('now'), 0)",
                     [user_title_id]
@@ -625,7 +778,9 @@ pub async fn add_anime_to_library(
     }
     let _ = log::record_profile(&conn);
 
-    check_achievements_internal(&conn)
+    let unlocked = check_achievements_internal(&conn)?;
+    conn.commit().map_err(|e| e.to_string())?;
+    Ok(unlocked)
 }
 
 #[tauri::command]
@@ -648,7 +803,8 @@ pub fn update_anime_progress(
     mal_id: i64,
     watched: i64,
 ) -> Result<Vec<Achievement>, String> {
-    let conn = db.conn.lock().map_err(|e| e.to_string())?;
+    let mut guard = db.conn.lock().map_err(|e| e.to_string())?;
+    let conn = guard.transaction().map_err(|e| e.to_string())?;
 
     let (title_id, episodes_total): (i64, Option<i64>) = conn.query_row(
         "SELECT id, episodes_total FROM titles WHERE tmdb_id = ?1 AND type = 'anime' LIMIT 1",
@@ -669,299 +825,91 @@ pub fn update_anime_progress(
         ).map_err(|e| e.to_string())?;
     }
 
+    // Валидация на бэкенде: нельзя уйти в минус или за пределы известного
+    // числа серий, даже если фронтенд прислал такое значение.
+    let mut watched = watched.max(0);
+    if let Some(total) = episodes_total {
+        if total > 0 {
+            watched = watched.min(total);
+        }
+    }
+
+    let user_title_id: i64 = conn.query_row(
+        "SELECT id FROM user_titles WHERE title_id = ?1",
+        [title_id],
+        |r| r.get(0),
+    ).map_err(|e| e.to_string())?;
+    let old_status: String = conn.query_row(
+        "SELECT status FROM user_titles WHERE id = ?1",
+        [user_title_id],
+        |r| r.get(0),
+    ).map_err(|e| e.to_string())?;
+
     let new_eps = (watched - old_watched).max(0);
-    let xp_delta = new_eps * 2;
+
+    // XP начисляется один раз за каждую конкретную серию, а не за каждую
+    // разницу old → new. Снял и снова поставил серию — награды не будет.
+    if new_eps > 0 {
+        for episode_no in (old_watched + 1)..=watched {
+            let key = format!("anime_episode:{}:{}", mal_id, episode_no);
+            if award_xp_once(&conn, &key, 2)? {
+                add_watch_minutes(&conn, 24)?;
+            }
+        }
+    }
 
     conn.execute(
-        "UPDATE user_titles SET anime_episodes_watched = ?1, updated_at = datetime('now') WHERE title_id = ?2",
-        rusqlite::params![watched, title_id]
+        "UPDATE user_titles SET anime_episodes_watched = ?1,
+            started_at = CASE WHEN started_at IS NULL AND ?1 > 0 THEN datetime('now') ELSE started_at END,
+            updated_at = datetime('now')
+         WHERE id = ?2",
+        rusqlite::params![watched, user_title_id]
     ).map_err(|e| e.to_string())?;
 
     let mut completed_now = false;
     if let Some(total) = episodes_total {
         if total > 0 && watched >= total {
-            let old_status: String = conn.query_row("SELECT status FROM user_titles WHERE title_id = ?1", [title_id], |r| r.get(0)).unwrap_or_else(|_| "planned".to_string());
             if old_status != "completed" {
                 completed_now = true;
             }
             conn.execute(
-                "UPDATE user_titles SET status = 'completed' WHERE title_id = ?1",
-                [title_id]
+                "UPDATE user_titles SET status = 'completed',
+                    completed_at = COALESCE(completed_at, datetime('now')),
+                    updated_at = datetime('now')
+                 WHERE id = ?1",
+                [user_title_id]
             ).map_err(|e| e.to_string())?;
-        } else if watched > 0 {
+        } else {
+            let status = if watched > 0 { "watching" } else { "planned" };
             conn.execute(
-                "UPDATE user_titles SET status = 'watching' WHERE title_id = ?1",
-                [title_id]
+                "UPDATE user_titles SET status = ?1, completed_at = NULL, updated_at = datetime('now') WHERE id = ?2",
+                rusqlite::params![status, user_title_id]
             ).map_err(|e| e.to_string())?;
         }
     }
 
-    if xp_delta > 0 {
-        crate::achievements::award_xp_internal(&conn, xp_delta)?;
-    }
     if completed_now {
-        crate::achievements::award_xp_internal(&conn, 25)?;
+        award_xp_once(&conn, &format!("title_completed:{}", user_title_id), 25)?;
     }
 
-    let _ = log::record_user_title(&conn, title_id);
+    let _ = log::record_user_title(&conn, user_title_id);
     let _ = log::record_profile(&conn);
 
-    check_achievements_internal(&conn)
+    let unlocked = check_achievements_internal(&conn)?;
+    conn.commit().map_err(|e| e.to_string())?;
+    Ok(unlocked)
 }
-
-use serde_json::{json, Value};
 
 #[tauri::command]
 pub fn export_data(db: State<'_, Arc<Database>>) -> Result<String, String> {
     let conn = db.conn.lock().map_err(|e| e.to_string())?;
-
-    let mut data = serde_json::Map::new();
-
-    let profile: Value = conn.query_row(
-        "SELECT username, level, xp, total_watch_minutes, created_at FROM user_profile WHERE id = 1",
-        [],
-        |r| Ok(json!({
-            "username": r.get::<_, String>(0)?,
-            "level": r.get::<_, i64>(1)?,
-            "xp": r.get::<_, i64>(2)?,
-            "total_watch_minutes": r.get::<_, i64>(3)?,
-            "created_at": r.get::<_, String>(4)?,
-        }))
-    ).map_err(|e| e.to_string())?;
-    data.insert("profile".to_string(), profile);
-
-    let mut stmt = conn.prepare(
-        "SELECT t.tmdb_id, t.anilist_id, t.type, t.title, t.original_title, t.year, t.poster_path,
-                t.overview, t.imdb_rating, t.runtime, t.language, t.episodes_total, t.anime_format,
-                t.anime_status, t.studio, ut.status, ut.rating, ut.anime_episodes_watched, ut.added_at
-         FROM titles t JOIN user_titles ut ON ut.title_id = t.id"
-    ).map_err(|e| e.to_string())?;
-    let titles: Vec<Value> = stmt.query_map([], |r| Ok(json!({
-        "tmdb_id": r.get::<_, Option<i64>>(0)?,
-        "anilist_id": r.get::<_, Option<i64>>(1)?,
-        "type": r.get::<_, String>(2)?,
-        "title": r.get::<_, String>(3)?,
-        "original_title": r.get::<_, Option<String>>(4)?,
-        "year": r.get::<_, Option<i64>>(5)?,
-        "poster_path": r.get::<_, Option<String>>(6)?,
-        "overview": r.get::<_, Option<String>>(7)?,
-        "imdb_rating": r.get::<_, Option<f64>>(8)?,
-        "runtime": r.get::<_, Option<i64>>(9)?,
-        "language": r.get::<_, Option<String>>(10)?,
-        "episodes_total": r.get::<_, Option<i64>>(11)?,
-        "anime_format": r.get::<_, Option<String>>(12)?,
-        "anime_status": r.get::<_, Option<String>>(13)?,
-        "studio": r.get::<_, Option<String>>(14)?,
-        "status": r.get::<_, String>(15)?,
-        "rating": r.get::<_, Option<f64>>(16)?,
-        "anime_episodes_watched": r.get::<_, i64>(17)?,
-        "added_at": r.get::<_, String>(18)?,
-    }))).map_err(|e| e.to_string())?.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
-    data.insert("titles".to_string(), json!(titles));
-
-    let mut stmt = conn.prepare(
-        "SELECT a.code, ua.unlocked_at FROM user_achievements ua JOIN achievements a ON a.id = ua.achievement_id"
-    ).map_err(|e| e.to_string())?;
-    let achievements: Vec<Value> = stmt.query_map([], |r| Ok(json!({
-        "code": r.get::<_, String>(0)?,
-        "unlocked_at": r.get::<_, String>(1)?,
-    }))).map_err(|e| e.to_string())?.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
-    data.insert("achievements".to_string(), json!(achievements));
-
-    let mut stmt = conn.prepare(
-        "SELECT we.watched_at, we.rating, we.notes, we.is_rewatch, t.tmdb_id
-         FROM watch_entries we
-         JOIN user_titles ut ON ut.id = we.user_title_id
-         JOIN titles t ON t.id = ut.title_id"
-    ).map_err(|e| e.to_string())?;
-    let diary: Vec<Value> = stmt.query_map([], |r| Ok(json!({
-        "watched_at": r.get::<_, String>(0)?,
-        "rating": r.get::<_, Option<f64>>(1)?,
-        "notes": r.get::<_, Option<String>>(2)?,
-        "is_rewatch": r.get::<_, i64>(3)? != 0,
-        "tmdb_id": r.get::<_, Option<i64>>(4)?,
-    }))).map_err(|e| e.to_string())?.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
-    data.insert("diary".to_string(), json!(diary));
-
-    let mut stmt = conn.prepare("SELECT id, name, description FROM collections").map_err(|e| e.to_string())?;
-    let collections_raw: Vec<(i64, String, Option<String>)> = stmt.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
-        .map_err(|e| e.to_string())?.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
-
-    let mut collections: Vec<Value> = Vec::new();
-    for (id, name, desc) in collections_raw {
-        let mut stmt = conn.prepare(
-            "SELECT t.tmdb_id FROM collection_items ci
-             JOIN user_titles ut ON ut.id = ci.user_title_id
-             JOIN titles t ON t.id = ut.title_id
-             WHERE ci.collection_id = ?1"
-        ).map_err(|e| e.to_string())?;
-        let tmdb_ids: Vec<i64> = stmt.query_map([id], |r| r.get::<_, Option<i64>>(0))
-            .map_err(|e| e.to_string())?
-            .filter_map(|r| r.ok().flatten())
-            .collect();
-        collections.push(json!({
-            "name": name,
-            "description": desc,
-            "tmdb_ids": tmdb_ids,
-        }));
-    }
-    data.insert("collections".to_string(), json!(collections));
-
-    let json_str = serde_json::to_string_pretty(&data).map_err(|e| e.to_string())?;
-    Ok(json_str)
+    crate::backup::export_data(&conn)
 }
 
 #[tauri::command]
 pub fn import_data(db: State<'_, Arc<Database>>, json_str: String) -> Result<(), String> {
-    let data: Value = serde_json::from_str(&json_str).map_err(|e| format!("Invalid JSON: {}", e))?;
-
     let conn = db.conn.lock().map_err(|e| e.to_string())?;
-
-    conn.execute_batch(
-        "DELETE FROM user_episodes;
-         DELETE FROM episodes;
-         DELETE FROM seasons;
-         DELETE FROM user_showcase;
-         DELETE FROM user_achievements;
-         DELETE FROM user_ribbons;
-         DELETE FROM watch_entries;
-         DELETE FROM collection_items;
-         DELETE FROM collections;
-         DELETE FROM user_titles;
-         DELETE FROM titles;
-         UPDATE user_profile SET xp = 0, level = 1, total_watch_minutes = 0 WHERE id = 1;"
-    ).map_err(|e| e.to_string())?;
-
-    if let Some(profile) = data.get("profile") {
-        conn.execute(
-            "UPDATE user_profile SET username = ?1, xp = ?2, level = ?3, total_watch_minutes = ?4 WHERE id = 1",
-            rusqlite::params![
-                profile.get("username").and_then(|v| v.as_str()).unwrap_or("Киноман"),
-                profile.get("xp").and_then(|v| v.as_i64()).unwrap_or(0),
-                profile.get("level").and_then(|v| v.as_i64()).unwrap_or(1),
-                profile.get("total_watch_minutes").and_then(|v| v.as_i64()).unwrap_or(0),
-            ]
-        ).map_err(|e| e.to_string())?;
-    }
-
-    let mut title_map: std::collections::HashMap<i64, i64> = std::collections::HashMap::new();
-    if let Some(titles) = data.get("titles").and_then(|v| v.as_array()) {
-        for t in titles {
-            let tmdb_id = t.get("tmdb_id").and_then(|v| v.as_i64());
-            if tmdb_id.is_none() { continue; }
-            let tmdb_id = tmdb_id.unwrap();
-
-            let existing: Option<i64> = conn.query_row(
-                "SELECT id FROM titles WHERE tmdb_id = ?1 AND type = ?2",
-                rusqlite::params![tmdb_id, t.get("type").and_then(|v| v.as_str()).unwrap_or("movie")],
-                |r| r.get(0)
-            ).ok();
-
-            let title_id = match existing {
-                Some(id) => id,
-                None => {
-                    conn.execute(
-                        "INSERT INTO titles (tmdb_id, anilist_id, type, title, original_title, year, poster_path, overview, imdb_rating, runtime, language, episodes_total, anime_format, anime_status, studio)
-                         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)",
-                        rusqlite::params![
-                            tmdb_id,
-                            t.get("anilist_id").and_then(|v| v.as_i64()),
-                            t.get("type").and_then(|v| v.as_str()).unwrap_or("movie"),
-                            t.get("title").and_then(|v| v.as_str()).unwrap_or("Unknown"),
-                            t.get("original_title").and_then(|v| v.as_str()),
-                            t.get("year").and_then(|v| v.as_i64()),
-                            t.get("poster_path").and_then(|v| v.as_str()),
-                            t.get("overview").and_then(|v| v.as_str()),
-                            t.get("imdb_rating").and_then(|v| v.as_f64()),
-                            t.get("runtime").and_then(|v| v.as_i64()),
-                            t.get("language").and_then(|v| v.as_str()),
-                            t.get("episodes_total").and_then(|v| v.as_i64()),
-                            t.get("anime_format").and_then(|v| v.as_str()),
-                            t.get("anime_status").and_then(|v| v.as_str()),
-                            t.get("studio").and_then(|v| v.as_str()),
-                        ]
-                    ).map_err(|e| e.to_string())?;
-                    conn.last_insert_rowid()
-                }
-            };
-            title_map.insert(tmdb_id, title_id);
-
-            conn.execute(
-                "INSERT INTO user_titles (title_id, status, rating, anime_episodes_watched, added_at)
-                 VALUES (?1, ?2, ?3, ?4, ?5)",
-                rusqlite::params![
-                    title_id,
-                    t.get("status").and_then(|v| v.as_str()).unwrap_or("planned"),
-                    t.get("rating").and_then(|v| v.as_f64()),
-                    t.get("anime_episodes_watched").and_then(|v| v.as_i64()).unwrap_or(0),
-                    t.get("added_at").and_then(|v| v.as_str()).unwrap_or("2026-01-01 00:00:00"),
-                ]
-            ).map_err(|e| e.to_string())?;
-        }
-    }
-
-    if let Some(achievements) = data.get("achievements").and_then(|v| v.as_array()) {
-        for a in achievements {
-            if let Some(code) = a.get("code").and_then(|v| v.as_str()) {
-                if let Ok(ach_id) = conn.query_row("SELECT id FROM achievements WHERE code = ?1", [code], |r| r.get::<_, i64>(0)) {
-                    conn.execute(
-                        "INSERT OR IGNORE INTO user_achievements (achievement_id, unlocked_at) VALUES (?1, ?2)",
-                        rusqlite::params![ach_id, a.get("unlocked_at").and_then(|v| v.as_str()).unwrap_or("2026-01-01 00:00:00")]
-                    ).map_err(|e| e.to_string())?;
-                }
-            }
-        }
-    }
-
-    if let Some(diary) = data.get("diary").and_then(|v| v.as_array()) {
-        for d in diary {
-            if let Some(tmdb_id) = d.get("tmdb_id").and_then(|v| v.as_i64()) {
-                if let Some(&title_id) = title_map.get(&tmdb_id) {
-                    let ut_id: Option<i64> = conn.query_row("SELECT id FROM user_titles WHERE title_id = ?1", [title_id], |r| r.get(0)).ok();
-                    if let Some(ut_id) = ut_id {
-                        conn.execute(
-                            "INSERT INTO watch_entries (user_title_id, watched_at, rating, notes, is_rewatch) VALUES (?1, ?2, ?3, ?4, ?5)",
-                            rusqlite::params![
-                                ut_id,
-                                d.get("watched_at").and_then(|v| v.as_str()).unwrap_or("2026-01-01 00:00:00"),
-                                d.get("rating").and_then(|v| v.as_f64()),
-                                d.get("notes").and_then(|v| v.as_str()),
-                                d.get("is_rewatch").and_then(|v| v.as_bool()).unwrap_or(false) as i64,
-                            ]
-                        ).map_err(|e| e.to_string())?;
-                    }
-                }
-            }
-        }
-    }
-
-    if let Some(collections) = data.get("collections").and_then(|v| v.as_array()) {
-        for c in collections {
-            if let Some(name) = c.get("name").and_then(|v| v.as_str()) {
-                conn.execute(
-                    "INSERT INTO collections (uuid, name, description) VALUES (lower(hex(randomblob(16))), ?1, ?2)",
-                    rusqlite::params![name, c.get("description").and_then(|v| v.as_str())]
-                ).map_err(|e| e.to_string())?;
-                let coll_id = conn.last_insert_rowid();
-                if let Some(tmdb_ids) = c.get("tmdb_ids").and_then(|v| v.as_array()) {
-                    for tmdb_val in tmdb_ids {
-                        if let Some(tmdb_id) = tmdb_val.as_i64() {
-                            if let Some(&title_id) = title_map.get(&tmdb_id) {
-                                if let Ok(ut_id) = conn.query_row("SELECT id FROM user_titles WHERE title_id = ?1", [title_id], |r| r.get::<_, i64>(0)) {
-                                    conn.execute(
-                                        "INSERT OR IGNORE INTO collection_items (collection_id, user_title_id) VALUES (?1, ?2)",
-                                        rusqlite::params![coll_id, ut_id]
-                                    ).map_err(|e| e.to_string())?;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    Ok(())
+    crate::backup::import_data(&conn, &json_str)
 }
 
 #[tauri::command]
@@ -1049,8 +997,8 @@ pub fn get_stats(db: State<'_, Arc<Database>>) -> Result<crate::models::StatsFul
     }).map_err(|e| e.to_string())?.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
 
     let mut stmt = conn.prepare(
-        "SELECT CAST(rating AS INTEGER) AS r, COUNT(*) FROM user_titles
-         WHERE rating IS NOT NULL
+        "SELECT CASE WHEN rating >= 10.0 THEN 9 ELSE CAST(rating AS INTEGER) END AS r, COUNT(*)
+         FROM user_titles WHERE rating IS NOT NULL
          GROUP BY r ORDER BY r ASC"
     ).map_err(|e| e.to_string())?;
     let mut rating_map: std::collections::HashMap<i64, i64> = std::collections::HashMap::new();
@@ -1064,7 +1012,7 @@ pub fn get_stats(db: State<'_, Arc<Database>>) -> Result<crate::models::StatsFul
     }).collect();
 
     let mut stmt = conn.prepare(
-        "SELECT strftime('%Y-%m', watched_at) AS m, COUNT(*) FROM watch_entries
+        "SELECT strftime('%Y-%m', watched_at, 'localtime') AS m, COUNT(*) FROM watch_entries
          WHERE watched_at IS NOT NULL
          GROUP BY m ORDER BY m ASC"
     ).map_err(|e| e.to_string())?;
@@ -1123,7 +1071,7 @@ pub fn get_stats(db: State<'_, Arc<Database>>) -> Result<crate::models::StatsFul
     }).map_err(|e| e.to_string())?.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
 
     let mut stmt = conn.prepare(
-        "SELECT strftime('%w', watched_at) AS w, COUNT(*) FROM watch_entries
+        "SELECT strftime('%w', watched_at, 'localtime') AS w, COUNT(*) FROM watch_entries
          WHERE watched_at IS NOT NULL
          GROUP BY w ORDER BY w ASC"
     ).map_err(|e| e.to_string())?;

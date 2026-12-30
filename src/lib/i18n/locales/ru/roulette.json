@@ -31,5 +31,15 @@
   "source_shikimori": "Shikimori",
   "source_bangumi": "Bangumi",
   "minutes_short": "мин",
-  "episodes_short": "сер."
+  "episodes_short": "сер.",
+  "hours_short": "ч",
+  "spin_hint": "Жми — судьба решит",
+  "winner": "Победитель",
+  "result_title": "Выбор вечера",
+  "tabs_label": "Тип медиа",
+  "checking_library": "Проверяем библиотеку...",
+  "history_clear": "Очистить",
+  "history_clear_label": "Очистить историю",
+  "error_empty": "Не удалось загрузить тайтлы. Попробуйте ещё раз.",
+  "error_no_id": "Нет ID для добавления (ни tmdb_id, ни mal_id)"
 }

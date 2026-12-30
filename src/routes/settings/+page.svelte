@@ -21,6 +21,9 @@
   let backupMsg = $state('');
   let clearingCache = $state(false);
   let cacheMsg = $state('');
+  let changingLocale = $state(false);
+  let resetError = $state('');
+  let backupError = $state('');
 
   let tmdbKey = $state(settings.tmdbKey);
 
@@ -217,6 +220,7 @@
 
   async function confirmReset() {
     resetting = true;
+    resetError = '';
     try {
       await invoke('reset_all_data');
       window.dispatchEvent(new CustomEvent('35mm-data-changed'));
@@ -224,6 +228,7 @@
       alert($t('settings.reset_success'));
     } catch (e) {
       console.error(e);
+      resetError = String(e);
     } finally {
       resetting = false;
     }
@@ -284,6 +289,7 @@
   async function exportData() {
     exporting = true;
     backupMsg = '';
+    backupError = '';
     try {
       const json = await invoke<string>('export_data');
       const path = await save({
@@ -295,7 +301,7 @@
         backupMsg = $t('settings.export_done');
       }
     } catch (e) {
-      backupMsg = $t('settings.export_error', { values: { error: String(e) } });
+      backupError = $t('settings.export_error', { values: { error: String(e) } });
     } finally {
       exporting = false;
     }
@@ -305,6 +311,7 @@
     if (!confirm($t('settings.import_confirm'))) return;
     importing = true;
     backupMsg = '';
+    backupError = '';
     try {
       const path = await open({ multiple: false, filters: [{ name: 'JSON', extensions: ['json'] }] });
       if (!path) { importing = false; return; }
@@ -313,17 +320,28 @@
       window.dispatchEvent(new CustomEvent('35mm-data-changed'));
       backupMsg = $t('settings.import_done');
     } catch (e) {
-      backupMsg = $t('settings.import_error', { values: { error: String(e) } });
+      backupError = $t('settings.import_error', { values: { error: String(e) } });
     } finally {
       importing = false;
     }
   }
 
-  function setLocale(l: string) {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('35mm-locale', l);
-      window.location.reload();
+  async function setLocale(l: 'ru' | 'en' | 'zh-CN') {
+    if (changingLocale || l === $locale) return;
+    changingLocale = true;
+    locale.set(l);
+    localStorage.setItem('35mm-locale', l);
+    try {
+      // Как и в верхней панели: обновляем названия в БД, затем перезагружаем
+      // страницу, чтобы библиотека сразу показала новый язык.
+      await invoke('refresh_titles_language', {
+        apiKey: settings.tmdbKey || null,
+        locale: l,
+      });
+    } catch (e) {
+      console.error('Failed to refresh titles:', e);
     }
+    window.location.reload();
   }
 </script>
 
@@ -338,9 +356,9 @@
       <div>
         <label class="block text-sm text-zinc-400 mb-2">{$t('settings.language')}</label>
         <div class="grid grid-cols-3 gap-2">
-          <button onclick={() => setLocale('ru')} class="px-3 py-2.5 rounded-lg text-sm transition-all active:scale-[0.98] {$locale === 'ru' ? 'bg-gradient-to-b from-gold to-gold-dark text-ink font-medium' : 'bg-ink-light border border-border text-zinc-300 hover:border-gold/50'}">RU</button>
-          <button onclick={() => setLocale('en')} class="px-3 py-2.5 rounded-lg text-sm transition-all active:scale-[0.98] {$locale === 'en' ? 'bg-gradient-to-b from-gold to-gold-dark text-ink font-medium' : 'bg-ink-light border border-border text-zinc-300 hover:border-gold/50'}">EN</button>
-          <button onclick={() => setLocale('zh-CN')} class="px-3 py-2.5 rounded-lg text-sm transition-all active:scale-[0.98] {$locale === 'zh-CN' ? 'bg-gradient-to-b from-gold to-gold-dark text-ink font-medium' : 'bg-ink-light border border-border text-zinc-300 hover:border-gold/50'}">中文</button>
+          <button onclick={() => setLocale('ru')} disabled={changingLocale} class="px-3 py-2.5 rounded-lg text-sm transition-all active:scale-[0.98] disabled:opacity-50 {$locale === 'ru' ? 'bg-gradient-to-b from-gold to-gold-dark text-ink font-medium' : 'bg-ink-light border border-border text-zinc-300 hover:border-gold/50'}">RU</button>
+          <button onclick={() => setLocale('en')} disabled={changingLocale} class="px-3 py-2.5 rounded-lg text-sm transition-all active:scale-[0.98] disabled:opacity-50 {$locale === 'en' ? 'bg-gradient-to-b from-gold to-gold-dark text-ink font-medium' : 'bg-ink-light border border-border text-zinc-300 hover:border-gold/50'}">EN</button>
+          <button onclick={() => setLocale('zh-CN')} disabled={changingLocale} class="px-3 py-2.5 rounded-lg text-sm transition-all active:scale-[0.98] disabled:opacity-50 {$locale === 'zh-CN' ? 'bg-gradient-to-b from-gold to-gold-dark text-ink font-medium' : 'bg-ink-light border border-border text-zinc-300 hover:border-gold/50'}">中文</button>
         </div>
       </div>
     </div>
@@ -574,6 +592,9 @@
       {#if backupMsg}
         <div class="p-3 rounded-lg bg-emerald-950/50 border border-emerald-800 text-sm text-emerald-200">{backupMsg}</div>
       {/if}
+      {#if backupError}
+        <div class="p-3 rounded-lg bg-red-950/50 border border-red-800 text-sm text-red-200">{backupError}</div>
+      {/if}
     </div>
   </section>
 
@@ -599,6 +620,9 @@
     <div class="w-full max-w-md bg-surface border border-red-900/50 rounded-t-2xl md:rounded-xl p-4 md:p-6 pb-[max(1rem,env(safe-area-inset-bottom))] md:pb-6" onclick={(e) => e.stopPropagation()}>
       <h2 class="font-display text-lg md:text-xl font-bold mb-2 text-red-400">{$t('settings.reset_modal_title')}</h2>
       <p class="text-sm text-zinc-400 mb-4">{$t('settings.reset_modal_description')}</p>
+      {#if resetError}
+        <p class="text-xs text-red-300 mb-3 break-words">{resetError}</p>
+      {/if}
       <div class="flex flex-col-reverse sm:flex-row justify-end gap-2">
         <button onclick={() => showResetModal = false} class="px-4 py-2.5 text-sm text-zinc-400 hover:text-zinc-100 transition-colors">{$t('settings.reset_cancel')}</button>
         <button

@@ -110,7 +110,13 @@ pub fn add_rewatch(
     rating: Option<f64>,
     notes: Option<String>,
 ) -> Result<Vec<crate::models::Achievement>, String> {
-    let conn = db.conn.lock().map_err(|e| e.to_string())?;
+    if let Some(r) = rating {
+        if !(0.5..=10.0).contains(&r) {
+            return Err("Rating must be between 0.5 and 10.0".to_string());
+        }
+    }
+    let mut guard = db.conn.lock().map_err(|e| e.to_string())?;
+    let conn = guard.transaction().map_err(|e| e.to_string())?;
 
     // Проверяем, что user_title существует
     let _: i64 = conn.query_row(
@@ -131,12 +137,15 @@ pub fn add_rewatch(
     // Логируем для синка
     let _ = log::record_watch_entry(&conn, rewatch_id);
 
-    // XP за пересмотр (5 XP — по желанию, можно 0)
-    let _ = crate::achievements::award_xp_internal(&conn, 5);
+    // 5 XP за запись пересмотра; ключ привязан к конкретной записи,
+    // а удаление записи откатывает это начисление.
+    let _ = crate::achievements::award_xp_once(&conn, &format!("rewatch:{}", rewatch_id), 5);
     let _ = log::record_profile(&conn);
 
     // Проверяем ачивки
-    crate::achievements::check_achievements_internal(&conn)
+    let unlocked = crate::achievements::check_achievements_internal(&conn)?;
+    conn.commit().map_err(|e| e.to_string())?;
+    Ok(unlocked)
 }
 
 #[tauri::command]
@@ -144,10 +153,11 @@ pub fn delete_rewatch(
     db: State<'_, Arc<Database>>,
     rewatch_id: i64,
 ) -> Result<(), String> {
-    let conn = db.conn.lock().map_err(|e| e.to_string())?;
+    let mut guard = db.conn.lock().map_err(|e| e.to_string())?;
+    let conn = guard.transaction().map_err(|e| e.to_string())?;
 
     // Узнаём user_title_id и watched_at перед удалением (для лога)
-    let (user_title_id, watched_at, type_field, tmdb_id): (i64, String, String, Option<i64>) = conn.query_row(
+    let (_user_title_id, watched_at, type_field, tmdb_id): (i64, String, String, Option<i64>) = conn.query_row(
         "SELECT we.user_title_id, we.watched_at, t.type, t.tmdb_id
          FROM watch_entries we
          JOIN user_titles ut ON ut.id = we.user_title_id
@@ -160,8 +170,19 @@ pub fn delete_rewatch(
     conn.execute("DELETE FROM watch_entries WHERE id = ?1 AND is_rewatch = 1", [rewatch_id])
         .map_err(|e| e.to_string())?;
 
-    // Логируем удаление (если нужно — пока пропускаем, watch_entry delete не поддерживается в crdt)
-    let _ = (user_title_id, watched_at, type_field, tmdb_id);
+    // Удаление должно уйти на другие устройства и не «воскреснуть» при синке.
+    // Ключ записи такой же, как в log::record_watch_entry.
+    let _ = crate::achievements::revoke_xp_event(&conn, &format!("rewatch:{}", rewatch_id));
+    if let Some(tmdb) = tmdb_id {
+        let key = format!("{}:{}|{}|1", type_field, tmdb, watched_at);
+        let now: String = conn
+            .query_row("SELECT datetime('now')", [], |r| r.get(0))
+            .map_err(|e| e.to_string())?;
+        let _ = log::record_change(&conn, "watch_entry", &key, "delete", None, &now);
+    }
+    let _ = log::record_profile(&conn);
+
+    conn.commit().map_err(|e| e.to_string())?;
 
     Ok(())
 }

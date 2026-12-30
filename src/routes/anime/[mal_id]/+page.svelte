@@ -3,8 +3,9 @@
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { invoke } from '@tauri-apps/api/core';
-  import { ArrowLeft, Star, Clock, Film, Check, Plus, Minus, FolderPlus, Repeat } from 'lucide-svelte';
+  import { ArrowLeft, Star, Clock, Film, Check, Plus, Minus, FolderPlus, Repeat, Trash2 } from 'lucide-svelte';
   import Spinner from '$lib/components/Spinner.svelte';
+  import LoadError from '$lib/components/LoadError.svelte';
 
   type AnimeDetails = {
     mal_id: number;
@@ -73,6 +74,7 @@
 
   async function load() {
     loading = true;
+    error = '';
     try {
       const [d, prog] = await Promise.all([
         invoke<AnimeDetails>('get_anime_details', { malId, locale: $locale }),
@@ -233,6 +235,17 @@
     }
   }
 
+  async function deleteRewatch(id: number) {
+    if (!confirm($t('rewatch.delete_confirm'))) return;
+    try {
+      await invoke('delete_rewatch', { rewatchId: id });
+      await loadUserData();
+      window.dispatchEvent(new CustomEvent('35mm-data-changed'));
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
   function formatDate(iso: string): string {
     try {
       const d = new Date(iso.replace(' ', 'T') + 'Z');
@@ -251,18 +264,6 @@
 
   onMount(load);
 
-  let lastLocale = $state('');
-  $effect(() => {
-    const l = $locale;
-    if (lastLocale === '') {
-      lastLocale = l;
-      return;
-    }
-    if (lastLocale !== l) {
-      lastLocale = l;
-      load();
-    }
-  });
 </script>
 
 <div class="max-w-5xl mx-auto">
@@ -276,7 +277,7 @@
       <p class="text-zinc-500">{$t('title_page.loading')}</p>
     </div>
   {:else if error}
-    <div class="p-4 rounded-lg bg-red-950/50 border border-red-800 text-sm text-red-200"><pre class="whitespace-pre-wrap">{error}</pre></div>
+    <LoadError message={error} onRetry={load} />
   {:else if details}
     <div class="relative rounded-2xl overflow-hidden mb-6 md:mb-8 bg-surface border border-border">
       <div class="relative flex flex-col md:flex-row gap-4 md:gap-8 p-4 md:p-8">
@@ -321,14 +322,14 @@
                       onmouseenter={() => hoverRating = starValue - 0.5}
                       onmouseleave={() => hoverRating = 0}
                       class="absolute left-0 top-0 w-1/2 h-full z-10"
-                      aria-label="Оценка {starValue - 0.5}"
+                      aria-label={$t('title_page.rating_aria', { values: { value: starValue - 0.5 } })}
                     ></button>
                     <button
                       onclick={() => setRating(starValue)}
                       onmouseenter={() => hoverRating = starValue}
                       onmouseleave={() => hoverRating = 0}
                       class="absolute right-0 top-0 w-1/2 h-full z-10"
-                      aria-label="Оценка {starValue}"
+                      aria-label={$t('title_page.rating_aria', { values: { value: starValue } })}
                     ></button>
 
                     <div class="relative pointer-events-none">
@@ -347,7 +348,7 @@
                 <span class="ml-2 text-sm text-zinc-400 font-medium">{userRating ? userRating.toFixed(1) : '—'}</span>
               </div>
             {:else}
-              <p class="text-sm text-zinc-500">Добавь аниме в библиотеку, чтобы поставить оценку.</p>
+              <p class="text-sm text-zinc-500">{$t('title_page.add_to_rate')}</p>
             {/if}
           </div>
 
@@ -416,8 +417,17 @@
                           </span>
                         {/if}
                         {#if rw.notes}
-                          <span class="text-zinc-500 truncate">· {rw.notes}</span>
+                          <span class="text-zinc-500 truncate flex-1 min-w-0">· {rw.notes}</span>
                         {/if}
+                        <button
+                          type="button"
+                          onclick={() => deleteRewatch(rw.id)}
+                          class="ml-auto shrink-0 p-1 text-zinc-600 hover:text-red-400 transition-colors"
+                          aria-label={$t('rewatch.delete_aria')}
+                          title={$t('rewatch.delete_aria')}
+                        >
+                          <Trash2 size={12} />
+                        </button>
                       </div>
                     {/each}
                   </div>
@@ -437,7 +447,7 @@
 
           {#if details.studio}
             <div class="mb-3 md:mb-4">
-              <span class="text-xs uppercase tracking-wider text-zinc-500">{$t('title_page.director').replace('Режиссёр', 'Студия')}</span>
+              <span class="text-xs uppercase tracking-wider text-zinc-500">{$t('title_page.studio')}</span>
               <p class="text-zinc-200 font-medium">{details.studio}</p>
             </div>
           {/if}
@@ -506,10 +516,12 @@
   {/if}
 </div>
 
+<svelte:window onkeydown={(e) => e.key === 'Escape' && showRewatchModal && (showRewatchModal = false)} />
+
 {#if showRewatchModal}
   <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onclick={(e) => e.target === e.currentTarget && (showRewatchModal = false)} role="presentation">
-    <div class="w-full max-w-md bg-surface border border-border rounded-2xl p-4 md:p-6" onclick={(e) => e.stopPropagation()}>
-      <h2 class="font-display text-lg md:text-xl font-bold mb-2">{$t('rewatch.modal_title')}</h2>
+    <div class="w-full max-w-md bg-surface border border-border rounded-2xl p-4 md:p-6" onclick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="rewatch-modal-title" tabindex="-1">
+      <h2 id="rewatch-modal-title" class="font-display text-lg md:text-xl font-bold mb-2">{$t('rewatch.modal_title')}</h2>
       <p class="text-sm text-zinc-400 mb-4">{$t('rewatch.modal_description')}</p>
 
       <div class="mb-4">

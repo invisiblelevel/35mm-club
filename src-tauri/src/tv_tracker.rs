@@ -132,12 +132,12 @@ pub async fn get_season_episodes(
 
 #[tauri::command]
 pub fn mark_episode_watched(db: State<'_, Arc<Database>>, episode_id: i64, watched: bool) -> Result<Vec<crate::models::Achievement>, String> {
-    let conn = db.conn.lock().map_err(|e| e.to_string())?;
+    let mut guard = db.conn.lock().map_err(|e| e.to_string())?;
+    let conn = guard.transaction().map_err(|e| e.to_string())?;
 
-    let xp_delta = if watched { 2 } else { 0 };
-
+    let mut inserted = false;
     if watched {
-        conn.execute("INSERT OR IGNORE INTO user_episodes (episode_id) VALUES (?1)", [episode_id]).map_err(|e| e.to_string())?;
+        inserted = conn.execute("INSERT OR IGNORE INTO user_episodes (episode_id) VALUES (?1)", [episode_id]).map_err(|e| e.to_string())? > 0;
     } else {
         conn.execute("DELETE FROM user_episodes WHERE episode_id = ?1", [episode_id]).map_err(|e| e.to_string())?;
     }
@@ -147,20 +147,41 @@ pub fn mark_episode_watched(db: State<'_, Arc<Database>>, episode_id: i64, watch
     let user_title_id: Option<i64> = conn.query_row("SELECT id FROM user_titles WHERE title_id = ?1", [title_id], |r| r.get(0)).ok();
 
     if let Some(ut_id) = user_title_id {
-        let total_eps: i64 = conn.query_row("SELECT COUNT(*) FROM episodes e JOIN seasons s ON s.id = e.season_id WHERE s.title_id = ?1", [title_id], |r| r.get(0)).unwrap_or(0);
+        // Важно: ожидаемое число серий берём из метаданных всех сезонов,
+        // а не только из уже загруженного в кэш сезона. Иначе отметка
+        // последней серии первого сезона «завершает» весь сериал.
+        let total_eps: i64 = conn.query_row(
+            "SELECT COALESCE(SUM(CASE WHEN s.episode_count > 0 THEN s.episode_count
+                                      ELSE (SELECT COUNT(*) FROM episodes e WHERE e.season_id = s.id) END), 0)
+             FROM seasons s WHERE s.title_id = ?1",
+            [title_id], |r| r.get(0)
+        ).unwrap_or(0);
         let watched_eps: i64 = conn.query_row("SELECT COUNT(*) FROM user_episodes ue JOIN episodes e ON e.id = ue.episode_id JOIN seasons s ON s.id = e.season_id WHERE s.title_id = ?1", [title_id], |r| r.get(0)).unwrap_or(0);
 
-        if total_eps > 0 && watched_eps == total_eps {
-            conn.execute("UPDATE user_titles SET status = 'completed', updated_at = datetime('now') WHERE id = ?1", [ut_id]).map_err(|e| e.to_string())?;
+        if total_eps > 0 && watched_eps >= total_eps {
+            conn.execute(
+                "UPDATE user_titles SET status = 'completed',
+                    started_at = COALESCE(started_at, datetime('now')),
+                    completed_at = COALESCE(completed_at, datetime('now')),
+                    updated_at = datetime('now') WHERE id = ?1",
+                [ut_id],
+            ).map_err(|e| e.to_string())?;
         } else if watched_eps > 0 {
-            conn.execute("UPDATE user_titles SET status = 'watching', updated_at = datetime('now') WHERE id = ?1", [ut_id]).map_err(|e| e.to_string())?;
+            conn.execute(
+                "UPDATE user_titles SET status = 'watching', completed_at = NULL,
+                    started_at = COALESCE(started_at, datetime('now')),
+                    updated_at = datetime('now') WHERE id = ?1",
+                [ut_id],
+            ).map_err(|e| e.to_string())?;
         } else {
-            conn.execute("UPDATE user_titles SET status = 'planned', updated_at = datetime('now') WHERE id = ?1", [ut_id]).map_err(|e| e.to_string())?;
+            conn.execute("UPDATE user_titles SET status = 'planned', completed_at = NULL, updated_at = datetime('now') WHERE id = ?1", [ut_id]).map_err(|e| e.to_string())?;
         }
     }
 
-    if xp_delta > 0 {
-        crate::achievements::award_xp_internal(&conn, xp_delta)?;
+    if inserted {
+        // Одна и та же серия даёт XP ровно один раз, даже если её снять и
+        // отметить заново. Используется общий идемпотентный XP-журнал.
+        crate::achievements::award_xp_once(&conn, &format!("tv_episode:{}", episode_id), 2)?;
     }
 
     // лог
@@ -185,7 +206,9 @@ pub fn mark_episode_watched(db: State<'_, Arc<Database>>, episode_id: i64, watch
     }
     let _ = log::record_profile(&conn);
 
-    crate::achievements::check_achievements_internal(&conn)
+    let unlocked = crate::achievements::check_achievements_internal(&conn)?;
+    conn.commit().map_err(|e| e.to_string())?;
+    Ok(unlocked)
 }
 
 pub async fn mark_all_episodes_watched_internal(
@@ -256,18 +279,14 @@ pub async fn mark_all_episodes_watched_internal(
     let unlocked = {
         let conn = db.conn.lock().map_err(|e| e.to_string())?;
 
-        let already_watched: i64 = conn.query_row(
-            "SELECT COUNT(*) FROM user_episodes ue JOIN episodes e ON e.id = ue.episode_id JOIN seasons s ON s.id = e.season_id WHERE s.title_id = ?1",
-            [title_id], |r| r.get(0)
-        ).unwrap_or(0);
-
-        let total_eps: i64 = conn.query_row(
-            "SELECT COUNT(*) FROM episodes e JOIN seasons s ON s.id = e.season_id WHERE s.title_id = ?1",
-            [title_id], |r| r.get(0)
-        ).unwrap_or(0);
-
-        let new_eps = total_eps - already_watched;
-        let xp_gained = new_eps * 2;
+        let newly_watched: Vec<i64> = {
+            let mut stmt = conn.prepare(
+                "SELECT e.id FROM episodes e JOIN seasons s ON s.id = e.season_id
+                 WHERE s.title_id = ?1 AND e.id NOT IN (SELECT episode_id FROM user_episodes)"
+            ).map_err(|e| e.to_string())?;
+            stmt.query_map([title_id], |r| r.get(0)).map_err(|e| e.to_string())?
+                .collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?
+        };
 
         conn.execute(
             "INSERT OR IGNORE INTO user_episodes (episode_id)
@@ -277,9 +296,35 @@ pub async fn mark_all_episodes_watched_internal(
             [title_id],
         ).map_err(|e| e.to_string())?;
 
-        if xp_gained > 0 {
-            crate::achievements::award_xp_internal(&conn, xp_gained)?;
+        for episode_id in &newly_watched {
+            crate::achievements::award_xp_once(&conn, &format!("tv_episode:{}", episode_id), 2)?;
         }
+
+        conn.execute(
+            "UPDATE user_titles SET status = 'completed',
+                started_at = COALESCE(started_at, datetime('now')),
+                completed_at = COALESCE(completed_at, datetime('now')),
+                updated_at = datetime('now')
+             WHERE title_id = ?1",
+            [title_id],
+        ).map_err(|e| e.to_string())?;
+
+        // Логируем все отмеченные серии, чтобы они ушли на другие устройства.
+        let watched_ids: Vec<i64> = {
+            let mut stmt = conn.prepare(
+                "SELECT e.id FROM episodes e JOIN seasons s ON s.id = e.season_id
+                 JOIN user_episodes ue ON ue.episode_id = e.id WHERE s.title_id = ?1"
+            ).map_err(|e| e.to_string())?;
+            stmt.query_map([title_id], |r| r.get(0)).map_err(|e| e.to_string())?
+                .collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?
+        };
+        for episode_id in watched_ids {
+            let _ = log::record_user_episode(&conn, episode_id);
+        }
+        if let Ok(ut_id) = conn.query_row("SELECT id FROM user_titles WHERE title_id = ?1", [title_id], |r| r.get::<_, i64>(0)) {
+            let _ = log::record_user_title(&conn, ut_id);
+        }
+        let _ = log::record_profile(&conn);
 
         crate::achievements::check_achievements_internal(&conn)?
     };

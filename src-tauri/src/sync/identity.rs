@@ -85,6 +85,20 @@ pub fn signing_key() -> Result<&'static SigningKey, String> {
         .ok_or_else(|| "identity не инициализирована".to_string())
 }
 
+/// Возвращает device_id, который должен соответствовать base64-публичному ключу.
+/// Используется при handshake, чтобы пир не мог назваться чужим device_id
+/// с собственным ключом.
+pub fn device_id_from_public_key(pubkey_b64: &str) -> Result<String, String> {
+    let bytes = B64
+        .decode(pubkey_b64.trim())
+        .map_err(|_| "неверный публичный ключ".to_string())?;
+    let arr: [u8; 32] = bytes
+        .try_into()
+        .map_err(|_| "неверная длина публичного ключа".to_string())?;
+    let vk = VerifyingKey::from_bytes(&arr).map_err(|_| "неверный публичный ключ".to_string())?;
+    Ok(short_device_id(&vk))
+}
+
 /// Возвращает identity из БД (без инициализации — только чтение).
 pub fn current_identity(conn: &rusqlite::Connection) -> Result<DeviceIdentity, String> {
     conn.query_row(

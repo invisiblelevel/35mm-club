@@ -3,10 +3,11 @@
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { invoke } from '@tauri-apps/api/core';
-  import { ArrowLeft, Star, Clock, ExternalLink, Film, ChevronDown, ChevronRight, Check, FolderPlus, Pencil, X, Repeat } from 'lucide-svelte';
+  import { ArrowLeft, Star, Clock, ExternalLink, Film, ChevronDown, ChevronRight, Check, FolderPlus, Pencil, X, Repeat, Trash2 } from 'lucide-svelte';
   import { settings } from '$lib/settings.svelte';
   import { goto } from '$app/navigation';
   import Spinner from '$lib/components/Spinner.svelte';
+  import LoadError from '$lib/components/LoadError.svelte';
 
   type CastMember = { name: string; character: string | null; profile_url: string | null; };
 
@@ -43,10 +44,11 @@
     id: number; watched_at: string; rating: number | null; notes: string | null;
   };
 
-  let details: TitleDetails | null = $state(null);
-  let userData: UserTitleData | null = $state(null);
+  let details = $state<TitleDetails | null>(null);
+  let userData = $state<UserTitleData | null>(null);
   let loading = $state(true);
   let error = $state('');
+  let actionError = $state('');
   let hoveredStar = $state(0);
   let savingRating = $state(false);
 
@@ -82,6 +84,16 @@
   }
 
   async function load() {
+    // Anime rows keep their MAL id in tmdb_id: never send them through the TMDB title endpoint.
+    if (mediaType === 'anime') {
+      loading = false;
+      await goto(`/anime/${tmdbId}`, { replaceState: true });
+      return;
+    }
+
+    loading = true;
+    error = '';
+    actionError = '';
     try {
       const [d, u] = await Promise.all([
         invoke<TitleDetails>('ensure_title_language', {
@@ -187,22 +199,10 @@
 
   onMount(load);
 
-  let lastLocale = $state('');
-  $effect(() => {
-    const l = $locale;
-    if (lastLocale === '') {
-      lastLocale = l;
-      return;
-    }
-    if (lastLocale !== l) {
-      lastLocale = l;
-      load();
-    }
-  });
-
   async function setRating(value: number) {
     if (!userData?.user_title_id || savingRating) return;
     savingRating = true;
+    actionError = '';
     try {
       const unlocked = await invoke<Achievement[]>('update_rating', { userTitleId: userData.user_title_id, rating: value });
       userData = { ...userData, rating: value };
@@ -211,7 +211,7 @@
       }
       window.dispatchEvent(new CustomEvent('35mm-data-changed'));
     } catch (e) {
-      error = String(e);
+      actionError = String(e);
     } finally {
       savingRating = false;
     }
@@ -219,6 +219,7 @@
 
   async function saveNotes() {
     if (!userData?.user_title_id) return;
+    actionError = '';
     try {
       const trimmed = notesInput.trim() || null;
       await invoke('update_title_notes', {
@@ -229,6 +230,7 @@
       editingNotes = false;
     } catch (e) {
       console.error(e);
+      actionError = String(e);
     }
   }
 
@@ -261,6 +263,21 @@
     }
   }
 
+  async function deleteRewatch(id: number) {
+    if (!confirm($t('rewatch.delete_confirm'))) return;
+    actionError = '';
+    try {
+      await invoke('delete_rewatch', { rewatchId: id });
+      if (userData?.user_title_id) {
+        userData = await invoke<UserTitleData>('get_user_title_data', { tmdbId, typeField: mediaType });
+        if (userData?.user_title_id) await loadRewatches(userData.user_title_id);
+      }
+      window.dispatchEvent(new CustomEvent('35mm-data-changed'));
+    } catch (e) {
+      actionError = String(e);
+    }
+  }
+
   function formatDate(iso: string): string {
     try {
       const d = new Date(iso.replace(' ', 'T') + 'Z');
@@ -280,7 +297,7 @@
       <p class="text-zinc-500">{$t('title_page.loading')}</p>
     </div>
   {:else if error}
-    <div class="p-4 rounded-lg bg-red-950/50 border border-red-800 text-sm text-red-200"><pre class="whitespace-pre-wrap">{error}</pre></div>
+    <LoadError message={error} onRetry={load} />
   {:else if details}
     <div class="relative rounded-2xl overflow-hidden mb-6 md:mb-8">
       {#if details.backdrop_url}
@@ -322,6 +339,15 @@
             {#if details.rating}<span class="flex items-center gap-1 text-gold"><Star size={14} fill="currentColor" /> {details.rating.toFixed(1)}</span>{/if}
           </div>
 
+          {#if actionError}
+            <div class="mb-4 p-3 rounded-lg bg-red-950/50 border border-red-800 text-sm text-red-200 flex items-start justify-between gap-3" role="alert">
+              <pre class="whitespace-pre-wrap break-words flex-1">{actionError}</pre>
+              <button type="button" onclick={() => actionError = ''} aria-label={$t('common.close')} class="shrink-0 text-red-200 hover:text-white transition-colors">
+                <X size={14} />
+              </button>
+            </div>
+          {/if}
+
           <div class="mb-4 md:mb-6 p-3 md:p-4 rounded-xl bg-surface/80 border border-border">
             <p class="text-xs uppercase tracking-wider text-zinc-500 mb-2">{$t('title_page.your_rating')}</p>
             {#if !userData?.user_title_id}
@@ -346,8 +372,8 @@
                           <Star size={18} fill="currentColor" class="text-gold hidden md:block" />
                         </div>
                       {/if}
-                      <button type="button" disabled={savingRating} onclick={() => setRating(i + 0.5)} onmouseenter={() => hoveredStar = i + 0.5} class="absolute inset-y-0 left-0 w-1/2 disabled:opacity-50" aria-label={`Оценка ${i + 0.5}`}></button>
-                      <button type="button" disabled={savingRating} onclick={() => setRating(i + 1.0)} onmouseenter={() => hoveredStar = i + 1.0} class="absolute inset-y-0 right-0 w-1/2 disabled:opacity-50" aria-label={`Оценка ${i + 1.0}`}></button>
+                      <button type="button" disabled={savingRating} onclick={() => setRating(i + 0.5)} onmouseenter={() => hoveredStar = i + 0.5} class="absolute inset-y-0 left-0 w-1/2 disabled:opacity-50" aria-label={$t('title_page.rating_aria', { values: { value: i + 0.5 } })}></button>
+                      <button type="button" disabled={savingRating} onclick={() => setRating(i + 1.0)} onmouseenter={() => hoveredStar = i + 1.0} class="absolute inset-y-0 right-0 w-1/2 disabled:opacity-50" aria-label={$t('title_page.rating_aria', { values: { value: i + 1.0 } })}></button>
                     </div>
                   {/each}
                 </div>
@@ -443,8 +469,17 @@
                           </span>
                         {/if}
                         {#if rw.notes}
-                          <span class="text-zinc-500 truncate">· {rw.notes}</span>
+                          <span class="text-zinc-500 truncate flex-1 min-w-0">· {rw.notes}</span>
                         {/if}
+                        <button
+                          type="button"
+                          onclick={() => deleteRewatch(rw.id)}
+                          class="ml-auto shrink-0 p-1 text-zinc-600 hover:text-red-400 transition-colors"
+                          aria-label={$t('rewatch.delete_aria')}
+                          title={$t('rewatch.delete_aria')}
+                        >
+                          <Trash2 size={12} />
+                        </button>
                       </div>
                     {/each}
                   </div>
@@ -622,10 +657,12 @@
   </div>
 {/if}
 
+<svelte:window onkeydown={(e) => e.key === 'Escape' && showRewatchModal && (showRewatchModal = false)} />
+
 {#if showRewatchModal}
   <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onclick={(e) => e.target === e.currentTarget && (showRewatchModal = false)} role="presentation">
-    <div class="w-full max-w-md bg-surface border border-border rounded-2xl p-4 md:p-6" onclick={(e) => e.stopPropagation()}>
-      <h2 class="font-display text-lg md:text-xl font-bold mb-2">{$t('rewatch.modal_title')}</h2>
+    <div class="w-full max-w-md bg-surface border border-border rounded-2xl p-4 md:p-6" onclick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="rewatch-modal-title" tabindex="-1">
+      <h2 id="rewatch-modal-title" class="font-display text-lg md:text-xl font-bold mb-2">{$t('rewatch.modal_title')}</h2>
       <p class="text-sm text-zinc-400 mb-4">{$t('rewatch.modal_description')}</p>
 
       <div class="mb-4">

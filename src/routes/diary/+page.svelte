@@ -2,9 +2,11 @@
   import { t } from 'svelte-i18n';
   import { onMount } from 'svelte';
   import { invoke } from '@tauri-apps/api/core';
-  import { BookOpen, Star, Film, Tv, Clapperboard, Pencil, Check, X, Repeat } from 'lucide-svelte';
+  import { BookOpen, Star, Film, Tv, Clapperboard, Pencil, Check, X, Repeat, Trash2 } from 'lucide-svelte';
   import PageHeader from '$lib/components/PageHeader.svelte';
   import EmptyState from '$lib/components/EmptyState.svelte';
+  import LoadError from '$lib/components/LoadError.svelte';
+  import { titleUrl } from '$lib/titleUrl';
 
   type LibraryDiaryEntry = {
     user_title_id: number;
@@ -43,11 +45,13 @@
   let entries: LibraryDiaryEntry[] = $state([]);
   let rewatches: RewatchDiaryEntry[] = $state([]);
   let loading = $state(true);
+  let loadError = $state('');
   let editingId = $state<number | null>(null);
   let editingNotes = $state('');
 
   async function loadDiary() {
     loading = true;
+    loadError = '';
     try {
       if (activeView === 'library') {
         entries = await invoke<LibraryDiaryEntry[]>('get_library_diary', { status: activeTab });
@@ -56,6 +60,7 @@
       }
     } catch (e) {
       console.error(e);
+      loadError = String(e);
     } finally {
       loading = false;
     }
@@ -99,8 +104,18 @@
   }
 
   function getTitleUrl(entry: { type_field: string; tmdb_id: number | null }): string {
-    if (entry.type_field === 'anime') return `/anime/${entry.tmdb_id}`;
-    return `/title/${entry.tmdb_id}?type=${entry.type_field}`;
+    return titleUrl(entry.type_field, entry.tmdb_id);
+  }
+
+  async function deleteRewatch(id: number) {
+    if (!confirm($t('rewatch.delete_confirm'))) return;
+    try {
+      await invoke('delete_rewatch', { rewatchId: id });
+      window.dispatchEvent(new CustomEvent('35mm-data-changed'));
+      await loadDiary();
+    } catch (e) {
+      console.error(e);
+    }
   }
 
   function formatDate(iso: string): string {
@@ -145,6 +160,8 @@
 
 {#if loading}
   <div class="text-center text-zinc-500 py-20">{$t('common.loading')}</div>
+{:else if loadError}
+  <LoadError message={loadError} onRetry={loadDiary} />
 {:else if activeView === 'library'}
   {#if entries.length === 0}
     <EmptyState icon={BookOpen} title={$t('diary.empty')} hint={$t('diary.empty_hint')} />
@@ -215,7 +232,18 @@
               {/if}
             </a>
             <div class="flex-1 min-w-0">
-              <a href={getTitleUrl(rw)} class="font-medium text-zinc-100 hover:text-gold transition-colors truncate block text-sm md:text-base">{rw.title}</a>
+              <div class="flex items-start justify-between gap-2">
+                <a href={getTitleUrl(rw)} class="font-medium text-zinc-100 hover:text-gold transition-colors truncate block text-sm md:text-base min-w-0">{rw.title}</a>
+                <button
+                  type="button"
+                  onclick={() => deleteRewatch(rw.id)}
+                  class="w-8 h-8 shrink-0 rounded-md text-zinc-500 hover:text-red-400 transition-colors flex items-center justify-center"
+                  aria-label={$t('rewatch.delete_aria')}
+                  title={$t('rewatch.delete_aria')}
+                >
+                  <Trash2 size={14} />
+                </button>
+              </div>
               <div class="flex items-center gap-2 mt-1 flex-wrap">
                 <span class="text-[10px] px-1.5 py-0.5 rounded bg-gold/10 text-gold uppercase flex items-center gap-1">
                   <Repeat size={10} />{$t('diary.rewatch_badge')}

@@ -28,7 +28,33 @@ pub fn record_change(
     )
     .map_err(|e| e.to_string())?;
 
+    // Удаление должно оставлять tombstone, иначе старый upsert с другого
+    // устройства воскресит запись. seq — только что вставленная запись лога:
+    // при равных timestamp побеждает более поздняя запись в логе (см. crdt.rs).
+    if action == "delete" {
+        let seq = conn.last_insert_rowid();
+        super::crdt::upsert_tombstone(conn, entity_type, entity_key, updated_at, &device_id, seq)?;
+    }
+
     Ok(())
+}
+
+/// Универсальный хелпер для локального удаления сущности: пишет delete-событие
+/// в sync_log, tombstone (внутри `record_change`) и возвращает `updated_at`,
+/// записанный в лог.
+///
+/// `entity_type`/`entity_key` — те же, что у соответствующего upsert-события
+/// (например, "user_title" / "movie:550").
+pub fn record_local_delete(
+    conn: &Connection,
+    entity_type: &str,
+    entity_key: &str,
+) -> Result<String, String> {
+    let now: String = conn
+        .query_row("SELECT datetime('now')", [], |r| r.get(0))
+        .map_err(|e| e.to_string())?;
+    record_change(conn, entity_type, entity_key, "delete", None, &now)?;
+    Ok(now)
 }
 
 // ============================================================

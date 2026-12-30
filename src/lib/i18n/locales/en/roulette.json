@@ -31,5 +31,15 @@
   "source_shikimori": "Shikimori",
   "source_bangumi": "Bangumi",
   "minutes_short": "min",
-  "episodes_short": "eps"
+  "episodes_short": "eps",
+  "hours_short": "h",
+  "spin_hint": "Let fate decide",
+  "winner": "Winner",
+  "result_title": "Tonight's pick",
+  "tabs_label": "Media type",
+  "checking_library": "Checking library...",
+  "history_clear": "Clear",
+  "history_clear_label": "Clear history",
+  "error_empty": "Couldn't load titles. Please try again.",
+  "error_no_id": "No ID available to add this title"
 }

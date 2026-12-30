@@ -4,10 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>35mm Club — Local-first movie, TV & anime tracker</title>
-  <meta name="description" content="A local-first desktop tracker for movies, TV shows and anime with achievements, XP, ranks and a military-style ribbon rack. All data on your computer." />
-  <meta property="og:title" content="35mm Club" />
-  <meta property="og:description" content="Local-first movie, TV & anime tracker with achievements." />
+  <meta name="description" content="A local-first tracker for movies, TV shows and anime with achievements, XP, ranks, a ribbon rack, a redesigned roulette and direct Wi-Fi sync. Free and open source for Windows, Android, Linux and macOS." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://invisiblelevel.github.io/35mm-club/" />
+  <meta property="og:title" content="35mm Club — Your cinema. Your rules." />
+  <meta property="og:description" content="Local-first movie, TV & anime tracker with achievements, XP, ranks and sync. Now on Windows, Android, Linux and macOS." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://invisiblelevel.github.io/35mm-club/" />
+  <meta property="og:image" content="https://invisiblelevel.github.io/35mm-club/screenshot.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="35mm Club — Your cinema. Your rules." />
+  <meta name="twitter:description" content="Local-first movie, TV & anime tracker. Windows, Android, Linux and macOS." />
+  <meta name="twitter:image" content="https://invisiblelevel.github.io/35mm-club/screenshot.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>" />
   <style>
     :root {
@@ -74,6 +82,7 @@
       align-items: center;
       justify-content: space-between;
       height: 64px;
+      gap: 16px;
     }
 
     .logo {
@@ -85,13 +94,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
     }
 
     .logo span { color: var(--gold); }
 
     .nav-links {
       display: flex;
-      gap: 28px;
+      gap: 26px;
       align-items: center;
     }
 
@@ -101,11 +111,16 @@
       font-size: 14px;
       font-weight: 500;
       transition: color 0.15s;
+      white-space: nowrap;
     }
 
     .nav-links a:hover { color: var(--gold); }
 
-    @media (max-width: 640px) {
+    .nav-links a.btn-primary { color: #000; }
+    .nav-links a.btn-primary:hover { color: #000; }
+
+    @media (max-width: 820px) {
+      .nav-links { gap: 18px; }
       .nav-links a:not(.btn-nav) { display: none; }
     }
 
@@ -113,6 +128,7 @@
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       padding: 12px 24px;
       border-radius: 10px;
@@ -146,6 +162,19 @@
       color: var(--gold);
     }
 
+    .btn-star {
+      background: rgba(255, 144, 0, 0.06);
+      color: var(--gold);
+      border: 1px solid rgba(255, 144, 0, 0.45);
+    }
+
+    .btn-star:hover {
+      background: rgba(255, 144, 0, 0.14);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
     .btn-nav {
       padding: 8px 16px;
       font-size: 14px;
@@ -177,6 +206,7 @@
       background: var(--gold);
       border-radius: 50%;
       animation: pulse 2s infinite;
+      flex-shrink: 0;
     }
 
     @keyframes pulse {
@@ -206,7 +236,7 @@
     .hero p {
       font-size: 19px;
       color: var(--text-muted);
-      max-width: 620px;
+      max-width: 660px;
       margin: 0 auto 36px;
     }
 
@@ -215,7 +245,7 @@
       gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 48px;
+      margin-bottom: 32px;
     }
 
     .hero-meta {
@@ -247,6 +277,7 @@
 
     .screenshot img {
       width: 100%;
+      height: auto;
       display: block;
     }
 
@@ -265,7 +296,7 @@
 
     .section-header {
       text-align: center;
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto 64px;
     }
 
@@ -314,6 +345,7 @@
       background: radial-gradient(circle at top left, rgba(255, 144, 0, 0.06) 0%, transparent 50%);
       opacity: 0;
       transition: opacity 0.3s;
+      pointer-events: none;
     }
 
     .feature:hover {
@@ -381,6 +413,185 @@
       font-weight: 500;
     }
 
+    /* ==== WHAT'S NEW (1.4.0) ==== */
+    .release-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .release {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .release:hover {
+      border-color: rgba(255, 144, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .release-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .release-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(255, 144, 0, 0.1);
+      border: 1px solid rgba(255, 144, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      line-height: 1;
+      font-weight: 400;
+    }
+
+    .release-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 144, 0, 0.1);
+      border: 1px solid rgba(255, 144, 0, 0.22);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    .release h3 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+
+    .release p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ==== PLATFORMS ==== */
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .platform {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .platform::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 144, 0, 0.07) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .platform:hover {
+      border-color: rgba(255, 144, 0, 0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .platform:hover::before { opacity: 1; }
+
+    .platform-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .platform-icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .platform-req {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: right;
+    }
+
+    .platform h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .platform p {
+      flex: 1;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .platform-asset {
+      align-self: flex-start;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      margin-bottom: 18px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .platform-link {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s, gap 0.15s;
+    }
+
+    .platform-link:hover {
+      color: var(--gold-light);
+      gap: 10px;
+    }
+
+    .platform-note {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+
     /* ==== CTA ==== */
     .cta {
       text-align: center;
@@ -421,6 +632,33 @@
 
     .cta .btn { position: relative; }
 
+    .cta-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .cta-star {
+      margin-top: 28px;
+      position: relative;
+      font-size: 14px;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-star img {
+      display: block;
+      height: 28px;
+      width: auto;
+    }
+
+    .cta-star a { line-height: 0; }
+
     /* ==== FOOTER ==== */
     footer {
       border-top: 1px solid var(--border);
@@ -451,6 +689,7 @@
       section { padding: 60px 0; }
       .stats { padding: 24px; }
       .cta { padding: 48px 24px; }
+      footer .footer-inner { justify-content: center; text-align: center; }
     }
 
     /* ==== REVEAL ANIMATION ==== */
@@ -464,6 +703,13 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-badge .dot { animation: none; }
+      .feature, .platform, .release, .btn { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -471,9 +717,10 @@
   <!-- NAV -->
   <nav>
     <div class="container">
-      <a href="#" class="logo">35<span>mm</span> Club</a>
+      <a href="#" class="logo" aria-label="35mm Club — back to top">35<span>mm</span> Club</a>
       <div class="nav-links">
         <a href="#features">Features</a>
+        <a href="#platforms">Platforms</a>
         <a href="#how">How it works</a>
         <a href="https://github.com/invisiblelevel/35mm-club" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/invisiblelevel/35mm-club/releases/latest" class="btn btn-primary btn-nav" target="_blank" rel="noopener">Download</a>
@@ -486,39 +733,106 @@
     <div class="container">
       <div class="hero-badge">
         <span class="dot"></span>
-        v1.0.0 — now available
+        v1.4.0 — now on Windows, Android, Linux &amp; macOS
       </div>
       <h1>
         Your cinema.<br>
         <span class="accent">Your rules.</span>
       </h1>
       <p>
-        A local-first desktop tracker for movies, TV shows and anime with achievements, XP, ranks and a military-style ribbon rack. All data lives on your computer.
+        A local-first tracker for movies, TV shows and anime — with achievements, XP, ranks, a ribbon rack and a redesigned roulette. Your data stays on your device.
       </p>
       <div class="hero-actions">
         <a href="https://github.com/invisiblelevel/35mm-club/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
-          ↓ Download for Windows
+          ↓ Download v1.4.0
         </a>
-        <a href="https://github.com/invisiblelevel/35mm-club" class="btn btn-secondary" target="_blank" rel="noopener">
-          View on GitHub
+        <a href="https://github.com/invisiblelevel/35mm-club/stargazers" class="btn btn-star" target="_blank" rel="noopener">
+          ★ Star on GitHub
         </a>
       </div>
       <div class="hero-meta">
-        <span><span class="check">✓</span> 100% offline</span>
+        <span><span class="check">✓</span> Local-first</span>
         <span><span class="check">✓</span> No accounts</span>
+        <span><span class="check">✓</span> No telemetry</span>
         <span><span class="check">✓</span> MIT license</span>
       </div>
 
       <!-- SCREENSHOT -->
       <div class="screenshot">
-        <!-- Замени на реальный скриншот: положи файл screenshot.png в docs/ -->
-        <img src="screenshot.png" alt="35mm Club interface" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <img src="screenshot.png" width="1152" height="912" alt="35mm Club interface — your movie, TV and anime library" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
         <div class="screenshot-placeholder" style="display: none;">
           📸 Add screenshot.png to the docs folder
         </div>
       </div>
     </div>
   </header>
+
+  <!-- WHAT'S NEW -->
+  <section id="new">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Release 1.4.0</div>
+        <h2>What's new.</h2>
+        <p>A safer library, an honest XP system, a tougher sync — and a fresh face for the wheel.</p>
+      </div>
+
+      <div class="release-grid">
+        <div class="release reveal">
+          <div class="release-head">
+            <div class="release-icon" aria-hidden="true">🎡</div>
+            <span class="release-tag">Roulette</span>
+          </div>
+          <h3>Roulette, redesigned</h3>
+          <p>“What to watch?” got a fresh look. Spin the wheel for a random movie, show or anime and add the winner to your library in one click.</p>
+        </div>
+
+        <div class="release reveal">
+          <div class="release-head">
+            <div class="release-icon" aria-hidden="true">💾</div>
+            <span class="release-tag">Backup v2</span>
+          </div>
+          <h3>Backups that can't half-restore</h3>
+          <p>A versioned JSON backup of all your data, restored in a single transaction — all or nothing. Old v1 backups still import, though data v1 never saved can't be recovered from them.</p>
+        </div>
+
+        <div class="release reveal">
+          <div class="release-head">
+            <div class="release-icon" aria-hidden="true">📒</div>
+            <span class="release-tag">XP ledger</span>
+          </div>
+          <h3>No more XP farming</h3>
+          <p>XP is now backed by a ledger, so repeated actions are idempotent: the same episode or status action can't award XP twice. Toggling a status no longer pays out.</p>
+        </div>
+
+        <div class="release reveal">
+          <div class="release-head">
+            <div class="release-icon" aria-hidden="true">🔐</div>
+            <span class="release-tag">Sync</span>
+          </div>
+          <h3>Hardened Wi-Fi sync</h3>
+          <p>More validation before incoming changes are applied, plus fixes across the pairing flow. Still direct between your devices — no cloud relay.</p>
+        </div>
+
+        <div class="release reveal">
+          <div class="release-head">
+            <div class="release-icon" aria-hidden="true">🔗</div>
+            <span class="release-tag">Fixes</span>
+          </div>
+          <h3>Cleaner links, no duplicates</h3>
+          <p>Corrupted anime links are fixed, duplicate-title glitches are gone, and English, Russian and Chinese copy got a thorough polish.</p>
+        </div>
+
+        <div class="release reveal">
+          <div class="release-head">
+            <div class="release-icon" aria-hidden="true">💻</div>
+            <span class="release-tag">Platforms</span>
+          </div>
+          <h3>macOS &amp; Linux join the club</h3>
+          <p>Universal macOS and Linux builds (AppImage, .deb, .rpm) arrive alongside Windows and Android — all built from the same release.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- FEATURES -->
   <section id="features">
@@ -532,56 +846,62 @@
       <div class="features">
         <div class="feature reveal">
           <div class="feature-icon">🎬</div>
-          <h3>Movies, TV & anime</h3>
-          <p>Three content types in one place. Powered by TMDB, Shikimori and AniList for metadata.</p>
+          <h3>Movies, TV &amp; anime</h3>
+          <p>Three content types in one library. Powered by TMDB, Shikimori, AniList and Bangumi for metadata.</p>
         </div>
 
         <div class="feature reveal">
           <div class="feature-icon">📺</div>
           <h3>Episode tracker</h3>
-          <p>Seasons, episodes and watch progress — with automatic completion detection for anime.</p>
+          <p>Seasons, episodes and watch progress — with automatic completion detection for anime, plus half-star ratings from 0.5 to 10.0.</p>
         </div>
 
         <div class="feature reveal">
           <div class="feature-icon">🏆</div>
-          <h3>90+ achievements</h3>
+          <h3>300+ achievements</h3>
           <p>From Common to Legendary. Earn them for watching, rating, completing franchises and more.</p>
         </div>
 
         <div class="feature reveal">
-          <div class="feature-icon">⭐</div>
-          <h3>Half-star ratings</h3>
-          <p>Rate movies, TV shows and anime with precision — 0.5 to 10.0 in half-star increments.</p>
-        </div>
-
-        <div class="feature reveal">
           <div class="feature-icon">🎖️</div>
-          <h3>Ranks & ribbon rack</h3>
+          <h3>Ranks &amp; ribbon rack</h3>
           <p>10 military ranks from Private to General. The ribbon rack unlocks at level 20 and grows with you.</p>
         </div>
 
         <div class="feature reveal">
+          <div class="feature-icon">🎡</div>
+          <h3>Roulette</h3>
+          <p>Can't pick tonight's watch? Let the redesigned wheel choose a random movie, show or anime — then add the winner in one click.</p>
+        </div>
+
+        <div class="feature reveal">
           <div class="feature-icon">📔</div>
-          <h3>Diary & collections</h3>
-          <p>Keep watch history with dates and notes. Build custom collections with poster previews.</p>
+          <h3>Diary &amp; collections</h3>
+          <p>Watch history with dates, ratings and notes, a rewatch log, and custom collections with poster previews.</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-icon">🔄</div>
+          <h3>Wi-Fi sync</h3>
+          <p>Sync library, achievements, diary, notes and collections directly between your own devices. Pair once — made for trusted local networks.</p>
         </div>
 
         <div class="feature reveal">
           <div class="feature-icon">💾</div>
-          <h3>Backup & restore</h3>
-          <p>Export your entire library, achievements and diary to a single JSON file. Restore anywhere.</p>
+          <h3>Backup v2</h3>
+          <p>Export your entire library, achievements and diary to a versioned JSON file. Restore is all-or-nothing, and the file is yours to keep.</p>
         </div>
 
         <div class="feature reveal">
           <div class="feature-icon">🌍</div>
-          <h3>Three languages</h3>
-          <p>English, Russian and Chinese with system auto-detection. Dark and light themes included.</p>
+          <h3>Three languages &amp; three themes</h3>
+          <p>English, Russian and Chinese with system auto-detection. Dark, light or system theme and interface zoom included.</p>
         </div>
       </div>
 
       <div class="stats reveal">
         <div class="stat">
-          <div class="stat-value">90+</div>
+          <div class="stat-value">300+</div>
           <div class="stat-label">Achievements</div>
         </div>
         <div class="stat">
@@ -589,14 +909,73 @@
           <div class="stat-label">Military ranks</div>
         </div>
         <div class="stat">
-          <div class="stat-value">3</div>
-          <div class="stat-label">Languages</div>
+          <div class="stat-value">4</div>
+          <div class="stat-label">Platforms</div>
         </div>
         <div class="stat">
           <div class="stat-value">0</div>
           <div class="stat-label">Clouds</div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section id="platforms">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Platforms</div>
+        <h2>One club. Every screen.</h2>
+        <p>Windows, Android, Linux and macOS. Pick your platform and grab the latest release from GitHub.</p>
+      </div>
+
+      <div class="platforms-grid">
+        <article class="platform reveal">
+          <div class="platform-top">
+            <div class="platform-icon" aria-hidden="true">🖥️</div>
+            <div class="platform-req">Windows 10/11 · x64</div>
+          </div>
+          <h3>Windows</h3>
+          <p>Run the installer and pick your language during setup. Installs for all users; WebView2 is set up automatically if it's missing. An .msi is also built.</p>
+          <code class="platform-asset">…_x64-setup.exe</code>
+          <a href="https://github.com/invisiblelevel/35mm-club/releases/latest" class="platform-link" target="_blank" rel="noopener">Download for Windows <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="platform reveal">
+          <div class="platform-top">
+            <div class="platform-icon" aria-hidden="true">🤖</div>
+            <div class="platform-req">Android 8.0+</div>
+          </div>
+          <h3>Android</h3>
+          <p>Install the universal APK — allow installs from unknown sources first. Signed builds are named <code>…_android.apk</code>; a fallback debug build is clearly marked.</p>
+          <code class="platform-asset">…_android.apk</code>
+          <a href="https://github.com/invisiblelevel/35mm-club/releases/latest" class="platform-link" target="_blank" rel="noopener">Download for Android <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="platform reveal">
+          <div class="platform-top">
+            <div class="platform-icon" aria-hidden="true">🐧</div>
+            <div class="platform-req">Linux · x64</div>
+          </div>
+          <h3>Linux</h3>
+          <p>AppImage, .deb and .rpm, built on Ubuntu 22.04. Make the AppImage executable and run it, or install the package your distro prefers.</p>
+          <code class="platform-asset">.AppImage · .deb · .rpm</code>
+          <a href="https://github.com/invisiblelevel/35mm-club/releases/latest" class="platform-link" target="_blank" rel="noopener">Download for Linux <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="platform reveal">
+          <div class="platform-top">
+            <div class="platform-icon" aria-hidden="true">🍎</div>
+            <div class="platform-req">macOS · Universal</div>
+          </div>
+          <h3>macOS</h3>
+          <p>One DMG for Apple Silicon and Intel. The build is unsigned and not notarized: right-click the app → Open, or allow it in System Settings → Privacy &amp; Security.</p>
+          <code class="platform-asset">.dmg · universal</code>
+          <a href="https://github.com/invisiblelevel/35mm-club/releases/latest" class="platform-link" target="_blank" rel="noopener">Download for macOS <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <p class="platform-note reveal">Every download button points to the latest GitHub Release. All four platforms are built from the same tag by the repository's release workflow.</p>
     </div>
   </section>
 
@@ -613,19 +992,19 @@
         <div class="feature reveal">
           <div class="feature-icon">⬇️</div>
           <h3>1. Download</h3>
-          <p>Grab the Windows installer from GitHub Releases. It's a single .exe — everything else is bundled.</p>
+          <p>Grab the file for your platform from GitHub Releases — a Windows installer, an Android APK, a Linux package or the macOS DMG.</p>
         </div>
 
         <div class="feature reveal">
           <div class="feature-icon">▶️</div>
           <h3>2. Install</h3>
-          <p>Run the installer, choose your language (English, Russian or Chinese), and you're done.</p>
+          <p>Run the Windows installer and choose your language, sideload the APK, install the Linux package, or drag the app to Applications. On unsigned macOS builds, right-click → Open the first time.</p>
         </div>
 
         <div class="feature reveal">
           <div class="feature-icon">🎉</div>
           <h3>3. Start tracking</h3>
-          <p>Add your first movie or anime. Earn XP, unlock achievements, climb the ranks.</p>
+          <p>Add your first movie or anime. Earn XP, unlock achievements, climb the ranks — and sync with your other devices over local Wi-Fi.</p>
         </div>
       </div>
     </div>
@@ -636,10 +1015,21 @@
     <div class="container">
       <div class="cta reveal">
         <h2>Ready to build your library?</h2>
-        <p>Free, open source, and yours forever.</p>
-        <a href="https://github.com/invisiblelevel/35mm-club/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
-          ↓ Download for Windows
-        </a>
+        <p>Free, open source, and yours forever. Now for Windows, Android, Linux and macOS.</p>
+        <div class="cta-actions">
+          <a href="https://github.com/invisiblelevel/35mm-club/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
+            ↓ Download latest release
+          </a>
+          <a href="https://github.com/invisiblelevel/35mm-club" class="btn btn-secondary" target="_blank" rel="noopener">
+            View on GitHub
+          </a>
+        </div>
+        <div class="cta-star">
+          <span>Enjoying the club? A star helps other film lovers find it.</span>
+          <a href="https://github.com/invisiblelevel/35mm-club/stargazers" target="_blank" rel="noopener" aria-label="Star 35mm Club on GitHub">
+            <img src="https://img.shields.io/github/stars/invisiblelevel/35mm-club?style=for-the-badge&amp;logo=github&amp;label=Star%2035mm%20Club&amp;color=ff9000&amp;labelColor=1c1c1c" alt="Star 35mm Club on GitHub" height="28" loading="lazy" />
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -655,6 +1045,8 @@
           <a href="https://github.com/invisiblelevel/35mm-club/issues" target="_blank" rel="noopener">Issues</a>
           &nbsp;·&nbsp;
           <a href="https://github.com/invisiblelevel/35mm-club/releases" target="_blank" rel="noopener">Releases</a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/invisiblelevel/35mm-club/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a>
         </div>
       </div>
     </div>
@@ -666,6 +1058,7 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.1 });

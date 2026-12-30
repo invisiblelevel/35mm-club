@@ -1,7 +1,7 @@
 [package]
 name = "thirty_five_mm_club"
-version = "1.3.0"
-description = "A Tauri App"
+version = "1.4.0"
+description = "35mm Club — local-first movie, TV & anime tracker"
 authors = ["you"]
 edition = "2024"
 

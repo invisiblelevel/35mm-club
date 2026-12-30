@@ -6,6 +6,7 @@
   import PageHeader from '$lib/components/PageHeader.svelte';
   import AchievementIcon from '$lib/components/AchievementIcon.svelte';
   import EmptyState from '$lib/components/EmptyState.svelte';
+  import LoadError from '$lib/components/LoadError.svelte';
 
   type Achievement = {
     id: number;
@@ -24,6 +25,7 @@
 
   let achievements: Achievement[] = $state([]);
   let loading = $state(true);
+  let loadError = $state('');
   let hoveredAch: Achievement | null = $state(null);
   let currentPage = $state(1);
   let archivePage = $state(1);
@@ -37,16 +39,21 @@
     legendary: { bg: 'bg-amber-950/80', text: 'text-amber-300', border: 'border-amber-600', label: 'Legendary' },
   };
 
+  async function loadAchievements() {
+    loading = true;
+    loadError = '';
+    try {
+      achievements = await invoke<Achievement[]>('get_achievements');
+    } catch (e) {
+      console.error(e);
+      loadError = String(e);
+    } finally {
+      loading = false;
+    }
+  }
+
   onMount(() => {
-    (async () => {
-      try {
-        achievements = await invoke<Achievement[]>('get_achievements');
-      } catch (e) {
-        console.error(e);
-      } finally {
-        loading = false;
-      }
-    })();
+    void loadAchievements();
 
     const handler = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -64,6 +71,12 @@
 
   const archiveTotalPages = $derived(Math.max(1, Math.ceil(locked.length / pageSize)));
   const paginatedLocked = $derived(locked.slice((archivePage - 1) * pageSize, archivePage * pageSize));
+
+  // Reset pagination when the number of achievements shrinks.
+  $effect(() => {
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (archivePage > archiveTotalPages) archivePage = archiveTotalPages;
+  });
 
   function showTooltip(e: MouseEvent, ach: Achievement) {
     if (hoveredAch?.id === ach.id) {
@@ -96,6 +109,8 @@
 
 {#if loading}
   <div class="text-center text-zinc-500 py-12">{$t('common.loading')}</div>
+{:else if loadError}
+  <LoadError message={loadError} onRetry={loadAchievements} />
 {:else if achievements.length === 0}
   <EmptyState
     icon={Trophy}

@@ -5,6 +5,8 @@
   import { FolderHeart, Plus, X, Trash2, Film, Tv, Clapperboard, Image } from 'lucide-svelte';
   import PageHeader from '$lib/components/PageHeader.svelte';
   import EmptyState from '$lib/components/EmptyState.svelte';
+  import LoadError from '$lib/components/LoadError.svelte';
+  import { titleUrl } from '$lib/titleUrl';
 
   type Collection = {
     id: number;
@@ -27,6 +29,7 @@
 
   let collections: Collection[] = $state([]);
   let loading = $state(true);
+  let loadError = $state('');
   let showCreate = $state(false);
   let newName = $state('');
   let newDesc = $state('');
@@ -35,12 +38,17 @@
   let openedCollection: Collection | null = $state(null);
   let items: CollectionItem[] = $state([]);
   let loadingItems = $state(false);
+  let itemsError = $state('');
 
   async function loadCollections() {
     loading = true;
+    loadError = '';
     try {
       collections = await invoke<Collection[]>('get_collections');
-    } catch (e) { console.error(e); } finally { loading = false; }
+    } catch (e) {
+      console.error(e);
+      loadError = String(e);
+    } finally { loading = false; }
   }
 
   onMount(loadCollections);
@@ -69,9 +77,14 @@
   async function openCollection(c: Collection) {
     openedCollection = c;
     loadingItems = true;
+    itemsError = '';
+    items = [];
     try {
       items = await invoke<CollectionItem[]>('get_collection_items', { collectionId: c.id });
-    } catch (e) { console.error(e); } finally { loadingItems = false; }
+    } catch (e) {
+      console.error(e);
+      itemsError = String(e);
+    } finally { loadingItems = false; }
   }
 
   async function removeItem(userTitleId: number) {
@@ -108,6 +121,8 @@
 
 {#if loading}
   <div class="text-center text-zinc-500 py-12">{$t('common.loading')}</div>
+{:else if loadError}
+  <LoadError message={loadError} onRetry={loadCollections} />
 {:else if collections.length === 0}
   <EmptyState
     icon={FolderHeart}
@@ -153,7 +168,7 @@
           {#if c.description}
             <p class="text-xs text-zinc-500 line-clamp-2 mb-2">{c.description}</p>
           {/if}
-          <p class="text-xs text-gold">{c.item_count} {c.item_count === 1 ? $t('collections.item_one') : $t('collections.item_many')}</p>
+          <p class="text-xs text-gold">{$t('collections.item_count', { values: { count: c.item_count } })}</p>
         </div>
       </div>
     {/each}
@@ -206,6 +221,8 @@
 
       {#if loadingItems}
         <div class="text-center text-zinc-500 py-8">{$t('common.loading')}</div>
+      {:else if itemsError}
+        <LoadError message={itemsError} onRetry={() => openedCollection && openCollection(openedCollection)} />
       {:else if items.length === 0}
         <div class="text-center text-zinc-500 py-8">
           <p>{$t('collections.empty_title')}</p>
@@ -215,7 +232,7 @@
         <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2 md:gap-3">
           {#each items as item (item.user_title_id)}
             <div class="relative group">
-              <a href={`/title/${item.tmdb_id}?type=${item.type_field}`} class="block">
+              <a href={titleUrl(item.type_field, item.tmdb_id)} class="block">
                 {#if item.poster_url}
                   <img src={item.poster_url} alt={item.title} class="w-full aspect-[2/3] object-cover rounded-lg" />
                 {:else}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, locale } from 'svelte-i18n';
+  import { t } from 'svelte-i18n';
   import { Clapperboard } from 'lucide-svelte';
   import { onMount } from 'svelte';
   import { invoke } from '@tauri-apps/api/core';
@@ -7,6 +7,8 @@
   import Pagination from '$lib/components/Pagination.svelte';
   import EmptyState from '$lib/components/EmptyState.svelte';
   import Spinner from '$lib/components/Spinner.svelte';
+  import LoadError from '$lib/components/LoadError.svelte';
+  import { titleUrl } from '$lib/titleUrl';
 
   type LibraryItem = {
     id: number; tmdb_id: number | null; title: string; type_field: string;
@@ -16,6 +18,7 @@
 
   let items: LibraryItem[] = $state([]);
   let loading = $state(true);
+  let loadError = $state('');
   let currentPage = $state(1);
   const pageSize = 50;
   const TMDB_IMG = 'https://image.tmdb.org/t/p/w200';
@@ -46,9 +49,12 @@
   }
 
   async function loadItems() {
+    loading = true;
+    loadError = '';
     try {
       const raw = await invoke<LibraryItem[]>('get_library', { contentType: 'anime' });
       items = raw;
+      if (currentPage > totalPages) currentPage = 1;
       loading = false;
 
       raw.forEach(async (item) => {
@@ -62,21 +68,19 @@
       });
     } catch (e) {
       console.error(e);
+      loadError = String(e);
       loading = false;
     }
   }
 
   onMount(loadItems);
 
-  let lastLocale = $state('');
-  $effect(() => {
-    const l = $locale;
-    if (lastLocale === '') { lastLocale = l; return; }
-    if (lastLocale !== l) { lastLocale = l; loadItems(); }
-  });
-
   const totalPages = $derived(Math.max(1, Math.ceil(items.length / pageSize)));
   const paginatedItems = $derived(items.slice((currentPage - 1) * pageSize, currentPage * pageSize));
+
+  $effect(() => {
+    if (currentPage > totalPages) currentPage = totalPages;
+  });
 
   function posterSrc(item: LibraryItem): string | null {
     if (!item.poster_path) return null;
@@ -92,10 +96,12 @@
   }
 </script>
 
-<PageHeader title={$t('library.anime_title')} subtitle={$t('library.anime_subtitle')} icon={Clapperboard} actionLabel="Найти аниме" actionHref="/search" />
+<PageHeader title={$t('library.anime_title')} subtitle={$t('library.anime_subtitle')} icon={Clapperboard} actionLabel={$t('library.search_anime')} actionHref="/search" />
 
 {#if loading}
   <div class="flex items-center justify-center py-20"><Spinner size={40} /></div>
+{:else if loadError}
+  <LoadError message={loadError} onRetry={loadItems} />
 {:else if items.length === 0}
   <EmptyState
     icon={Clapperboard}
@@ -109,7 +115,7 @@
     {#each paginatedItems as item (item.id)}
       {@const src = posterSrc(item)}
       {@const orig = originalSrc(item)}
-      <a href={`/anime/${item.tmdb_id}`} class="block rounded-xl bg-surface border border-border overflow-hidden hover:border-gold/50 transition-all duration-300">
+      <a href={titleUrl('anime', item.tmdb_id)} class="block rounded-xl bg-surface border border-border overflow-hidden hover:border-gold/50 transition-all duration-300">
         <div class="aspect-[2/3] bg-ink-light overflow-hidden relative">
           <div class="absolute inset-0 flex items-center justify-center text-zinc-600 pointer-events-none"><Clapperboard size={48} /></div>
           {#if src}

@@ -167,7 +167,6 @@
     tv_futurama_seasons:         { icon: 'game-icons:rocket',            color: '#38bdf8', grad: ['#082f49', '#1c1917'] }, // Dup with Orville, but let's leave rocket for Futurama
     tv_american_dad_seasons:     { icon: 'game-icons:alien-bug',         color: '#84cc16', grad: ['#1a2e05', '#1c1917'] }, // Dup with resident alien, but ok
     tv_king_of_hill_seasons:     { icon: 'mdi:propane-tank',             color: '#fbbf24', grad: ['#422006', '#1c1917'] },
-    tv_bojack_horseman:          { icon: 'game-icons:horse-head',        color: '#c084fc', grad: ['#2e1065', '#1c1917'] }, // Dup with bojack from pack 2, but it's the same show
     tv_archer_danger_zone:       { icon: 'game-icons:spy',               color: '#ef4444', grad: ['#450a0a', '#1c1917'] },
     tv_twilight_zone:            { icon: 'game-icons:eye-of-horus',      color: '#a855f7', grad: ['#2e1065', '#1c1917'] },
     tv_ahs_switch:               { icon: 'game-icons:house',             color: '#dc2626', grad: ['#450a0a', '#1c1917'] }, // Dup with Modern Family, but ok

@@ -108,31 +108,55 @@ pub async fn roll_random_batch(
     locale: String,
     user_api_key: Option<String>,
 ) -> Result<Vec<RollResult>, String> {
-    let mut items = Vec::with_capacity(8);
+    use std::collections::HashSet;
+
+    const WANT: usize = 8;
+    const MAX_ATTEMPTS: usize = 32;
+
+    let mut items: Vec<RollResult> = Vec::with_capacity(WANT);
+    let mut seen: HashSet<String> = HashSet::new();
+    let mut attempts = 0usize;
+
+    let key_of = |item: &RollResult| -> String {
+        format!(
+            "{}:{}",
+            item.media_type,
+            item.tmdb_id.or(item.mal_id).unwrap_or_default()
+        )
+    };
 
     if media_type == "movie" || media_type == "tv" {
-        // Для TMDB делаем 8 параллельных запросов (быстро)
-        let mut handles = Vec::new();
-        for _ in 0..8 {
-            let mt = media_type.clone();
-            let loc = locale.clone();
-            let key = user_api_key.clone();
-            handles.push(tokio::spawn(async move {
-                fetch_one(&mt, &loc, key).await
-            }));
-        }
-        for h in handles {
-            if let Ok(res) = h.await {
-                if let Ok(item) = res {
-                    items.push(item);
+        // TMDB: качаем небольшими параллельными пачками, пока не наберём
+        // 8 уникальных тайтлов (или не кончатся попытки). Раньше 8 запросов
+        // могли вернуть один и тот же фильм несколько раз.
+        while items.len() < WANT && attempts < MAX_ATTEMPTS {
+            let batch_size = (WANT - items.len()).min(MAX_ATTEMPTS - attempts).min(8);
+            let mut handles = Vec::with_capacity(batch_size);
+            for _ in 0..batch_size {
+                let mt = media_type.clone();
+                let loc = locale.clone();
+                let key = user_api_key.clone();
+                handles.push(tokio::spawn(async move { fetch_one(&mt, &loc, key).await }));
+            }
+            attempts += batch_size;
+            for h in handles {
+                if let Ok(Ok(item)) = h.await {
+                    if seen.insert(key_of(&item)) {
+                        items.push(item);
+                        if items.len() == WANT { break; }
+                    }
                 }
             }
         }
     } else {
-        // Для аниме просто берём 8 раз из пула
-        for _ in 0..8 {
+        // Аниме: Shikimori-пул / Bangumi. Берём случайные, пока не наберём
+        // 8 уникальных. Пул маленький, поэтому повторы довольно вероятны.
+        while items.len() < WANT && attempts < MAX_ATTEMPTS {
+            attempts += 1;
             if let Ok(item) = fetch_one(&media_type, &locale, user_api_key.clone()).await {
-                items.push(item);
+                if seen.insert(key_of(&item)) {
+                    items.push(item);
+                }
             }
         }
     }

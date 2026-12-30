@@ -47,6 +47,7 @@
     "delete_confirm": "Delete collection?",
     "item_one": "title",
     "item_many": "titles",
+    "item_count": "{count} titles",
     "remove_aria": "Remove",
     "delete_aria": "Delete"
   },
@@ -60,7 +61,10 @@
     "loading": "...",
     "empty": "Nothing found",
     "no_poster": "No poster",
-	"in_library": "In library"
+	"in_library": "In library",
+    "failed_local": "Library search failed: {error}",
+    "failed_tmdb": "TMDB search failed: {error}",
+    "failed_anime": "Anime search failed: {error}"
   },
   "common": {
     "save": "Save",
@@ -69,7 +73,9 @@
     "loading": "Loading...",
     "about": "About",
     "close": "Close",
-    "back": "Back"
+    "back": "Back",
+    "retry": "Retry",
+    "error_title": "Something went wrong"
   },
   "about": {
     "title": "About",
@@ -85,7 +91,11 @@
     "subtitle": "A food for dev",
     "copy": "Copy",
     "copied": "Copied!",
-    "thanks": "Thanks for your support ❤"
+    "thanks": "Thanks for your support ❤",
+    "star_title": "Like 35mm Club? Give it a star",
+    "star_text": "A star on GitHub is the easiest free way to support the project and helps other movie lovers find it.",
+    "star_button": "Star on GitHub",
+    "crypto_label": "or support with crypto"
   },
   "library": {
     "movies_title": "Movies",
@@ -95,7 +105,8 @@
     "anime_title": "Anime",
     "anime_subtitle": "TV, OVA, movies — all in one place",
     "empty": "Nothing added yet",
-    "empty_cta": "Find a movie"
+    "empty_cta": "Find a movie",
+    "search_anime": "Find anime"
   },
   "diary": {
     "title": "Diary",
@@ -117,13 +128,15 @@
     "notes_placeholder": "What did you notice on this rewatch?",
     "save": "Save",
     "cancel": "Cancel",
-    "count": "Rewatched: {count} times",
+    "count": "Rewatches: {count}",
     "saved": "Rewatch logged",
     "show_list": "Show all",
     "hide_list": "Collapse",
 	"diary_tab": "Rewatches",
     "empty": "No rewatches yet",
-    "empty_hint": "Open a title and tap «Rewatch» to log one."
+    "empty_hint": "Open a title and tap «Rewatch» to log one.",
+    "delete_aria": "Delete rewatch",
+    "delete_confirm": "Delete this rewatch?"
   },
   "achievements": {
     "title": "Achievements",
@@ -154,7 +167,11 @@
     "no_achievements": "No achievements yet",
     "no_achievements_hint": "Watch content — rewards will appear here",
     "recent_achievements": "Recent achievements",
-    "change_avatar": "Change avatar"
+    "change_avatar": "Change avatar",
+    "edit_name": "Change name",
+    "badge_title": "General's cockade",
+    "avatar_error": "Failed to upload avatar: {error}",
+    "name_error": "Failed to change name: {error}"
   },
   "ranks": {
     "private": "Private of the Popcorn Troops",
@@ -235,8 +252,13 @@
     "sync_forget": "Forget device",
     "sync_forget_confirm": "Forget this device? You'll have to confirm the connection again.",
     "sync_pair_title": "Connect device?",
-    "sync_pair_description": "New devices found in this Wi-Fi network. Confirm the connection to sync your library.",
+    "sync_pair_description": "New devices found on this Wi-Fi network. Confirm the connection — the other device will also ask you to approve it before syncing your library.",
     "sync_pair_button": "Connect",
+    "sync_pair_request_title": "New device wants to sync",
+    "sync_pair_request_body": "This device is asking to pair. Only accept if you recognise it and you just pressed Sync on it.",
+    "sync_pair_request_accept": "Allow & sync",
+    "sync_pair_request_decline": "Decline",
+    "sync_pair_request_hint": "If you didn't expect this request, decline it. Unknown devices on your Wi-Fi can't get access without your confirmation.",
     "sync_toast_done": "Synced",
     "sync_toast_pairing": "New device found",
     "sync_toast_pairing_hint": "Open Settings → Sync to connect",
@@ -246,7 +268,7 @@
     "clear_cover_cache_done": "Removed {count} files"
   },
     "stats": {
-	"hero_summary": "You've watched {titles} titles — that's {hours} hours of screen time.",
+	"hero_summary": "Titles watched: {titles}. Screen time: {hours} h.",
     "total_short": "total",
     "title": "Statistics",
     "empty_title": "Nothing here yet",
@@ -256,7 +278,7 @@
     "weekdays": "By weekday",
     "weekday_peak": "Most often — {day}",
 	"activity_rings": "Activity rings",
-    "hover_hint": "Hover a segment to see the number",
+    "hover_hint": "Hover, focus or click a segment to see the number",
     "last_12_months": "Last 12 months",
     "rating_short": "Rating",
     "tab_top": "Top",
@@ -318,6 +340,8 @@
     "add_to_collection": "Add to collection",
 	"progress": "Watch progress",
     "fully_watched": "Fully watched!",
-    "your_notes": "Your notes"
+    "your_notes": "Your notes",
+    "studio": "Studio",
+    "rating_aria": "Rate {value}"
   }
 }

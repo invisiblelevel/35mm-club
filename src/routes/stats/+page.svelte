@@ -1,12 +1,14 @@
 <script lang="ts">
   import { invoke } from '@tauri-apps/api/core';
-  import { t } from 'svelte-i18n';
+  import { t, locale } from 'svelte-i18n';
   import { onMount } from 'svelte';
   import {
     BarChart3, Film, Tv, Sparkles, Star, Clock, RotateCcw,
     TrendingUp, Award, CalendarDays, Activity
   } from 'lucide-svelte';
   import EmptyState from '$lib/components/EmptyState.svelte';
+  import LoadError from '$lib/components/LoadError.svelte';
+  import { titleUrl } from '$lib/titleUrl';
 
   type Overview = {
     total_titles: number; total_movies: number; total_tv: number; total_anime: number;
@@ -27,20 +29,35 @@
 
   let stats: StatsFull | null = $state(null);
   let loading = $state(true);
-  let activeTab = $state<'overview' | 'activity' | 'top'>('overview');
+  let loadError = $state('');
+  type StatsTab = 'overview' | 'activity' | 'top';
+  let activeTab = $state<StatsTab>('overview');
+  const tabs: { id: StatsTab; labelKey: string }[] = [
+    { id: 'overview', labelKey: 'stats.tab_overview' },
+    { id: 'activity', labelKey: 'stats.tab_activity' },
+    { id: 'top', labelKey: 'stats.tab_top' },
+  ];
   let mounted = $state(false);
   let hoveredRing = $state<string | null>(null);
   let hoveredSeg = $state<{ ring: string; label: string; value: number } | null>(null);
+  let selectedSeg = $state<RingSeg | null>(null);
 
-  onMount(async () => {
+  async function loadStats() {
+    loading = true;
+    loadError = '';
     try {
       stats = await invoke<StatsFull>('get_stats');
       setTimeout(() => { mounted = true; }, 100);
     } catch (e) {
       console.error('stats failed:', e);
+      loadError = String(e);
     } finally {
       loading = false;
     }
+  }
+
+  onMount(() => {
+    void loadStats();
   });
 
   function formatHours(minutes: number): string {
@@ -50,10 +67,29 @@
     return `${h} ${$t('stats.hours')}`;
   }
 
+  function intlLocale(): string {
+    return $locale || 'en';
+  }
+
   function monthLabel(m: string): string {
-    const [y, mo] = m.split('-');
-    const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    return `${names[parseInt(mo) - 1]} ${y.slice(2)}`;
+    const [y, mo] = m.split('-').map(Number);
+    if (!y || !mo) return m;
+    try {
+      return new Intl.DateTimeFormat(intlLocale(), { month: 'short', year: '2-digit' })
+        .format(new Date(y, mo - 1, 1));
+    } catch {
+      return m;
+    }
+  }
+
+  function weekdayLabels(): string[] {
+    try {
+      const fmt = new Intl.DateTimeFormat(intlLocale(), { weekday: 'short' });
+      // 2023-01-02 was a Monday. Build Mon..Sun in the same order as the stats data (1..6, 0).
+      return [0, 1, 2, 3, 4, 5, 6].map(offset => fmt.format(new Date(2023, 0, 2 + offset)));
+    } catch {
+      return ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    }
   }
 
   // -------- СТАТУСЫ (кольцо для «Обзор») --------
@@ -176,7 +212,7 @@
     const wdMap = new Map<string, number>();
     for (const w of stats.weekdays) wdMap.set(w.weekday, w.count);
     const wdOrder = [1,2,3,4,5,6,0];
-    const wdLabels = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+    const wdLabels = weekdayLabels();
     const wdCounts = wdOrder.map(i => wdMap.get(String(i)) ?? 0);
     const wdTotal = wdCounts.reduce((s, n) => s + n, 0);
     if (wdTotal > 0) {
@@ -206,9 +242,30 @@
     return stats.overview.total_completed + stats.overview.total_rewatches;
   });
 
+  const activeSeg = $derived(hoveredSeg ?? selectedSeg);
+  const activeRing = $derived(hoveredSeg?.ring ?? hoveredRing ?? selectedSeg?.ring ?? null);
+
   function isDimmed(seg: RingSeg): boolean {
-    if (hoveredRing === null) return false;
-    return seg.ring !== hoveredRing;
+    if (activeRing === null) return false;
+    return seg.ring !== activeRing;
+  }
+
+  function hoverSegment(seg: RingSeg) {
+    hoveredRing = seg.ring;
+    hoveredSeg = { ring: seg.ring, label: seg.label, value: seg.value };
+  }
+
+  function clearHoveredSegment() {
+    hoveredRing = null;
+    hoveredSeg = null;
+  }
+
+  function isSelected(seg: RingSeg): boolean {
+    return selectedSeg?.ring === seg.ring && selectedSeg?.label === seg.label;
+  }
+
+  function toggleSelectedSegment(seg: RingSeg) {
+    selectedSeg = isSelected(seg) ? null : seg;
   }
 
   // -------- СТАТУСЫ: круглый путь (используется только в «Обзор») --------
@@ -256,23 +313,21 @@
     <div class="flex items-center justify-center py-20">
       <div class="w-10 h-10 rounded-full border-2 border-gold border-t-transparent animate-spin"></div>
     </div>
+  {:else if loadError}
+    <LoadError message={loadError} onRetry={loadStats} />
   {:else if !stats || stats.overview.total_titles === 0}
-    <EmptyState icon={BarChart3} title={$t('stats.empty_title')} description={$t('stats.empty_desc')} />
+    <EmptyState icon={BarChart3} title={$t('stats.empty_title')} hint={$t('stats.empty_desc')} />
   {:else}
     <!-- Табы -->
     <div class="flex gap-1.5 p-1.5 bg-surface border border-border rounded-2xl w-fit">
-      {#each [
-        { id: 'overview', label: $t('stats.tab_overview') },
-        { id: 'activity', label: $t('stats.tab_activity') },
-        { id: 'top', label: $t('stats.tab_top') },
-      ] as tab}
+      {#each tabs as tab}
         <button
           class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300
-                 {activeTab === tab.id
-                   ? 'bg-gradient-to-b from-gold to-gold-dark text-ink shadow-lg shadow-gold/20'
-                   : 'text-zinc-400 hover:text-zinc-100'}"
+                   {activeTab === tab.id
+                     ? 'bg-gradient-to-b from-gold to-gold-dark text-ink shadow-lg shadow-gold/20'
+                     : 'text-zinc-400 hover:text-zinc-100'}"
           onclick={() => activeTab = tab.id}
-        >{tab.label}</button>
+        >{$t(tab.labelKey)}</button>
       {/each}
     </div>
 
@@ -360,10 +415,10 @@
             <Activity size={18} class="text-gold" />
             {$t('stats.activity_rings')}
           </h3>
-          {#if hoveredSeg}
+          {#if activeSeg}
             <span class="text-xs text-zinc-400">
-              <span class="inline-block w-2 h-2 rounded-full mr-1" style="background: {hoveredSeg.value > 0 ? '#ff9000' : '#555'}"></span>
-              {hoveredSeg.label}: <span class="text-zinc-100 font-medium">{hoveredSeg.value}</span>
+              <span class="inline-block w-2 h-2 rounded-full mr-1" style="background: {activeSeg.value > 0 ? '#ff9000' : '#555'}"></span>
+              {activeSeg.label}: <span class="text-zinc-100 font-medium">{activeSeg.value}</span>
             </span>
           {:else}
             <span class="text-xs text-zinc-500">{$t('stats.hover_hint')}</span>
@@ -372,8 +427,8 @@
 
         <div class="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 py-4">
           <!-- Сам круг -->
-          <div class="relative shrink-0" style="width: 340px; height: 340px;">
-            <svg width="340" height="340" viewBox="0 0 340 340">
+          <div class="relative shrink-0" style="width: min(340px, 100%); aspect-ratio: 1 / 1;">
+            <svg viewBox="0 0 340 340" style="width: 100%; height: 100%; max-width: 100%; display: block;">
               <!-- Фоновые кольца -->
               <circle cx="170" cy="170" r="155" fill="none" stroke="currentColor" class="text-border" stroke-width="1" opacity="0.3" />
               <circle cx="170" cy="170" r="120" fill="none" stroke="currentColor" class="text-border" stroke-width="1" opacity="0.3" />
@@ -381,7 +436,7 @@
 
               <!-- Секторы -->
               {#each rings as seg}
-                {@const isHovered = hoveredSeg?.ring === seg.ring && hoveredSeg?.label === seg.label}
+                {@const isHovered = (hoveredSeg?.ring === seg.ring && hoveredSeg?.label === seg.label) || isSelected(seg)}
                 <path
                   d={donutPath(
                     170, 170,
@@ -391,15 +446,22 @@
                   )}
                   fill={seg.color}
                   opacity={mounted ? (isDimmed(seg) ? 0.15 : 1) : 0}
-                  class="transition-all duration-300 cursor-pointer"
+                  class="transition-all duration-300 cursor-pointer focus:outline-none"
                   style="transform-origin: 170px 170px; transform: scale({isHovered ? 1.02 : 1});"
-                  onmouseenter={() => {
-                    hoveredRing = seg.ring;
-                    hoveredSeg = { ring: seg.ring, label: seg.label, value: seg.value };
-                  }}
-                  onmouseleave={() => {
-                    hoveredRing = null;
-                    hoveredSeg = null;
+                  tabindex="0"
+                  role="button"
+                  aria-label={`${seg.label}: ${seg.value}`}
+                  aria-pressed={isSelected(seg)}
+                  onmouseenter={() => hoverSegment(seg)}
+                  onmouseleave={clearHoveredSegment}
+                  onfocus={() => hoverSegment(seg)}
+                  onblur={clearHoveredSegment}
+                  onclick={() => toggleSelectedSegment(seg)}
+                  onkeydown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleSelectedSegment(seg);
+                    }
                   }}
                 />
               {/each}
@@ -419,7 +481,7 @@
           <div class="flex flex-col gap-5 w-full lg:w-80">
             <!-- Рейтинги -->
             <div
-              class="p-3 rounded-2xl border border-border transition-all cursor-pointer {hoveredRing === 'ratings' ? 'border-gold/60 bg-gold/5' : 'bg-ink-light/30'}"
+              class="p-3 rounded-2xl border border-border transition-all cursor-pointer {activeRing === 'ratings' ? 'border-gold/60 bg-gold/5' : 'bg-ink-light/30'}"
               onmouseenter={() => { hoveredRing = 'ratings'; hoveredSeg = null; }}
               onmouseleave={() => { hoveredRing = null; }}
             >
@@ -444,7 +506,7 @@
 
             <!-- Месяцы -->
             <div
-              class="p-3 rounded-2xl border border-border transition-all cursor-pointer {hoveredRing === 'months' ? 'border-gold/60 bg-gold/5' : 'bg-ink-light/30'}"
+              class="p-3 rounded-2xl border border-border transition-all cursor-pointer {activeRing === 'months' ? 'border-gold/60 bg-gold/5' : 'bg-ink-light/30'}"
               onmouseenter={() => { hoveredRing = 'months'; hoveredSeg = null; }}
               onmouseleave={() => { hoveredRing = null; }}
             >
@@ -462,7 +524,7 @@
 
             <!-- Дни недели -->
             <div
-              class="p-3 rounded-2xl border border-border transition-all cursor-pointer {hoveredRing === 'weekdays' ? 'border-gold/60 bg-gold/5' : 'bg-ink-light/30'}"
+              class="p-3 rounded-2xl border border-border transition-all cursor-pointer {activeRing === 'weekdays' ? 'border-gold/60 bg-gold/5' : 'bg-ink-light/30'}"
               onmouseenter={() => { hoveredRing = 'weekdays'; hoveredSeg = null; }}
               onmouseleave={() => { hoveredRing = null; }}
             >
@@ -474,7 +536,7 @@
                 </div>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                {#each ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'] as d, i}
+                {#each weekdayLabels() as d, i}
                   <div class="flex items-center gap-1 text-[11px] text-zinc-400">
                     <span class="w-2 h-2 rounded-sm" style="background: {WEEKDAYS_PALETTE[i % WEEKDAYS_PALETTE.length]}"></span>
                     {d}
@@ -499,7 +561,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4">
             {#each stats.top_rated as item, i}
               <a
-                href={item.type_field === 'anime' ? `/anime/${item.tmdb_id}` : `/title/${item.tmdb_id}?type=${item.type_field}`}
+                href={titleUrl(item.type_field, item.tmdb_id)}
                 class="group relative rounded-2xl overflow-hidden bg-ink-light border border-border hover:border-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40"
               >
                 <div class="aspect-[2/3] overflow-hidden relative">
@@ -537,7 +599,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4">
             {#each stats.most_rewatched as item, i}
               <a
-                href={item.type_field === 'anime' ? `/anime/${item.tmdb_id}` : `/title/${item.tmdb_id}?type=${item.type_field}`}
+                href={titleUrl(item.type_field, item.tmdb_id)}
                 class="group relative rounded-2xl overflow-hidden bg-ink-light border border-border hover:border-gold/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40"
               >
                 <div class="aspect-[2/3] overflow-hidden relative">

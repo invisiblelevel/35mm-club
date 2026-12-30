@@ -1,0 +1,383 @@
+name: Release
+
+# Builds and publishes 35mm Club for every platform when a version tag is pushed:
+#
+#   git tag v1.4.0
+#   git push origin v1.4.0
+#
+# Pipeline
+#   prepare  creates (or reuses) a DRAFT GitHub release for the tag
+#   desktop  builds Windows (.exe/.msi), Linux (.AppImage/.deb/.rpm) and the
+#            macOS universal .dmg in parallel and uploads them to that release
+#   android  builds the Android APK and uploads it to the same release
+#   publish  checks the expected assets exist and only then publishes the release
+#
+# If any build job fails, the release stays a draft.
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   TMDB_API_KEY               TMDB v3 API key. It is baked into the binaries at
+#                              compile time; without it TMDB metadata/search is empty.
+#   ANDROID_KEYSTORE_BASE64    base64 of the Android upload keystore (*.jks)
+#   ANDROID_KEYSTORE_PASSWORD  keystore password
+#   ANDROID_KEY_ALIAS          key alias
+#   ANDROID_KEY_PASSWORD       key password
+#
+# If the four Android signing secrets are missing or incomplete, the workflow
+# falls back to a debug-signed APK (published as
+# 35mm-Club_<version>_android-debug.apk) instead of failing. Keystores are only
+# decoded into $RUNNER_TEMP and are never committed.
+#
+# Manual re-run: Actions -> Release -> Run workflow and enter an existing tag
+# (for example v1.4.0).
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build and publish (for example v1.4.0)'
+        required: true
+        type: string
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+permissions:
+  contents: write
+
+# Never run two releases for the same tag at once, and never cancel one midway.
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare draft release
+    runs-on: ubuntu-latest
+    outputs:
+      release_id: ${{ steps.release.outputs.release_id }}
+      draft: ${{ steps.release.outputs.draft }}
+    steps:
+      - name: Create or reuse the release
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Refusing to release from '$TAG' - expected a v-prefixed version tag such as v1.4.0."
+            exit 1
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            is_draft="$(gh release view "$TAG" --json isDraft --jq .isDraft)"
+            echo "Reusing the existing release for $TAG (draft=$is_draft)."
+          else
+            gh release create "$TAG" \
+              --verify-tag \
+              --draft \
+              --generate-notes \
+              --title "35mm Club $TAG"
+            is_draft="true"
+            echo "Created a draft release for $TAG."
+          fi
+
+          release_id="$(gh release view "$TAG" --json databaseId --jq .databaseId)"
+          echo "release_id=$release_id" >> "$GITHUB_OUTPUT"
+          echo "draft=$is_draft" >> "$GITHUB_OUTPUT"
+
+  desktop:
+    name: Desktop - ${{ matrix.name }}
+    needs: prepare
+    runs-on: ${{ matrix.platform }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            slug: windows-x64
+            platform: windows-latest
+            args: ''
+            rust-targets: ''
+          - name: Linux x64
+            slug: linux-x64
+            platform: ubuntu-22.04
+            args: ''
+            rust-targets: ''
+          - name: macOS universal
+            slug: macos-universal
+            platform: macos-latest
+            args: --target universal-apple-darwin
+            rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust-targets }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+          key: ${{ matrix.slug }}
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libgtk-3-dev \
+            libfuse2 \
+            rpm \
+            xdg-utils \
+            file
+
+      - name: Install frontend dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build and upload desktop bundles
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          # Lets appimagetool run on runners/containers without FUSE access.
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        with:
+          # The release was created once by `prepare`; every platform uploads to
+          # that exact release id instead of racing to find or create it.
+          releaseId: ${{ needs.prepare.outputs.release_id }}
+          tagName: ${{ env.TAG }}
+          releaseDraft: ${{ needs.prepare.outputs.draft == 'true' }}
+          uploadUpdaterJson: false
+          args: ${{ matrix.args }}
+
+  android:
+    name: Android APK
+    needs: prepare
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install Rust stable with Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+          key: android
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Setup Android NDK
+        id: ndk
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r29
+          link-to-sdk: true
+
+      - name: Export NDK_HOME
+        shell: bash
+        env:
+          NDK_PATH: ${{ steps.ndk.outputs.ndk-path }}
+        run: |
+          set -euo pipefail
+          test -d "$NDK_PATH"
+          echo "NDK_HOME=$NDK_PATH" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$NDK_PATH" >> "$GITHUB_ENV"
+
+      - name: Install Linux dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libgtk-3-dev \
+            xdg-utils
+
+      - name: Install frontend dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Initialize Tauri Android project
+        shell: bash
+        run: |
+          set -euo pipefail
+          # src-tauri/gen/ is gitignored, so CI generates the wrapper from scratch.
+          if [ ! -d src-tauri/gen/android ]; then
+            npx tauri android init --ci --skip-targets-install
+          fi
+
+      - name: Patch Android manifest permissions
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          manifest = Path("src-tauri/gen/android/app/src/main/AndroidManifest.xml")
+          xml = manifest.read_text()
+          # Needed by the Rust MulticastLock code so Wi-Fi sync discovery works.
+          permissions = [
+              "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+              "android.permission.ACCESS_WIFI_STATE",
+          ]
+          missing = [p for p in permissions if p not in xml]
+          if missing:
+              marker = '<uses-permission android:name="android.permission.INTERNET" />'
+              if marker not in xml:
+                  raise SystemExit("INTERNET permission not found in AndroidManifest.xml")
+              extra = "".join(
+                  f'\n    <uses-permission android:name="{p}" />' for p in missing
+              )
+              xml = xml.replace(marker, marker + extra, 1)
+              manifest.write_text(xml)
+              print("Added Android permissions:", ", ".join(missing))
+          else:
+              print("Android sync permissions already present")
+          PY
+
+      - name: Configure Android signing
+        id: signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] \
+            && [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] \
+            && [ -n "${ANDROID_KEY_ALIAS:-}" ] \
+            && [ -n "${ANDROID_KEY_PASSWORD:-}" ]; then
+            base64 -d <<< "$ANDROID_KEYSTORE_BASE64" > "$RUNNER_TEMP/upload-keystore.jks"
+            # The generated Gradle template reads storePassword/keyPassword;
+            # `password` is kept for older templates.
+            cat > src-tauri/gen/android/keystore.properties <<EOF
+          storeFile=$RUNNER_TEMP/upload-keystore.jks
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          keyPassword=$ANDROID_KEY_PASSWORD
+          password=$ANDROID_KEY_PASSWORD
+          EOF
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "Android release signing is configured."
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Android signing secrets are missing or incomplete - building a debug-signed APK instead of a signed release APK."
+          fi
+
+      - name: Build Android APK
+        shell: bash
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          ANDROID_SIGNED: ${{ steps.signing.outputs.signed }}
+        run: |
+          set -euo pipefail
+          if [ "$ANDROID_SIGNED" = "true" ]; then
+            npx tauri android build --apk --ci
+            echo "APK_MODE=release" >> "$GITHUB_ENV"
+          else
+            npx tauri android build --apk --debug --ci
+            echo "APK_MODE=debug" >> "$GITHUB_ENV"
+          fi
+
+      - name: Upload APK to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          mapfile -t apks < <(find src-tauri/gen/android/app/build/outputs/apk -type f -name '*.apk' | sort)
+          if [ "${#apks[@]}" -eq 0 ]; then
+            echo "::error::The Android build produced no APK."
+            find src-tauri/gen/android/app/build/outputs -maxdepth 6 -type f || true
+            exit 1
+          fi
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one universal APK, found ${#apks[@]}:"
+            printf '  %s\n' "${apks[@]}"
+            exit 1
+          fi
+          if [ "$APK_MODE" = "release" ]; then
+            asset="35mm-Club_${version}_android.apk"
+          else
+            asset="35mm-Club_${version}_android-debug.apk"
+          fi
+          cp "${apks[0]}" "$RUNNER_TEMP/$asset"
+          gh release upload "$TAG" "$RUNNER_TEMP/$asset" --clobber
+          echo "Uploaded $asset"
+
+  publish:
+    name: Publish release
+    needs: [prepare, desktop, android]
+    if: needs.prepare.outputs.draft == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify assets and publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          assets="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
+          echo "Assets attached to $TAG:"
+          echo "$assets"
+
+          # Every platform must be present before the draft becomes public.
+          for pattern in '\.exe$' '\.apk$' '\.AppImage$' '\.deb$' '\.rpm$' '\.dmg$'; do
+            if ! grep -Eq "$pattern" <<< "$assets"; then
+              echo "::error::Release $TAG is missing an asset matching $pattern - keeping it as a draft."
+              exit 1
+            fi
+          done
+
+          gh release edit "$TAG" --draft=false --latest
+          echo "Published 35mm Club $TAG."

@@ -31,5 +31,15 @@
   "source_shikimori": "Shikimori",
   "source_bangumi": "Bangumi",
   "minutes_short": "分钟",
-  "episodes_short": "集"
+  "episodes_short": "集",
+  "hours_short": "小时",
+  "spin_hint": "交给命运",
+  "winner": "中选",
+  "result_title": "今晚之选",
+  "tabs_label": "内容类型",
+  "checking_library": "正在检查媒体库...",
+  "history_clear": "清除",
+  "history_clear_label": "清除历史记录",
+  "error_empty": "无法加载影片，请重试。",
+  "error_no_id": "缺少可添加的 ID"
 }

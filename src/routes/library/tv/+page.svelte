@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, locale } from 'svelte-i18n';
+  import { t } from 'svelte-i18n';
   import { Tv } from 'lucide-svelte';
   import { onMount } from 'svelte';
   import { invoke } from '@tauri-apps/api/core';
@@ -7,6 +7,8 @@
   import EmptyState from '$lib/components/EmptyState.svelte';
   import Pagination from '$lib/components/Pagination.svelte';
   import Spinner from '$lib/components/Spinner.svelte';
+  import LoadError from '$lib/components/LoadError.svelte';
+  import { titleUrl } from '$lib/titleUrl';
 
   type LibraryItem = {
     id: number; tmdb_id: number | null; title: string; type_field: string;
@@ -21,6 +23,7 @@
 
   let items = $state<DisplayItem[]>([]);
   let loading = $state(true);
+  let loadError = $state('');
   let currentPage = $state(1);
   const pageSize = 50;
   const TMDB_IMG = 'https://image.tmdb.org/t/p/w200';
@@ -64,6 +67,8 @@
   }
 
   async function loadItems() {
+    loading = true;
+    loadError = '';
     try {
       const raw = await invoke<LibraryItem[]>('get_library', { contentType: 'tv' });
 
@@ -73,6 +78,7 @@
         display_src: makeDisplaySrc(item.poster_path),
         original_src: makeOriginalSrc(item.poster_path),
       }));
+      if (currentPage > totalPages) currentPage = 1;
       loading = false;
 
       // Фоном кэшируем
@@ -92,33 +98,33 @@
       });
     } catch (e) {
       console.error(e);
+      loadError = String(e);
       loading = false;
     }
   }
 
   onMount(loadItems);
 
-  let lastLocale = $state('');
-  $effect(() => {
-    const l = $locale;
-    if (lastLocale === '') { lastLocale = l; return; }
-    if (lastLocale !== l) { lastLocale = l; loadItems(); }
-  });
-
   const totalPages = $derived(Math.max(1, Math.ceil(items.length / pageSize)));
   const paginatedItems = $derived(items.slice((currentPage - 1) * pageSize, currentPage * pageSize));
+
+  $effect(() => {
+    if (currentPage > totalPages) currentPage = totalPages;
+  });
 </script>
 
 <PageHeader title={$t('library.tv_title')} subtitle={$t('library.tv_subtitle')} icon={Tv} actionLabel={$t('library.empty_cta')} actionHref="/search" />
 
 {#if loading}
   <div class="flex items-center justify-center py-20"><Spinner size={40} /></div>
+{:else if loadError}
+  <LoadError message={loadError} onRetry={loadItems} />
 {:else if items.length === 0}
   <EmptyState icon={Tv} title={$t('library.empty')} ctaLabel={$t('library.empty_cta')} ctaHref="/search" />
 {:else}
   <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
     {#each paginatedItems as item (item.id)}
-      <a href={`/title/${item.tmdb_id}?type=tv`} class="block rounded-xl bg-surface border border-border overflow-hidden hover:border-gold/50 transition-all duration-300">
+      <a href={titleUrl('tv', item.tmdb_id)} class="block rounded-xl bg-surface border border-border overflow-hidden hover:border-gold/50 transition-all duration-300">
         <div class="aspect-[2/3] bg-ink-light overflow-hidden relative">
           <div class="absolute inset-0 flex items-center justify-center text-zinc-600 pointer-events-none"><Tv size={48} /></div>
           {#if item.display_src}

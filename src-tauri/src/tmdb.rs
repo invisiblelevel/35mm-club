@@ -253,7 +253,15 @@ pub async fn search_movies(query: &str, media_type: &str, user_api_key: Option<S
 
     let data: TmdbSearchResponse = response.json().await.map_err(|e| e.to_string())?;
 
-    let items = data.results.into_iter().map(|r| {
+    // search/multi возвращает ещё и людей (person). Их нельзя показывать
+    // как фильмы и тем более добавлять в библиотеку.
+    let items = data.results.into_iter().filter(|r| {
+        match r.media_type.as_deref() {
+            Some("movie") | Some("tv") => true,
+            Some(_) if media_type == "multi" => false,
+            _ => true,
+        }
+    }).map(|r| {
         let title = r.title.or(r.name).or(r.original_title).or(r.original_name).unwrap_or_else(|| "Unknown".to_string());
         let date = r.release_date.or(r.first_air_date);
         let year = date.as_ref().and_then(|d| d.split('-').next()).and_then(|y| y.parse::<i64>().ok());

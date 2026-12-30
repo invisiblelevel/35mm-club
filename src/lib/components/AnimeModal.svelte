@@ -85,6 +85,8 @@
         payload: {
           mal_id: item.mal_id,
           title: item.title,
+          title_original: item.title_original,
+          average_score: item.average_score,
           description: description,
           cover_url: coverForDb,
           episodes: item.episodes,

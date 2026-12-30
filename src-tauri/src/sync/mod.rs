@@ -4,6 +4,7 @@ pub mod crdt;
 pub mod discovery;
 pub mod identity;
 pub mod log;
+pub mod pairing;
 pub mod transport;
 pub mod types;
 

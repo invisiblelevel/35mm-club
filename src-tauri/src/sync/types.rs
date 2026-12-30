@@ -1,10 +1,42 @@
 use serde::{Deserialize, Serialize};
 
 /// Версия протокола. Меняем при несовместимых изменениях.
-pub const PROTOCOL_VERSION: u32 = 1;
+///
+/// v2: proof-of-possession (подписи Ready/ReadyAck/Batch/BatchAck, session_id),
+///     подтверждение только непрерывно применённого префикса seq, лимиты сообщений.
+pub const PROTOCOL_VERSION: u32 = 2;
 
 /// Размер батча при передаче изменений.
 pub const BATCH_SIZE: usize = 200;
+
+/// Максимальный размер одной JSON-строки сообщения (включая перевод строки).
+pub const MAX_MESSAGE_BYTES: usize = 8 * 1024 * 1024;
+
+/// Мягкий бюджет байт payload'ов на один батч (с запасом под лимит строки).
+pub const MAX_BATCH_BYTES: usize = 6 * 1024 * 1024;
+
+/// Максимальное число записей в одном входящем Batch (с запасом от BATCH_SIZE).
+pub const MAX_RECORDS_PER_BATCH: usize = 512;
+
+/// Максимальный размер payload одной записи SyncRecord.
+pub const MAX_RECORD_PAYLOAD_BYTES: usize = 2 * 1024 * 1024;
+
+/// Максимальное число батчей в одном направлении за одну сессию
+/// (защита от бесконечного цикла со стороны пира).
+pub const MAX_BATCHES_PER_SYNC: u64 = 100_000;
+
+/// Верхняя граница seq / курсоров. 2^53-1 — безопасное целое для JS-фронтенда.
+pub const MAX_SEQ: i64 = 9_007_199_254_740_991;
+
+/// Таймаут чтения одного сообщения (сек). Ожидание согласия на спаривание
+/// идёт отдельно и дольше (см. sync::pairing::PAIR_REQUEST_TIMEOUT).
+pub const READ_TIMEOUT_SECS: u64 = 30;
+/// Таймаут записи одного сообщения (сек).
+pub const WRITE_TIMEOUT_SECS: u64 = 30;
+/// Таймаут установки TCP-соединения (сек).
+pub const CONNECT_TIMEOUT_SECS: u64 = 10;
+/// Максимум одновременно обслуживаемых входящих соединений.
+pub const MAX_INCOMING_CONNECTIONS: usize = 16;
 
 /// Сколько ждём mDNS при поиске (мс).
 pub const DISCOVERY_TIMEOUT_MS: u64 = 3000;
@@ -111,21 +143,40 @@ pub enum SyncMessage {
     /// Клиент → сервер: «готов принять». Передаёт свои last_pulled_seq.
     Ready {
         last_pulled_seq: i64, // какой seq ОТ ЭТОГО пира мы уже применили
+        /// Идентификатор сессии (SHA-256 от ролей, device_id и обоих nonce).
+        session_id: String,
+        /// Подпись Ed25519 (ключом из Hello) над "ready" + session_id + last_pulled_seq.
+        /// Доказывает владение приватным ключом и свежесть (nonce сервера).
+        signature: String,
     },
     /// Сервер → клиент: «готов», передаёт свои last_pulled_seq.
     ReadyAck {
         last_pulled_seq: i64, // какой seq ОТ ЭТОГО клиента сервер уже применил
+        session_id: String,
+        /// Подпись сервера над "ready_ack" + session_id + last_pulled_seq.
+        signature: String,
     },
     /// Одна сторона → другая: батч изменений.
     Batch {
         records: Vec<SyncRecord>,
         /// true, если это последний батч.
         last: bool,
+        /// Номер батча в этом направлении внутри сессии (с 0).
+        batch_seq: u64,
+        session_id: String,
+        /// Подпись отправителя над "batch" + session_id + batch_seq + last + sha256(records).
+        signature: String,
     },
     /// Подтверждение получения батча.
     BatchAck {
-        /// До какого seq применили.
+        /// Курсор получателя: последний seq НЕПРЕРЫВНО применённого префикса.
+        /// Может быть меньше максимального seq в батче, если в нём есть
+        /// отложенная запись (Deferred) — тогда отправитель повторит её позже.
         applied_seq: i64,
+        batch_seq: u64,
+        session_id: String,
+        /// Подпись получателя над "batch_ack" + session_id + batch_seq + applied_seq.
+        signature: String,
     },
     /// Всё, синк завершён.
     Bye {
@@ -170,6 +221,9 @@ pub enum SyncError {
     ProtocolMismatch { remote: u32, local: u32 },
     UnknownPeer,
     BadSignature,
+    Pairing(String),
+    Timeout(String),
+    MessageTooLarge { limit: usize },
     Io(String),
     Internal(String),
 }
@@ -182,6 +236,11 @@ impl std::fmt::Display for SyncError {
             }
             SyncError::UnknownPeer => write!(f, "Устройство не спарено"),
             SyncError::BadSignature => write!(f, "Неверная подпись handshake"),
+            SyncError::Pairing(s) => write!(f, "Спаривание не подтверждено: {}", s),
+            SyncError::Timeout(s) => write!(f, "Таймаут: {}", s),
+            SyncError::MessageTooLarge { limit } => {
+                write!(f, "Сообщение превышает лимит {} байт", limit)
+            }
             SyncError::Io(s) => write!(f, "Сетевая ошибка: {}", s),
             SyncError::Internal(s) => write!(f, "Внутренняя ошибка: {}", s),
         }

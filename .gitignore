@@ -24,7 +24,11 @@ pnpm-debug.log*
 # === Tauri / Rust ===
 src-tauri/target/
 src-tauri/gen/
-src-tauri/Cargo.lock
+
+# === Signing (never commit keystores) ===
+*.jks
+*.keystore
+keystore.properties
 
 # === IDE / OS ===
 .vscode/

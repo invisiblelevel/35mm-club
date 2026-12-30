@@ -1,5 +1,6 @@
 mod achievements;
 mod anilist;
+mod backup;
 mod bangumi;
 mod commands;
 mod cover_cache;
@@ -11,6 +12,9 @@ mod shikimori;
 mod sync;
 mod tmdb;
 mod tv_tracker;
+
+#[cfg(test)]
+mod tests;
 
 use db::Database;
 use std::sync::Arc;
@@ -94,6 +98,7 @@ pub fn run() {
 
                 // 2. Запускаем TCP listener
                 match sync::transport::start_listener(
+                    app_handle.clone(),
                     db_clone.clone(),
                     identity_clone.device_id.clone(),
                     port,
@@ -135,7 +140,6 @@ pub fn run() {
             commands::get_stats,
             commands::get_profile,
             commands::update_profile,
-            commands::award_xp,
             commands::reset_all_data,
             commands::get_achievements,
             commands::get_library,
@@ -185,6 +189,8 @@ pub fn run() {
             sync::commands::sync_forget_peer,
             sync::commands::sync_now,
             sync::commands::sync_pair_and_sync,
+            sync::commands::sync_respond_pair_request,
+            sync::commands::sync_get_pending_pair_requests,
             // Рулетка
             roulette::roll_random,
 			roulette::roll_random_batch,

@@ -466,7 +466,7 @@ VALUES
     ('tv_arcane_league', 'franchise', 'game-icons:magic-potion', 60, 'global', 'epic', 'tv_episodes_completed', 94605, 1, 0, 'achievements.ach.tv_arcane_league.title', 'achievements.ach.tv_arcane_league.desc'),
 
     -- ANIME
-    ('anime_konosuba_party', 'anime', 'game-icons:beer-stein', 80, 'global', 'epic', 'anime_franchise_completed', 30831, 1, 0, 'achievements.ach.anime_konosuba_party.title', 'achievements.ach.anime_konosuba_party.desc'),
+    ('anime_konosuba_party', 'anime', 'game-icons:beer-stein', 80, 'global', 'epic', 'anime_franchise_completed', 30831, 3, 0, 'achievements.ach.anime_konosuba_party.title', 'achievements.ach.anime_konosuba_party.desc'),
     ('anime_pingpong_club', 'anime', 'game-icons:ping-pong-bat', 50, 'global', 'rare', 'anime_episodes_completed', 914, 1, 0, 'achievements.ach.anime_pingpong_club.title', 'achievements.ach.anime_pingpong_club.desc'),
     ('anime_prison_school', 'anime', 'game-icons:handcuffs', 60, 'global', 'epic', 'anime_franchise_completed', 30240, 2, 0, 'achievements.ach.anime_prison_school.title', 'achievements.ach.anime_prison_school.desc'),
     ('anime_redo_healer', 'anime', 'game-icons:healing', 60, 'global', 'epic', 'anime_episodes_completed', 40750, 1, 0, 'achievements.ach.anime_redo_healer.title', 'achievements.ach.anime_redo_healer.desc'),

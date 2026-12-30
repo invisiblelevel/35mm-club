@@ -6,6 +6,7 @@
   import { readFile } from '@tauri-apps/plugin-fs';
   import { User, Trophy, Film, Tv, Clapperboard, Camera, Pencil, Check, X } from 'lucide-svelte';
   import AchievementIcon from '$lib/components/AchievementIcon.svelte';
+  import LoadError from '$lib/components/LoadError.svelte';
 
   type UserProfile = {
     username: string;
@@ -29,8 +30,9 @@
     unlocked: boolean; unlocked_at: string | null;
   };
 
-  let profile: UserProfile | null = $state(null);
+  let profile = $state<UserProfile | null>(null);
   let loading = $state(true);
+  let loadError = $state('');
   let activeTab = $state<'movie' | 'tv' | 'anime'>('movie');
   let counts = $state({ movie: 0, tv: 0, anime: 0 });
   let completed = $state({ movie: 0, tv: 0, anime: 0 });
@@ -77,6 +79,7 @@
   let xpProgressPercent = $derived(profile ? Math.min(100, ((profile.xp - xpStart) / (xpEnd - xpStart)) * 100) : 0);
 
   async function loadProfile() {
+    loadError = '';
     try {
       profile = await invoke<UserProfile>('get_profile');
       const movies = await invoke<LibraryItem[]>('get_library', { contentType: 'movie' });
@@ -94,15 +97,17 @@
       recentAchievements = allAch.filter(a => a.unlocked).slice(0, 12);
     } catch (e) {
       console.error(e);
+      loadError = String(e);
     } finally {
       loading = false;
     }
   }
 
-  onMount(async () => {
-    await loadProfile();
+  onMount(() => {
     const handler = () => loadProfile();
     window.addEventListener('35mm-data-changed', handler);
+    void loadProfile();
+    // Return the cleanup synchronously: an async onMount callback would hand Svelte a Promise.
     return () => window.removeEventListener('35mm-data-changed', handler);
   });
 
@@ -129,7 +134,7 @@
       await invoke<string>('set_avatar', { imageData: base64 });
       await loadProfile();
     } catch (e) {
-      alert('Avatar upload failed: ' + String(e));
+      alert($t('profile.avatar_error', { values: { error: String(e) } }));
     } finally {
       uploading = false;
     }
@@ -148,7 +153,7 @@
       editingName = false;
       await loadProfile();
     } catch (e) {
-      alert('Ошибка: ' + e);
+      alert($t('profile.name_error', { values: { error: String(e) } }));
     }
   }
 
@@ -186,8 +191,18 @@
 
 {#if loading}
   <div class="text-center text-zinc-500 py-20">{$t('common.loading')}</div>
+{:else if loadError && !profile}
+  <div class="max-w-5xl mx-auto">
+    <LoadError message={loadError} onRetry={() => { loading = true; void loadProfile(); }} />
+  </div>
 {:else if profile}
   <div class="max-w-5xl mx-auto space-y-6">
+    {#if loadError}
+      <div class="p-3 rounded-lg bg-red-950/50 border border-red-800 text-xs text-red-200 flex items-start justify-between gap-3">
+        <pre class="whitespace-pre-wrap break-words flex-1">{loadError}</pre>
+        <button type="button" onclick={() => { loading = true; void loadProfile(); }} class="shrink-0 underline hover:text-white">{$t('common.retry')}</button>
+      </div>
+    {/if}
     <div class="relative rounded-2xl overflow-hidden bg-surface border border-border p-4 md:p-8">
       <div class="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-6">
         <button
@@ -229,7 +244,7 @@
               <button
                 onclick={startEditName}
                 class="flex items-center gap-2 text-left group/edit cursor-pointer min-h-[44px] px-2 -mx-2 rounded-lg active:bg-ink-light/50 md:active:bg-transparent transition-colors"
-                title="Изменить имя"
+                title={$t('profile.edit_name')}
               >
                 <h1 class="font-display text-2xl md:text-3xl font-bold truncate">{profile.username}</h1>
                 <Pencil size={16} class="text-zinc-500 group-hover/edit:text-gold md:opacity-0 md:group-hover:opacity-100 transition-opacity shrink-0" />
@@ -240,7 +255,7 @@
 
           {#if starCount > 0 && !editingName}
             <div class="flex justify-center md:justify-start mb-2">
-              <div class="relative" title="Генеральская кокарда">
+              <div class="relative" title={$t('profile.badge_title')}>
                 <div
                   class="relative flex h-7 rounded-sm overflow-hidden"
                   style="
@@ -290,7 +305,7 @@
           </div>
           <div class="flex justify-between text-xs text-zinc-500 max-w-md mx-auto md:mx-0">
             <span>{profile.xp} XP</span>
-            <span>{profile.xp_to_next_level} XP до Lv. {profile.level + 1}</span>
+            <span>{$t('profile.next_level', { values: { xp: profile.xp_to_next_level } })}</span>
           </div>
         </div>
 

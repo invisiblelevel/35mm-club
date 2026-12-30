@@ -47,6 +47,7 @@
     "delete_confirm": "删除收藏集？",
     "item_one": "个条目",
     "item_many": "个条目",
+    "item_count": "{count} 个条目",
     "remove_aria": "移除",
     "delete_aria": "删除"
   },
@@ -60,7 +61,10 @@
     "loading": "...",
     "empty": "未找到结果",
     "no_poster": "无海报",
-    "in_library": "在媒体库中"
+    "in_library": "在媒体库中",
+    "failed_local": "媒体库搜索失败：{error}",
+    "failed_tmdb": "TMDB 搜索失败：{error}",
+    "failed_anime": "动漫搜索失败：{error}"
   },
   "common": {
     "save": "保存",
@@ -69,7 +73,9 @@
     "loading": "加载中...",
     "about": "关于",
     "close": "关闭",
-    "back": "返回"
+    "back": "返回",
+    "retry": "重试",
+    "error_title": "出错了"
   },
   "about": {
     "title": "关于",
@@ -85,7 +91,11 @@
     "subtitle": "请开发者抽根烟",
     "copy": "复制",
     "copied": "已复制！",
-    "thanks": "感谢您的支持 ❤"
+    "thanks": "感谢您的支持 ❤",
+    "star_title": "喜欢 35mm Club？点个 Star 吧",
+    "star_text": "在 GitHub 上点 Star 是最简单的免费支持方式，也能帮助更多影迷发现这个项目。",
+    "star_button": "在 GitHub 上点 Star",
+    "crypto_label": "或通过加密货币支持"
   },
   "library": {
     "movies_title": "电影",
@@ -95,7 +105,8 @@
     "anime_title": "动漫",
     "anime_subtitle": "TV、OVA、电影——尽在一处",
     "empty": "暂无添加内容",
-    "empty_cta": "搜索电影"
+    "empty_cta": "搜索电影",
+    "search_anime": "搜索动漫"
   },
   "diary": {
     "title": "观影日记",
@@ -123,7 +134,9 @@
     "hide_list": "收起",
 	"diary_tab": "重看",
     "empty": "暂无重看记录",
-    "empty_hint": "打开作品并点击「重看」来记录。"
+    "empty_hint": "打开作品并点击「重看」来记录。",
+    "delete_aria": "删除重看记录",
+    "delete_confirm": "删除这条重看记录？"
   },
   "achievements": {
     "title": "成就",
@@ -154,7 +167,11 @@
     "no_achievements": "尚未获得成就",
     "no_achievements_hint": "观看内容——奖励将显示在此",
     "recent_achievements": "最近成就",
-    "change_avatar": "更换头像"
+    "change_avatar": "更换头像",
+    "edit_name": "修改名称",
+    "badge_title": "将军帽徽",
+    "avatar_error": "头像上传失败：{error}",
+    "name_error": "修改名称失败：{error}"
   },
   "ranks": {
     "private": "爆米花部队列兵",
@@ -235,8 +252,13 @@
     "sync_forget": "忘记设备",
     "sync_forget_confirm": "忘记此设备？下次需要重新确认连接。",
     "sync_pair_title": "连接设备？",
-    "sync_pair_description": "在此 Wi-Fi 网络中发现新设备。确认连接以同步你的库。",
+    "sync_pair_description": "在此 Wi-Fi 网络中发现新设备。确认连接后，另一台设备也会要求你批准，然后才会同步库。",
     "sync_pair_button": "连接",
+    "sync_pair_request_title": "新设备想要同步",
+    "sync_pair_request_body": "此设备请求配对。仅当你认识它且刚刚在它上面点了“同步”时才允许。",
+    "sync_pair_request_accept": "允许并同步",
+    "sync_pair_request_decline": "拒绝",
+    "sync_pair_request_hint": "如果你没有预料到这个请求，请拒绝 — 同一 Wi-Fi 下的未知设备未经你的确认无法访问。",
     "sync_toast_done": "已同步",
     "sync_toast_pairing": "发现新设备",
     "sync_toast_pairing_hint": "打开 设置 → 同步 进行连接",
@@ -256,7 +278,7 @@
     "weekdays": "按星期",
     "weekday_peak": "最常在 {day}",
 	"activity_rings": "活跃度环形图",
-    "hover_hint": "将鼠标悬停在扇区上查看数字",
+    "hover_hint": "悬停、聚焦或点击扇区以查看数字",
     "last_12_months": "最近 12 个月",
     "rating_short": "评分",
     "tab_top": "排行",
@@ -318,7 +340,9 @@
     "add_to_collection": "添加到收藏集",
     "progress": "观看进度",
     "fully_watched": "已全部看完！",
-    "your_notes": "你的备注"
+    "your_notes": "你的备注",
+    "studio": "制作公司",
+    "rating_aria": "评分 {value}"
   },
     "zh_vpn_warning": {
     "title": "网络提示",

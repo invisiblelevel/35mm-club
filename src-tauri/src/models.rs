@@ -40,9 +40,11 @@ pub struct AddToLibraryPayload {
 pub struct AddAnimePayload {
     pub mal_id: Option<i64>,
     pub title: String,
+    pub title_original: Option<String>,
     pub description: Option<String>,
     pub cover_url: Option<String>,
     pub episodes: Option<i64>,
+    pub average_score: Option<f64>,
     pub format: Option<String>,
     pub status: String,
     pub studio: Option<String>,

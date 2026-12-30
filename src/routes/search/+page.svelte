@@ -8,6 +8,7 @@
   import TitleModal from '$lib/components/TitleModal.svelte';
   import AnimeModal from '$lib/components/AnimeModal.svelte';
   import Spinner from '$lib/components/Spinner.svelte';
+  import { titleUrl } from '$lib/titleUrl';
 
   type MovieItem = {
     tmdb_id: number; title: string; overview: string | null; poster_url: string | null;
@@ -18,6 +19,7 @@
 
   type AnimeItem = {
     mal_id: number; title: string; title_original: string | null;
+    description: string | null;
     cover_url: string | null; original_cover_url?: string | null;
     episodes: number | null; average_score: number | null;
     format: string | null; year: number | null;
@@ -66,9 +68,48 @@
     (e.currentTarget as HTMLImageElement).style.opacity = '1';
   }
 
+  function errorText(reason: unknown): string {
+    if (reason instanceof Error) return reason.message;
+    if (typeof reason === 'string') return reason;
+    try {
+      return JSON.stringify(reason);
+    } catch {
+      return String(reason);
+    }
+  }
+
+  function cacheTmdbCover(item: MovieItem, myGeneration: number) {
+    if (!item.poster_url) return;
+    const originalUrl = item.poster_url.startsWith('http')
+      ? item.poster_url.replace('/w500/', '/w200/')
+      : TMDB_IMG + item.poster_url;
+    cacheCover(originalUrl).then((cached) => {
+      if (cached && myGeneration === searchGeneration) {
+        tmdbResults = tmdbResults.map(it => it.tmdb_id === item.tmdb_id
+          ? { ...it, original_poster_url: originalUrl, poster_url: cached }
+          : it);
+      }
+    });
+  }
+
+  function cacheAnimeCover(item: AnimeItem, myGeneration: number) {
+    if (!item.cover_url) return;
+    const originalUrl = item.cover_url;
+    cacheCover(originalUrl).then((cached) => {
+      if (cached && myGeneration === searchGeneration) {
+        animeResults = animeResults.map(it => it.mal_id === item.mal_id
+          ? { ...it, original_cover_url: originalUrl, cover_url: cached }
+          : it);
+      }
+    });
+  }
+
   async function runSearch() {
     const q = query.trim();
     if (!q) {
+      searchGeneration++;
+      loading = false;
+      error = '';
       tmdbResults = [];
       animeResults = [];
       localResults = [];
@@ -78,61 +119,65 @@
     const myGeneration = ++searchGeneration;
     loading = true;
     error = '';
+    // Drop the previous query's results immediately so they can never be mistaken for new ones.
+    tmdbResults = [];
+    animeResults = [];
+    localResults = [];
 
-    const localPromise = invoke<LocalItem[]>('search_local_library', { query: q, contentType: null })
-      .then(res => { if (myGeneration === searchGeneration) localResults = res; })
-      .catch(e => console.error(e));
+    const [localRes, tmdbRes, animeRes] = await Promise.allSettled([
+      invoke<LocalItem[]>('search_local_library', { query: q, contentType: null }),
+      invoke<MovieItem[]>('search_movies', {
+        query: q, mediaType: 'multi', apiKey: settings.tmdbKey || null, locale: $locale,
+      }),
+      invoke<AnimeItem[]>('search_anime', { query: q, locale: $locale }),
+    ]);
+    if (myGeneration !== searchGeneration) return;
 
-    const tmdbPromise = invoke<MovieItem[]>('search_movies', {
-      query: q, mediaType: 'multi', apiKey: settings.tmdbKey || null, locale: $locale,
-    })
-      .then(res => {
-        if (myGeneration !== searchGeneration) return;
-        const filtered = res.filter(item => !(item.original_language === 'ja' && item.genre_ids.includes(16)));
-        tmdbResults = filtered;
+    const failures: string[] = [];
 
-        filtered.forEach(async (item) => {
-          if (!item.poster_url) return;
-          const originalUrl = item.poster_url.startsWith('http') 
-            ? item.poster_url.replace('/w500/', '/w200/') 
-            : TMDB_IMG + item.poster_url;
-          
-          const cached = await cacheCover(originalUrl);
-          if (cached && myGeneration === searchGeneration) {
-            tmdbResults = tmdbResults.map(it => it.tmdb_id === item.tmdb_id 
-              ? { ...it, original_poster_url: originalUrl, poster_url: cached } 
-              : it);
-          }
-        });
-      })
-      .catch(e => console.error(e));
+    if (localRes.status === 'fulfilled') {
+      localResults = localRes.value;
+    } else {
+      console.error(localRes.reason);
+      failures.push($t('search.failed_local', { values: { error: errorText(localRes.reason) } }));
+    }
 
-    const animePromise = invoke<AnimeItem[]>('search_anime', { query: q, locale: $locale })
-      .then(res => {
-        if (myGeneration !== searchGeneration) return;
-        animeResults = res;
+    if (tmdbRes.status === 'fulfilled') {
+      // Defensive: a multi search can return people; those cannot be added to the library.
+      const filtered = tmdbRes.value.filter(item =>
+        item.media_type !== 'person'
+        && !(item.original_language === 'ja' && (item.genre_ids ?? []).includes(16))
+      );
+      tmdbResults = filtered;
+      filtered.forEach(item => cacheTmdbCover(item, myGeneration));
+    } else {
+      console.error(tmdbRes.reason);
+      failures.push($t('search.failed_tmdb', { values: { error: errorText(tmdbRes.reason) } }));
+    }
 
-        res.forEach(async (item) => {
-          if (!item.cover_url) return;
-          const originalUrl = item.cover_url;
-          const cached = await cacheCover(originalUrl);
-          if (cached && myGeneration === searchGeneration) {
-            animeResults = animeResults.map(it => it.mal_id === item.mal_id 
-              ? { ...it, original_cover_url: originalUrl, cover_url: cached } 
-              : it);
-          }
-        });
-      })
-      .catch(e => console.error(e));
+    if (animeRes.status === 'fulfilled') {
+      animeResults = animeRes.value;
+      animeRes.value.forEach(item => cacheAnimeCover(item, myGeneration));
+    } else {
+      console.error(animeRes.reason);
+      failures.push($t('search.failed_anime', { values: { error: errorText(animeRes.reason) } }));
+    }
 
-    await Promise.allSettled([localPromise, tmdbPromise, animePromise]);
-    if (myGeneration === searchGeneration) loading = false;
+    error = failures.join('\n');
+    loading = false;
   }
 
   function syncUrl() {
+    const q = query.trim();
     const params = new URLSearchParams();
-    if (query.trim()) params.set('q', query.trim());
-    goto(params.toString() ? `/search?${params.toString()}` : '/search', { replaceState: true, noScroll: true });
+    if (q) params.set('q', q);
+    const target = params.toString() ? `/search?${params.toString()}` : '/search';
+    // Submitting the same query again (e.g. after a failure) should re-run it.
+    if (target === `${page.url.pathname}${page.url.search}`) {
+      void runSearch();
+      return;
+    }
+    goto(target, { replaceState: true, noScroll: true });
   }
 
   let lastQ = $state<string | null>(null);
@@ -141,14 +186,7 @@
     if (q === lastQ) return;
     lastQ = q;
     if (q !== query) query = q;
-    if (q) runSearch();
-  });
-
-  let lastLocale = $state('');
-  $effect(() => {
-    const l = $locale;
-    if (lastLocale === '') { lastLocale = l; return; }
-    if (lastLocale !== l) { lastLocale = l; if (query.trim()) runSearch(); }
+    void runSearch();
   });
 </script>
 
@@ -178,7 +216,15 @@
   {/if}
 
   {#if error}
-    <div class="p-4 rounded-lg bg-red-950/50 border border-red-800 text-sm text-red-200"><pre class="whitespace-pre-wrap">{error}</pre></div>
+    <div class="p-4 rounded-lg bg-red-950/50 border border-red-800 text-sm text-red-200">
+      <pre class="whitespace-pre-wrap break-words">{error}</pre>
+      <button
+        type="button"
+        onclick={() => runSearch()}
+        disabled={loading}
+        class="mt-3 px-4 py-2 rounded-lg bg-surface border border-border text-zinc-200 hover:border-gold hover:text-gold text-xs font-medium transition-colors disabled:opacity-50"
+      >{$t('common.retry')}</button>
+    </div>
   {/if}
 
   {#if query.trim() && localResults.length > 0}
@@ -193,7 +239,7 @@
               ? item.poster_path
               : TMDB_IMG + item.poster_path)
             : null}
-          <a href={`/title/${item.tmdb_id}?type=${item.type_field}`} class="block rounded-xl bg-surface border border-border overflow-hidden hover:border-gold/50 transition-all duration-300">
+          <a href={titleUrl(item.type_field, item.tmdb_id)} class="block rounded-xl bg-surface border border-border overflow-hidden hover:border-gold/50 transition-all duration-300">
             <div class="aspect-[2/3] bg-ink-light overflow-hidden relative">
               <div class="absolute inset-0 flex items-center justify-center text-zinc-600 pointer-events-none"><Film size={48} /></div>
               {#if localSrc}

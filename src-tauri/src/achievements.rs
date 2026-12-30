@@ -1,4 +1,4 @@
-use rusqlite::Connection;
+use rusqlite::{Connection, OptionalExtension};
 use crate::models::Achievement;
 
 pub fn xp_threshold_for_level(level: i32) -> i64 {
@@ -33,11 +33,49 @@ pub fn rank_name_for_level(level: i32) -> &'static str {
 
 pub fn award_xp_internal(conn: &Connection, amount: i64) -> Result<i64, String> {
     if amount == 0 { return Ok(0); }
-    conn.execute("UPDATE user_profile SET xp = xp + ?1, updated_at = datetime('now') WHERE id = 1", [amount]).map_err(|e| e.to_string())?;
+    conn.execute("UPDATE user_profile SET xp = MAX(0, xp + ?1), updated_at = datetime('now') WHERE id = 1", [amount]).map_err(|e| e.to_string())?;
     let new_xp: i64 = conn.query_row("SELECT xp FROM user_profile WHERE id = 1", [], |row| row.get(0)).map_err(|e| e.to_string())?;
     let new_level = calculate_level(new_xp);
     conn.execute("UPDATE user_profile SET level = ?1 WHERE id = 1", [new_level]).map_err(|e| e.to_string())?;
     Ok(new_xp)
+}
+
+/// Начисляет XP только один раз для данного ключа события.
+/// Это защищает от накрутки при повторных действиях (отметить/снять серию,
+/// повторно добавить тайтл, переключить статус туда-обратно и т.п.).
+pub fn award_xp_once(conn: &Connection, event_key: &str, amount: i64) -> Result<bool, String> {
+    if amount == 0 {
+        return Ok(false);
+    }
+    let inserted = conn
+        .execute(
+            "INSERT OR IGNORE INTO xp_events (event_key, amount) VALUES (?1, ?2)",
+            rusqlite::params![event_key, amount],
+        )
+        .map_err(|e| e.to_string())?;
+    if inserted == 0 {
+        return Ok(false);
+    }
+    award_xp_internal(conn, amount)?;
+    Ok(true)
+}
+
+/// Откатывает ранее начисленное событие (например, при удалении пересмотра).
+pub fn revoke_xp_event(conn: &Connection, event_key: &str) -> Result<(), String> {
+    let amount: Option<i64> = conn
+        .query_row(
+            "SELECT amount FROM xp_events WHERE event_key = ?1",
+            [event_key],
+            |row| row.get(0),
+        )
+        .optional()
+        .map_err(|e| e.to_string())?;
+    if let Some(amount) = amount {
+        conn.execute("DELETE FROM xp_events WHERE event_key = ?1", [event_key])
+            .map_err(|e| e.to_string())?;
+        award_xp_internal(conn, -amount)?;
+    }
+    Ok(())
 }
 
 pub fn add_watch_minutes(conn: &Connection, minutes: i64) -> Result<(), String> {
@@ -80,7 +118,23 @@ fn count_id_in_json_field(conn: &Connection, target_id: i64, field: &str) -> Res
     Ok(count)
 }
 
+/// Проверяет ачивки в SAVEPOINT: если начисление XP почему-то упадёт,
+/// отметка о выданной ачивке тоже откатится и её можно будет получить снова.
 pub fn check_achievements_internal(conn: &Connection) -> Result<Vec<Achievement>, String> {
+    conn.execute_batch("SAVEPOINT check_achievements").map_err(|e| e.to_string())?;
+    match check_achievements_inner(conn) {
+        Ok(v) => {
+            conn.execute_batch("RELEASE check_achievements").map_err(|e| e.to_string())?;
+            Ok(v)
+        }
+        Err(e) => {
+            let _ = conn.execute_batch("ROLLBACK TO check_achievements; RELEASE check_achievements");
+            Err(e)
+        }
+    }
+}
+
+fn check_achievements_inner(conn: &Connection) -> Result<Vec<Achievement>, String> {
     let mut newly_unlocked = Vec::new();
     let total_count: i64 = conn.query_row("SELECT COUNT(*) FROM user_titles", [], |row| row.get(0)).unwrap_or(0);
     let movies_count: i64 = conn.query_row("SELECT COUNT(*) FROM user_titles ut JOIN titles t ON t.id = ut.title_id WHERE t.type = 'movie'", [], |row| row.get(0)).unwrap_or(0);
@@ -133,18 +187,27 @@ pub fn check_achievements_internal(conn: &Connection) -> Result<Vec<Achievement>
                         JOIN user_titles ut ON ut.id = we.user_title_id
                         JOIN titles t ON t.id = ut.title_id
                         WHERE t.type = 'movie' AND we.is_rewatch = 0
-                        GROUP BY date(we.watched_at)
+                        GROUP BY date(we.watched_at, 'localtime')
                         HAVING n >= ?1
                     )",
                     [cond_value], |r| r.get(0)
                 ).unwrap_or(0);
                 c > 0
             }
-            "night_watch" => { let c: i64 = conn.query_row("SELECT COUNT(*) FROM watch_entries WHERE CAST(strftime('%H', watched_at) AS INTEGER) >= 2 AND CAST(strftime('%H', watched_at) AS INTEGER) <= 5", [], |r| r.get(0)).unwrap_or(0); c >= 1 }
+            "night_watch" => { let c: i64 = conn.query_row("SELECT COUNT(*) FROM watch_entries WHERE CAST(strftime('%H', watched_at, 'localtime') AS INTEGER) >= 2 AND CAST(strftime('%H', watched_at, 'localtime') AS INTEGER) <= 5", [], |r| r.get(0)).unwrap_or(0); c >= 1 }
             "tv_episodes_completed" => {
-                let total: i64 = conn.query_row("SELECT COUNT(*) FROM episodes e JOIN seasons s ON s.id = e.season_id JOIN titles t ON t.id = s.title_id WHERE t.tmdb_id = ?1 AND t.type = 'tv'", [cond_value], |r| r.get(0)).unwrap_or(0);
+                // Опираемся на заявленное число серий во всех сезонах, а не только
+                // на уже загруженные в кэш эпизоды. Иначе сериал «завершается»
+                // после просмотра одного первого сезона.
+                let total: i64 = conn.query_row(
+                    "SELECT COALESCE(SUM(CASE WHEN s.episode_count > 0 THEN s.episode_count
+                                              ELSE (SELECT COUNT(*) FROM episodes e WHERE e.season_id = s.id) END), 0)
+                     FROM seasons s JOIN titles t ON t.id = s.title_id
+                     WHERE t.tmdb_id = ?1 AND t.type = 'tv'",
+                    [cond_value], |r| r.get(0)
+                ).unwrap_or(0);
                 let watched: i64 = conn.query_row("SELECT COUNT(*) FROM user_episodes ue JOIN episodes e ON e.id = ue.episode_id JOIN seasons s ON s.id = e.season_id JOIN titles t ON t.id = s.title_id WHERE t.tmdb_id = ?1 AND t.type = 'tv'", [cond_value], |r| r.get(0)).unwrap_or(0);
-                total > 0 && watched == total
+                total > 0 && watched >= total
             }
             "tv_seasons_completed" => {
                 // Считаем сезоны, в которых ВСЕ эпизоды отмечены.
@@ -207,11 +270,11 @@ pub fn check_achievements_internal(conn: &Connection) -> Result<Vec<Achievement>
                     "anime_tokyo_ghoul" => vec![22319, 27899, 36511, 37799],
                     "anime_psycho_pass" => vec![13601, 23281, 39491],
                     "anime_terra_formars" => vec![22687, 31430],
-					"anime_highschool_dxd" => vec![11617, 15451, 24703, 34281],
+                    "anime_highschool_dxd" | "anime_dxd" => vec![11617, 15451, 24703, 34281],
                     "anime_to_love_ru" => vec![3455, 9181, 13663, 28979],
                     "anime_demon_lord" => vec![37210, 41623],
                     "anime_uzaki" => vec![41226, 42962],
-                    "anime_testament" => vec![23233, 30363],
+                    "anime_testament" | "anime_shinmai_maou" => vec![23233, 30363],
                     _ => vec![],
                 };
                 if mal_ids.is_empty() { false }

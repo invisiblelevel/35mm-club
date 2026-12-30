@@ -1,273 +1,279 @@
-# 35mm Club
+<div align="center">
+
+# 🎬 35mm Club
 
 **Your cinema. Your rules.** · **Твоя кинотека. Твои правила.** · **你的影院。你的规则。**
 
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](../../releases)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20Android%208%2B%20%7C%20Linux-FCC624.svg)](#install)
-[![Tauri](https://img.shields.io/badge/tauri-2.12-24C8DB.svg)](https://tauri.app/)
-[![Svelte](https://img.shields.io/badge/svelte-5-FF3E00.svg)](https://svelte.dev/)
-[![Languages](https://img.shields.io/badge/languages-EN%20%7C%20RU%20%7C%20ZH-orange.svg)](#languages)
+A local-first movie, TV & anime tracker with XP, ranks, achievements, a ribbon rack, a redesigned roulette — and direct Wi-Fi sync between your own devices.
 
-[English](#english) · [Русский](#русский) · [中文](#中文)
+[![Version](https://img.shields.io/badge/version-1.4.0-ff9000?style=flat-square)](https://github.com/invisiblelevel/35mm-club/releases/latest)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20Linux%20%7C%20macOS-2b2b2b?style=flat-square)](#-install)
+[![Tauri](https://img.shields.io/badge/Tauri-2.12-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
+[![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?style=flat-square&logo=svelte&logoColor=white)](https://svelte.dev)
+[![License](https://img.shields.io/badge/license-MIT-3da639?style=flat-square)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/invisiblelevel/35mm-club?style=flat-square&color=ff9000&logo=github&logoColor=white)](https://github.com/invisiblelevel/35mm-club/stargazers)
+
+[**⬇ Download latest**](https://github.com/invisiblelevel/35mm-club/releases/latest) · [**🌐 Website**](https://invisiblelevel.github.io/35mm-club/) · [**🗂 Releases**](https://github.com/invisiblelevel/35mm-club/releases) · [**🐛 Issues**](https://github.com/invisiblelevel/35mm-club/issues)
+
+<a href="https://invisiblelevel.github.io/35mm-club/">
+  <img src="docs/screenshot.png" alt="35mm Club — library screenshot" width="880" />
+</a>
+
+**English** · [Русский](#русский) · [中文](#中文)
+
+</div>
 
 ---
 
-## English
+## Why 35mm Club
 
-35mm Club is a local-first tracker for movies, TV shows and anime with achievements, XP, ranks and a military-style ribbon rack. All data lives in a single SQLite file on your device — no clouds, no accounts, no data collection.
+**35mm Club is the watch tracker for people who take movie night seriously — minus the cloud.**
 
-Add a title → track episodes → earn achievements → level up. Everything happens on your machine, nothing is sent anywhere except the public metadata APIs (TMDB, Shikimori, AniList, Bangumi).
+Add a film, mark episodes, rate it, write a line in your diary. The app quietly turns that history into XP, ten military-style ranks and 300+ achievements. Everything lives on your device, and the whole interface speaks English, Russian and Simplified Chinese.
 
-**Available on Windows and Android.**
+No account. No subscription. No telemetry. Windows, Android, Linux and macOS — pick your screen and press play.
 
-### What's new in 1.3.0
+| 🎞️ 3 | 🏆 300+ | 🎖️ 10 | ☁️ 0 |
+| :--: | :--: | :--: | :--: |
+| libraries in one | achievements | ranks to earn | clouds involved |
 
-- **Roulette** — a new "What to watch?" wheel. Random movies, TV shows or anime from TMDB / Shikimori / Bangumi. 8 random titles spin on a 3D wheel with posters, sparks, sound and confetti. Add the winner to your library in one click.
-- **Bangumi for China** — anime roulette on the Chinese locale now works via the Bangumi v0 API, even through Cloudflare, using a browser-style User-Agent.
+## 🚀 What's new in 1.4.0
 
-### Features
+| | |
+| :-- | :-- |
+| 💾 **Backup v2** | A versioned JSON backup with all of your data, restored in a single transaction — all or nothing. Old v1 backups still import; anything v1 never saved (TV progress, notes) can't be recovered from them. |
+| 📒 **XP ledger** | XP is now backed by a ledger, so repeated actions are idempotent: the same episode or status action can't award XP twice. Toggling a status or unmarking an episode no longer farms XP. |
+| 🔐 **Sync hardening** | Incoming changes are validated, every sync message is signed for the session, deletions leave tombstones, and a new device needs explicit approval on **both** devices. |
+| 🔗 **Anime links** | Fixed corrupted anime links. |
+| 👯 **Duplicate titles** | Duplicate-title glitches are fixed. |
+| 🌍 **i18n polish** | Copy and translation fixes across English, Russian and Chinese. |
+| 🎡 **Roulette redesign** | A fresh look for "What to watch?" — spin the wheel, get a winner, add it to your library in one click. |
+| ⭐ **Star prompt** | The support modal now invites you to star 35mm Club on GitHub. |
+| 💻 **More platforms** | macOS (universal) and Linux (AppImage, .deb, .rpm) join Windows and Android. |
 
-- **Three content types** — movies, TV shows, anime
-- **Roulette** — spin a wheel to pick what to watch tonight
-- **Episode tracker** — seasons, episodes, watch progress
-- **300+ achievements** — Common, Rare, Epic, Legendary, with custom icons and descriptions
-- **Ranks and XP** — 10 military-style ranks from Private to General
-- **Ribbon rack (kokarda)** — unlocks at level 20 (Major) and grows with level and achievements
-- **Statistics** — overview, status donut, combined donut (ratings / months / weekdays), top-rated and most-rewatched
-- **Wi-Fi sync** — one button on any device in the same network; syncs library, achievements, diary, notes and collections between your PC and phone. Pair once, then silent. No clouds, no accounts.
-- **Rewatch Tracker** — log rewatches with rating and notes, see how many times you've watched each title. Compact list, no clutter.
-- **Diary** — watch history with dates, ratings and notes, plus a dedicated **Rewatches** tab with all your rewatches across the library
-- **Custom collections** — your own lists with posters preview
-- **Ratings** — half-star precision (0.5–10.0) for movies, TV and anime
-- **Anime progress** — episode counter with auto-complete detection
-- **Backup & restore** — export the entire library, achievements, diary and collections to a single JSON file; import it on another device
-- **Three languages** — English, Russian, Simplified Chinese, with system auto-detection
-- **Dark / light theme** — dark by default, switchable in Settings
-- **Interface zoom** — 100% / 125% / 150% / 200%
-- **Fully offline** — works without internet after the first metadata fetch
+## ✨ Highlights
 
-### Tech Stack
+### 🎞️ Your library, three ways
 
-Tauri 2.12 · SvelteKit + Svelte 5 (runes) · TypeScript · Rust · SQLite (bundled) · TMDB · Shikimori · AniList · Bangumi (zh-CN) · canvas-confetti · mDNS · Ed25519
+- **Movies, TV shows and anime** in one place, with metadata from TMDB, Shikimori, AniList and Bangumi.
+- **Episode-level tracking** — seasons, episodes and watch progress, with automatic completion detection for anime.
+- **Half-star ratings** from 0.5 to 10.0, and statuses from planned to completed.
+- **Rewatches and diary** — log every watch with a date, rating and notes; a dedicated Rewatches view counts them all.
+- **Custom collections** — your own lists with poster previews.
+- **Statistics** — status, rating, month and weekday donuts, plus top-rated and most-rewatched lists.
 
-### Install
+### 🎖️ A little military flair
 
-**Windows:** Download **35mm Club Setup v1.3.0.exe** from [Releases](../../releases), run, install (choose English / Russian / Chinese). No dependencies needed — everything is bundled, including WebView2 runtime.
+- **300+ achievements** across Common, Rare, Epic and Legendary tiers, each with its own icon and description.
+- **10 ranks**, from Private to General, earned with XP.
+- **Ribbon rack (kokarda)** — unlocks at level 20 (Major) and grows as you climb and collect.
+- **Roulette** — let the wheel pick tonight's watch from a random pool of movies, shows or anime; add the winner in one click.
 
-**Android:** Download **35mm Club v1.3.0.apk** from [Releases](../../releases), allow installation from unknown sources, install.
+### 🔒 Private by design
 
-Windows 10 version 1903 or newer / Windows 11 (64-bit) · Android 8.0 or newer.
+- **Local-first.** Your library lives in a SQLite database on your device. No account, no cloud, no telemetry, no analytics.
+- **Offline-friendly.** Your data and cached metadata stay usable without internet; fetching new titles and posters needs a connection.
+- **Wi-Fi sync between your devices** — direct device-to-device sync on the same local network. Pair once (both devices confirm the first connection), then sync with one button. No relay, no cloud. Built for trusted local networks only (traffic is signed but not encrypted).
+- **Versioned JSON backup & restore** — take your data anywhere, with all-or-nothing restore.
+- **Three languages, three themes** — English, Русский, 简体中文; dark, light or system theme; interface scale 100–200%.
 
-> **Note:** On first launch, the app needs internet access to fetch metadata from TMDB and Shikimori. After that, everything (library, achievements, diary) works fully offline.
+## 📦 Install
 
-### Build from source
+Grab the current build from **[Releases → latest](https://github.com/invisiblelevel/35mm-club/releases/latest)**.
 
-Requirements:
+| Platform | Asset to download | Notes |
+| :-- | :-- | :-- |
+| 🖥️ **Windows 10/11** (x64) | `…_x64-setup.exe` (NSIS); an `.msi` is also built | Run the installer and pick your language. Installs for all users; WebView2 is set up automatically if it's missing. |
+| 🤖 **Android 8.0+** | `…_android.apk` | Allow "install from unknown sources" for your browser or file manager. If the release was built without signing secrets, the asset is named `…_android-debug.apk` — it installs, but treat it as a test build. |
+| 🐧 **Linux** (x64) | `.AppImage`, `.deb`, `.rpm` | AppImage: `chmod +x` and run (may need `libfuse2`). Debian/Ubuntu: `sudo apt install ./….deb`. Fedora/openSUSE: `sudo dnf install ./….rpm`. Built on Ubuntu 22.04 (glibc 2.35). |
+| 🍎 **macOS** (universal: Apple Silicon + Intel) | `.dmg` | Open the DMG and drag **35mm Club** to Applications. The build is unsigned and not notarized: right-click the app → **Open**, or allow it in **System Settings → Privacy & Security → Open Anyway**. |
 
-- [Node.js](https://nodejs.org/) 18+
-- [Rust](https://rustup.rs/) 1.75+
-- Windows 10/11 with WebView2, or Android SDK + NDK
+> **First launch** needs internet to fetch metadata; after that your library, diary and achievements work offline.
+> **Upgrading?** Export a backup from **Settings → Backup** first — good practice before any release.
 
-Steps:
+## 🧱 Tech stack
 
-1. `git clone https://github.com/invisiblelevel/35mm-club.git`
-2. `cd 35mm-club`
-3. `cp .env.example .env` and insert your TMDB API key
-4. `npm install`
-5. `npm run tauri dev` — dev mode (desktop)
-6. `npm run tauri build` — release build (Windows)
-7. `npx tauri android build --apk` — release build (Android APK)
+| Layer | What we use |
+| :-- | :-- |
+| Shell | **Tauri 2.12** (Rust) — small native bundles for Windows, macOS, Linux and Android |
+| UI | **SvelteKit 2 + Svelte 5** (runes), TypeScript, Tailwind CSS 4, Vite 8 |
+| Storage | **SQLite** via `rusqlite` (bundled) — a single local database |
+| Sync | mDNS discovery on the local network, Ed25519 device identities, CRDT-based record merging |
+| Metadata | TMDB, Shikimori, AniList, Bangumi · Iconify for achievement icons |
+| Extras | canvas-confetti, Lucide icons, Geist & Inter fonts |
 
-The Windows installer will appear in `src-tauri/target/release/bundle/nsis/`. The Android APK will appear in `src-tauri/gen/android/app/build/outputs/apk/universal/release/`.
+## 🔐 Data, privacy & sync
 
-### Data location
+**Your data stays with you.** 35mm Club has no accounts, no analytics and no telemetry, and the developer never receives your library.
 
-- **Windows:** `%APPDATA%\com.invisiblelevel.thirtyfivemmclub\35mm_club.db`
-- **Android:** internal app storage (use **Settings → Backup → Export data** to save).
+- **Where your data lives**
+  - Windows: `%APPDATA%\com.invisiblelevel.thirtyfivemmclub\35mm_club.db`
+  - macOS: `~/Library/Application Support/com.invisiblelevel.thirtyfivemmclub/35mm_club.db`
+  - Linux: `~/.local/share/com.invisiblelevel.thirtyfivemmclub/35mm_club.db`
+  - Android: the app's private internal storage — use **Settings → Backup → Export** to get a copy.
+- **Outbound requests:** only to TMDB, Shikimori, AniList and Bangumi for metadata, and to `api.iconify.design` for icon artwork. Your library contents are not sent.
+- **Wi-Fi sync is for trusted local networks.** Devices talk directly to each other and sign the handshake with Ed25519 keys; there is no end-to-end encryption and no cloud relay. Don't use it on public or shared networks.
+- **Backups are plain JSON.** They contain your full library and progress — store them privately.
+- **Stable identifier:** `com.invisiblelevel.thirtyfivemmclub` was not changed for 1.4.0, so the data folder keeps working after the app is renamed to **35mm Club**.
 
-Back it up before updating. Use **Settings → Backup → Export** for a portable JSON backup.
+Read the full [Privacy Policy](PRIVACY.md).
 
-> **Android note:** Auto Backup is disabled (`android:allowBackup="false"`). Uninstalling removes the database.
+## 🛠️ Build from source
 
-### License
+**Prerequisites:** [Node.js](https://nodejs.org/) 22 LTS or newer, stable [Rust](https://rustup.rs/) (1.85+ for edition 2024), and the [Tauri 2 system dependencies](https://v2.tauri.app/start/prerequisites/) for your OS. On Debian/Ubuntu install `libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `patchelf` and `libgtk-3-dev` (plus `rpm` and `libfuse2` to build the RPM and AppImage bundles).
 
-MIT — see [LICENSE](LICENSE).
+```bash
+git clone https://github.com/invisiblelevel/35mm-club.git
+cd 35mm-club
 
-### Author
+cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
+npm install
 
-INV.LVL · [@invisiblelevel](https://github.com/invisiblelevel)
+npm run tauri dev             # run in development
+npm run tauri build           # build desktop bundles
+```
+
+Desktop installers land in `src-tauri/target/release/bundle/`.
+
+**The TMDB key.** `.env.example` contains `TMDB_API_KEY=your_key`; get a free v3 key from [TMDB](https://www.themoviedb.org/settings/api). `src-tauri/build.rs` reads `.env` (or the process environment) at compile time and bakes the key into the binary. `.env` is git-ignored — never commit it. Without a key, TMDB-backed metadata and search won't work. Use your own key, not the maintainer's.
+
+**macOS universal build**
+
+```bash
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+npm run tauri build -- --target universal-apple-darwin
+```
+
+**Android APK**
+
+```bash
+rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+npx tauri android init
+npx tauri android build --apk
+```
+
+You'll need JDK 17, the Android SDK and an NDK (the release workflow uses NDK r29). The universal APK is written under `src-tauri/gen/android/app/build/outputs/apk/`. For a signed release build, add a keystore and `src-tauri/gen/android/keystore.properties` as described in the [Tauri Android signing guide](https://v2.tauri.app/distribute/sign/android/).
+
+### Release automation
+
+Pushing a tag that starts with `v` (for example `v1.4.0`) runs [`.github/workflows/release.yml`](.github/workflows/release.yml):
+
+1. **prepare** creates a draft GitHub release for the tag (or reuses one).
+2. **desktop** builds Windows NSIS/MSI, Linux AppImage/DEB/RPM and the macOS universal DMG in parallel.
+3. **android** generates the Android project with `tauri android init --ci`, restores the multicast permissions Wi-Fi sync needs, builds the universal APK and uploads it.
+4. **publish** checks that every platform's asset is attached, then publishes the release. If any build fails, the release stays a draft.
+
+Add these repository secrets under **Settings → Secrets and variables → Actions**:
+
+| Secret | Required | Purpose |
+| :-- | :-- | :-- |
+| `TMDB_API_KEY` | Recommended | TMDB v3 key compiled into every binary. Without it, metadata and search can't be fetched. |
+| `ANDROID_KEYSTORE_BASE64` | Optional | Base64 of your Android upload keystore, e.g. `base64 -w0 upload-keystore.jks`. |
+| `ANDROID_KEYSTORE_PASSWORD` | Optional | Keystore password. |
+| `ANDROID_KEY_ALIAS` | Optional | Key alias. |
+| `ANDROID_KEY_PASSWORD` | Optional | Key password. |
+
+If all four Android signing secrets are present, the APK is signed and published as `35mm-Club_<version>_android.apk`; otherwise the workflow builds a debug-signed APK named `35mm-Club_<version>_android-debug.apk`, so the release still succeeds. `GITHUB_TOKEN` is provided automatically (the workflow requests `contents: write`). Keystores are never committed. To rebuild a release manually, run the **Release** workflow with an existing tag.
+
+## 🤝 Contributing
+
+Contributions are welcome — bug reports, fixes, translations and feature ideas alike.
+
+1. Open an [issue](https://github.com/invisiblelevel/35mm-club/issues) first for bigger changes, so we can agree on the approach.
+2. Fork, branch, make your change and keep it focused.
+3. Run `npm run check` and, where relevant, `npm run build` before opening a pull request.
+4. Never commit `.env`, keystores, exported backups or your `35mm_club.db`.
+
+Translations live in `src/lib/i18n/locales/`. Found a clumsy phrase in English, Russian or Chinese? A PR with just that is welcome.
+
+## ⭐ Support the project
+
+35mm Club is free and open source, built in spare time. If it makes your movie nights better:
+
+- ⭐ **[Star the repository](https://github.com/invisiblelevel/35mm-club/stargazers)** — it helps other film lovers find the project.
+- 🐛 [Report a bug or request a feature](https://github.com/invisiblelevel/35mm-club/issues).
+- 💬 Tell a friend who still keeps a spreadsheet of films.
+
+## 🙏 Credits & license
+
+- Metadata: [TMDB](https://www.themoviedb.org/), [Shikimori](https://shikimori.one/), [AniList](https://anilist.co/), [Bangumi](https://bgm.tv/). This product uses the TMDB API but is not endorsed or certified by TMDB.
+- Built with [Tauri](https://tauri.app/), [SvelteKit](https://svelte.dev/), [Svelte](https://svelte.dev/), [Tailwind CSS](https://tailwindcss.com/), [Lucide](https://lucide.dev/), [Iconify](https://iconify.design/), [canvas-confetti](https://github.com/catdad/canvas-confetti) and [Fontsource](https://fontsource.org/).
+- Fonts: Geist and Inter.
+- Author: **INV.LVL** · [@invisiblelevel](https://github.com/invisiblelevel)
+- Licensed under [MIT](LICENSE). Use it, fork it, improve it.
 
 ---
 
 ## Русский
 
-35mm Club — локальный трекер фильмов, сериалов и аниме с ачивками, XP, званиями и генеральской кокардой. Все данные лежат в одном файле SQLite на твоём устройстве — без облаков, аккаунтов и сбора данных.
+**35mm Club** — локальный трекер фильмов, сериалов и аниме с XP, званиями, ачивками и кокардой. Все данные хранятся на твоём устройстве: без аккаунтов, облака, рекламы и телеметрии.
 
-Добавил тайтл → отметил серии → получил ачивку → поднял уровень. Всё происходит на твоей машине, наружу уходят только запросы к публичным API метаданных (TMDB, Shikimori, AniList, Bangumi).
+Добавляй тайтлы, отмечай серии, ставь оценки и веди дневник — приложение само превратит это в опыт, десять воинских званий и 300+ достижений. Интерфейс полностью переведён на русский, английский и упрощённый китайский.
 
-**Доступно на Windows и Android.**
+### Что нового в 1.4.0
 
-### Что нового в 1.3.0
-
-- **Рулетка** — новый колесо-аттракцион «Что посмотреть?». Случайные фильмы, сериалы или аниме из TMDB / Shikimori / Bangumi. 8 случайных тайтлов крутятся на колесе с постерами, искрами, звуком и салютом. Победителя можно добавить в библиотеку в один клик.
-- **Bangumi для Китая** — рулетка аниме на китайской локали теперь работает через Bangumi v0 API даже через Cloudflare, благодаря браузерному User-Agent.
-
-### Что умеет
-
-- **Три типа контента** — фильмы, сериалы, аниме
-- **Рулетка** — крути колесо и выбирай, что смотреть сегодня
-- **Трекер серий** — сезоны, эпизоды, прогресс просмотра
-- **300+ ачивок** — Common, Rare, Epic, Legendary, с кастомными иконками и описаниями
-- **Звания и XP** — 10 военных званий от Рядового до Генерала
-- **Кокарда (планки)** — открывается на 20 уровне (Майор) и растёт вместе с уровнем и ачивками
-- **Статистика** — обзор, круговая диаграмма статусов, комбинированный донат (рейтинги / месяцы / дни недели), топы по оценке и пересмотрам
-- **Синхронизация по Wi-Fi** — одна кнопка на любом устройстве в одной сети; синкает библиотеку, ачивки, дневник, заметки и коллекции между ПК и телефоном. Один раз подтвердил — дальше молча. Без облаков и аккаунтов.
-- **Пересмотры** — записывай пересмотры с оценкой и заметкой, смотри, сколько раз ты пересматривал каждый тайтл. Компактный список, без простыней.
-- **Дневник** — история просмотров с датами, оценками и заметками + отдельная вкладка **«Пересмотры»** со всеми пересмотрами по библиотеке
-- **Кастомные коллекции** — свои списки с превью постеров
-- **Рейтинги** — с точностью до половины звезды (0.5–10.0) для фильмов, сериалов и аниме
-- **Прогресс аниме** — счётчик серий с авто-определением завершения
-- **Бэкап и восстановление** — экспорт всей библиотеки, ачивок, дневника и коллекций в один JSON-файл; импорт на другом устройстве
-- **Три языка** — английский, русский, китайский (упрощённый), с авто-определением системного
-- **Тёмная / светлая тема** — тёмная по умолчанию, переключается в настройках
-- **Зум интерфейса** — 100% / 125% / 150% / 200%
-- **Полностью оффлайн** — работает без интернета после первой загрузки метаданных
-
-### Стек
-
-Tauri 2.12 · SvelteKit + Svelte 5 (runes) · TypeScript · Rust · SQLite (bundled) · TMDB · Shikimori · AniList · Bangumi (zh-CN) · canvas-confetti · mDNS · Ed25519
+- 💾 **Бэкап v2** — версионированный JSON со всеми пользовательскими данными и импортом в одной транзакции (всё или ничего). Старые бэкапы v1 читаются, но то, чего в них не было (прогресс сериалов, заметки), из них не восстановить.
+- 📒 **XP-леджер** — повторные действия идемпотентны: одна и та же серия или смена статуса не принесёт XP дважды. Качели статусов и переотметки больше не фармят опыт.
+- 🔐 **Крепче синхронизация** — входящие изменения проверяются, сообщения подписываются в рамках сессии, удаления оставляют tombstone'ы, а новое устройство требует явного подтверждения на **обоих** устройствах.
+- 🔗 **Аниме-ссылки** — починены повреждённые ссылки, из-за которых ломались страницы аниме.
+- 👯 **Дубликаты** — исправлены баги с дублированием тайтлов.
+- 🌍 **i18n** — вычитка и исправления переводов на всех трёх языках.
+- 🎡 **Новая рулетка** — обновлённый дизайн «Что посмотреть?».
+- ⭐ **Звезда на GitHub** — в окне поддержки появилась кнопка, чтобы поставить проекту звезду.
+- 💻 **Больше платформ** — к Windows и Android добавились macOS (universal) и Linux.
 
 ### Установка
 
-**Windows:** Скачай **35mm Club Setup v1.3.0.exe** из раздела [Releases](../../releases), запусти, установи (выбери язык: русский / английский / китайский). Зависимости не нужны — всё вшито в инсталлер, включая WebView2.
+Скачай свежий релиз со страницы **[Releases → latest](https://github.com/invisiblelevel/35mm-club/releases/latest)**.
 
-**Android:** Скачай **35mm Club v1.3.0.apk** из раздела [Releases](../../releases), разреши установку из неизвестных источников, установи.
+| Платформа | Что скачать | Заметки |
+| :-- | :-- | :-- |
+| 🖥️ **Windows 10/11** (x64) | `.exe` (NSIS); также собирается `.msi` | Запусти установщик и выбери язык. Устанавливается для всех пользователей; WebView2 доустанавливается при необходимости. |
+| 🤖 **Android 8.0+** | `…_android.apk` | Разреши установку из неизвестных источников. Если релиз собран без секретов подписи, файл называется `…_android-debug.apk` — это отладочная сборка. |
+| 🐧 **Linux** (x64) | `.AppImage`, `.deb`, `.rpm` | AppImage: `chmod +x` и запустить (иногда нужен `libfuse2`). Debian/Ubuntu: `sudo apt install ./файл.deb`. Fedora/openSUSE: `sudo dnf install ./файл.rpm`. Сборка сделана на Ubuntu 22.04. |
+| 🍎 **macOS** (universal: Apple Silicon + Intel) | `.dmg` | Перетащи **35mm Club** в «Программы». Сборка не подписана и не нотаризована: правый клик по приложению → **Открыть** (или «Системные настройки → Конфиденциальность и безопасность → Открыть всё равно»). |
 
-Поддерживается Windows 10 (версия 1903+) / Windows 11 (64-bit) · Android 8.0+.
+> **Первый запуск:** нужен интернет, чтобы загрузить метаданные. После этого библиотека, дневник и ачивки работают офлайн. Перед обновлением сделай бэкап: **Настройки → Резервная копия → Экспорт данных**.
 
-> **Важно:** При первом запуске нужен интернет, чтобы загрузить метаданные из TMDB и Shikimori. После этого всё (библиотека, ачивки, дневник) работает полностью оффлайн.
+### Приватность и синхронизация
+
+- Данные лежат локально: Windows — `%APPDATA%\com.invisiblelevel.thirtyfivemmclub\35mm_club.db`, macOS — `~/Library/Application Support/com.invisiblelevel.thirtyfivemmclub/35mm_club.db`, Linux — `~/.local/share/com.invisiblelevel.thirtyfivemmclub/35mm_club.db`, Android — приватное хранилище приложения.
+- Наружу уходят только запросы метаданных к TMDB, Shikimori, AniList и Bangumi и за иконками к Iconify. Содержимое твоей библиотеки никуда не отправляется.
+- **Wi-Fi-синхронизация — только для доверенных локальных сетей.** Устройства общаются напрямую, без облака и релея; для идентификации используются ключи Ed25519. Трафик **не** имеет end-to-end шифрования.
+- Бэкапы — обычный JSON со всей библиотекой; храни их в приватном месте.
+- Идентификатор `com.invisiblelevel.thirtyfivemmclub` не менялся, поэтому папка с данными сохраняется при обновлении до версии с именем «35mm Club».
 
 ### Сборка из исходников
 
-Требования:
+Нужны [Node.js](https://nodejs.org/) 22 LTS+, стабильный [Rust](https://rustup.rs/) и [системные зависимости Tauri 2](https://v2.tauri.app/start/prerequisites/).
 
-- [Node.js](https://nodejs.org/) 18+
-- [Rust](https://rustup.rs/) 1.75+
-- Windows 10/11 с WebView2, или Android SDK + NDK
+```bash
+git clone https://github.com/invisiblelevel/35mm-club.git
+cd 35mm-club
+cp .env.example .env          # вписать свой TMDB API-ключ
+npm install
+npm run tauri dev             # запуск в режиме разработки
+npm run tauri build           # сборка десктопных пакетов
+```
 
-Шаги:
+`TMDB_API_KEY` из `.env` (или переменной окружения) вшивается в бинарник на этапе компиляции через `src-tauri/build.rs`; сам `.env` в git не попадает. Инструкции для macOS universal и Android APK — в английской части выше, там же описаны секреты релизного workflow.
 
-1. `git clone https://github.com/invisiblelevel/35mm-club.git`
-2. `cd 35mm-club`
-3. `cp .env.example .env` и вставь свой TMDB API-ключ
-4. `npm install`
-5. `npm run tauri dev` — dev-режим (десктоп)
-6. `npm run tauri build` — релиз (Windows)
-7. `npx tauri android build --apk` — релиз (Android APK)
+### Лицензия и автор
 
-Windows-установщик появится в `src-tauri/target/release/bundle/nsis/`. Android APK — в `src-tauri/gen/android/app/build/outputs/apk/universal/release/`.
+[MIT](LICENSE) · **INV.LVL** · [@invisiblelevel](https://github.com/invisiblelevel)
 
-### Где лежат данные
-
-- **Windows:** `%APPDATA%\com.invisiblelevel.thirtyfivemmclub\35mm_club.db`
-- **Android:** внутренняя папка приложения (используй **Настройки → Резервная копия → Экспорт данных**).
-
-Сделай бэкап перед обновлением. Для переноса между устройствами — **Настройки → Резервная копия → Экспорт**.
-
-> **Android:** Auto Backup отключён (`android:allowBackup="false"`). При удалении приложения база стирается.
-
-### Лицензия
-
-MIT — см. [LICENSE](LICENSE).
-
-### Автор
-
-INV.LVL · [@invisiblelevel](https://github.com/invisiblelevel)
+Если 35mm Club тебе полезен, поставь ⭐ [репозиторию на GitHub](https://github.com/invisiblelevel/35mm-club/stargazers) — это помогает проекту.
 
 ---
 
 ## 中文
 
-35mm Club 是一款本地优先的电影、剧集和动漫追踪器，带有成就、经验值、军衔和将军式勋表。所有数据存储在你设备上的单个 SQLite 文件中——无云端、无账号、无数据收集。
+**35mm Club** 是一款本地优先的电影、剧集与动漫追踪应用：经验值、军衔、300+ 成就、勋表，以及局域网设备间的 Wi-Fi 同步。所有数据都保存在你设备上的单个 SQLite 文件中——没有账号、没有云端、没有遥测。
 
-添加条目 → 记录剧集 → 获得成就 → 升级。所有操作都在本机完成，只有元数据请求会发送到公开 API（TMDB、Shikimori、AniList、Bangumi）。
+支持 English / Русский / 简体中文，提供深色、浅色与跟随系统主题。1.4.0 带来了更安全的备份 v2、防止重复刷取的经验值账本、强化的同步流程与全新的轮盘界面，并新增 macOS 与 Linux 版本。
 
-**支持 Windows 和 Android。**
+从 [Releases](https://github.com/invisiblelevel/35mm-club/releases/latest) 下载适合你平台的安装包。Wi-Fi 同步仅适用于可信的本地网络（流量未做端到端加密）。完整说明请阅读上方的 English 部分。
 
-### 1.3.0 新功能
+---
 
-- **轮盘** — 全新的「今晚看什么？」转盘。从 TMDB / Shikimori / Bangumi 随机抽取电影、剧集或动漫。8 部随机作品在海报转盘上旋转，伴随火花、音效和彩带。一键将获胜者加入媒体库。
-- **中国的 Bangumi** — 中文界面的动漫轮盘现在通过 Bangumi v0 API 工作，使用浏览器风格的 User-Agent 绕过 Cloudflare。
-
-### 功能
-
-- **三种内容类型** — 电影、剧集、动漫
-- **轮盘** — 转动转盘，选择今晚看什么
-- **剧集追踪** — 季、集、观看进度
-- **300+ 个成就** — 普通、稀有、史诗、传奇，自定义图标和描述
-- **军衔与经验值** — 10 个军事风格军衔，从列兵到将军
-- **勋表（кокарда）** — 20 级（少校）解锁，随等级和成就成长
-- **统计** — 概览、状态环形图、组合环形图（评分 / 月份 / 星期几）、最高评分与最多重看排行
-- **Wi-Fi 同步** — 在同一网络的任意设备上按一个按钮；在 PC 和手机之间同步媒体库、成就、日记、笔记和收藏集。配对一次，之后静默运行。无云端、无账号。
-- **重看追踪** — 记录重看评分和笔记，查看每部作品的重看次数。紧凑列表，不杂乱。
-- **观影日记** — 带日期、评分和笔记的观看历史，另有独立的 **「重看」** 标签页
-- **自定义收藏集** — 自己的列表，带海报预览
-- **评分** — 半星精度（0.5–10.0），适用于电影、剧集和动漫
-- **动漫进度** — 剧集计数器，自动检测完成
-- **备份与恢复** — 将整个媒体库、成就、日记和收藏集导出为单个 JSON 文件；可在另一台设备上导入
-- **三种语言** — 英语、俄语、简体中文，支持系统自动检测
-- **深色 / 浅色主题** — 默认深色，可在设置中切换
-- **界面缩放** — 100% / 125% / 150% / 200%
-- **完全离线** — 首次获取元数据后无需网络即可运行
-
-### 技术栈
-
-Tauri 2.12 · SvelteKit + Svelte 5 (runes) · TypeScript · Rust · SQLite (bundled) · TMDB · Shikimori · AniList · Bangumi (zh-CN) · canvas-confetti · mDNS · Ed25519
-
-### 安装
-
-**Windows:** 从 [Releases](../../releases) 下载 **35mm Club Setup v1.3.0.exe**，运行并安装（可选英语 / 俄语 / 中文）。无需任何依赖 — 全部已打包，含 WebView2 运行时。
-
-**Android:** 从 [Releases](../../releases) 下载 **35mm Club v1.3.0.apk**，允许从未知来源安装，然后安装。
-
-支持 Windows 10（1903 或更新版本）/ Windows 11（64 位）· Android 8.0+。
-
-> **重要：** 首次启动需要网络连接以从 TMDB 和 Shikimori 获取元数据。之后所有内容（媒体库、成就、日记）均可完全离线使用。
-
-### 从源码构建
-
-环境要求：
-
-- [Node.js](https://nodejs.org/) 18+
-- [Rust](https://rustup.rs/) 1.75+
-- Windows 10/11 且已安装 WebView2，或 Android SDK + NDK
-
-步骤：
-
-1. `git clone https://github.com/invisiblelevel/35mm-club.git`
-2. `cd 35mm-club`
-3. `cp .env.example .env` 并填入你的 TMDB API 密钥
-4. `npm install`
-5. `npm run tauri dev` — 开发模式（桌面）
-6. `npm run tauri build` — 发布构建（Windows）
-7. `npx tauri android build --apk` — 发布构建（Android APK）
-
-Windows 安装包将生成于 `src-tauri/target/release/bundle/nsis/`。Android APK 将生成于 `src-tauri/gen/android/app/build/outputs/apk/universal/release/`。
-
-### 数据位置
-
-- **Windows:** `%APPDATA%\com.invisiblelevel.thirtyfivemmclub\35mm_club.db`
-- **Android:** 应用内部存储（使用 **设置 → 备份 → 导出数据**）。
-
-更新前请备份。跨设备迁移 — **设置 → 备份 → 导出**。
-
-> **Android:** 已禁用 Auto Backup（`android:allowBackup="false"`）。卸载应用会删除数据库。
-
-### 许可证
-
-MIT — 见 [LICENSE](LICENSE)。
-
-### 作者
-
-INV.LVL · [@invisiblelevel](https://github.com/invisiblelevel)
+<p align="center"><sub>🎬 35mm Club — your cinema, your rules.</sub></p>

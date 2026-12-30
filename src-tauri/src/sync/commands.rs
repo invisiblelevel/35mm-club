@@ -4,6 +4,7 @@ use tauri::{AppHandle, Emitter, State};
 
 use super::discovery;
 use super::identity;
+use super::pairing;
 use super::transport;
 use super::types::{FoundPeer, PeerInfo, SyncResult, SyncStatus};
 use crate::db::Database;
@@ -16,6 +17,9 @@ pub struct SyncState {
     pub listener_port: u16,
     pub mdns: tokio::sync::Mutex<Option<mdns_sd::ServiceDaemon>>,
     pub status: tokio::sync::Mutex<SyncStatus>,
+    /// Запросы на спаривание, ожидающие явного согласия пользователя (до 60с).
+    /// In-memory; заполняется transport'ом при подключении неизвестного пира.
+    pub pending_pair_requests: pairing::PendingPairRequests,
 }
 
 impl SyncState {
@@ -27,6 +31,7 @@ impl SyncState {
                 last_sync_at: None,
                 last_peer_name: None,
             }),
+            pending_pair_requests: pairing::PendingPairRequests::new(),
         }
     }
 
@@ -62,6 +67,30 @@ pub fn sync_rename_device(db: State<'_, Arc<Database>>, new_name: String) -> Res
 #[tauri::command]
 pub async fn sync_get_status(state: State<'_, SyncState>) -> Result<SyncStatus, String> {
     Ok(state.get_status().await)
+}
+
+/// Ответ пользователя на запрос спаривания (`sync:pair_request`).
+/// accept=true — добавить пира и продолжить handshake; false — отказать.
+/// Err, если запрос уже истёк (60с), был обработан или не существует.
+#[tauri::command]
+pub async fn sync_respond_pair_request(
+    state: State<'_, SyncState>,
+    request_id: String,
+    accept: bool,
+) -> Result<(), String> {
+    state
+        .pending_pair_requests
+        .respond(&request_id, accept)
+        .await
+}
+
+/// Список ожидающих запросов спаривания — на случай, если UI открылся/перезагрузился
+/// уже после события `sync:pair_request`.
+#[tauri::command]
+pub async fn sync_get_pending_pair_requests(
+    state: State<'_, SyncState>,
+) -> Result<Vec<pairing::PairRequest>, String> {
+    Ok(state.pending_pair_requests.list().await)
 }
 
 #[tauri::command]
@@ -189,6 +218,7 @@ pub async fn sync_now(
     let mut total_pulled = 0usize;
     let mut last_peer_name = String::new();
     let mut last_sync_at: Option<String> = None;
+    let mut errors: Vec<String> = Vec::new();
 
     for peer in &known {
         state
@@ -222,8 +252,20 @@ pub async fn sync_now(
             }
             Err(e) => {
                 eprintln!("[sync] с {} ошибка: {}", peer.device_name, e);
+                errors.push(format!("{}: {}", peer.device_name, e));
             }
         }
+    }
+
+    // Ошибки синка с известными пирами больше не прячем: статус Error,
+    // а не Idle/Done. Контракт команды прежний — Ok(SyncStatus::Error{..}).
+    if !errors.is_empty() {
+        let status = SyncStatus::Error {
+            message: format!("Не удалось синхронизироваться: {}", errors.join("; ")),
+        };
+        state.set_status(status.clone()).await;
+        let _ = app.emit("sync:status", &status);
+        return Ok(status);
     }
 
     // Если остались неизвестные — модалка

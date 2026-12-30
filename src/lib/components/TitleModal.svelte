@@ -4,6 +4,7 @@
   import { invoke } from '@tauri-apps/api/core';
   import { settings } from '$lib/settings.svelte';
   import { goto } from '$app/navigation';
+  import { titleUrl } from '$lib/titleUrl';
 
   export type MovieItem = {
     tmdb_id: number;
@@ -167,7 +168,7 @@
 
       if (item.media_type === 'tv' && status === 'watching') {
         setTimeout(() => {
-          goto(`/title/${item.tmdb_id}?type=tv`);
+          goto(titleUrl(item.media_type, item.tmdb_id));
           onClose();
         }, 500);
       } else {
