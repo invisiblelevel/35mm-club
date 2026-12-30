@@ -6,7 +6,7 @@
 
 A local-first movie, TV & anime tracker with XP, ranks, achievements, a ribbon rack, a redesigned roulette — and direct Wi-Fi sync between your own devices.
 
-[![Version](https://img.shields.io/badge/version-1.4.0-ff9000?style=flat-square)](https://github.com/invisiblelevel/35mm-club/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.4.1-ff9000?style=flat-square)](https://github.com/invisiblelevel/35mm-club/releases/latest)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20Linux%20%7C%20macOS-2b2b2b?style=flat-square)](#-install)
 [![Tauri](https://img.shields.io/badge/Tauri-2.12-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
 [![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?style=flat-square&logo=svelte&logoColor=white)](https://svelte.dev)
@@ -29,27 +29,37 @@ A local-first movie, TV & anime tracker with XP, ranks, achievements, a ribbon r
 
 **35mm Club is the watch tracker for people who take movie night seriously — minus the cloud.**
 
-Add a film, mark episodes, rate it, write a line in your diary. The app quietly turns that history into XP, ten military-style ranks and 300+ achievements. Everything lives on your device, and the whole interface speaks English, Russian and Simplified Chinese.
+Add a film, mark episodes, rate it, write a line in your diary. The app quietly turns that history into XP, ten military-style ranks and 450+ achievements. Everything lives on your device, and the whole interface speaks English, Russian and Simplified Chinese.
 
 No account. No subscription. No telemetry. Windows, Android, Linux and macOS — pick your screen and press play.
 
-| 🎞️ 3 | 🏆 300+ | 🎖️ 10 | ☁️ 0 |
+| 🎞️ 3 | 🏆 450+ | 🎖️ 10 | ☁️ 0 |
 | :--: | :--: | :--: | :--: |
 | libraries in one | achievements | ranks to earn | clouds involved |
 
-## 🚀 What's new in 1.4.0
+## 📸 Screenshots
+
+| Library | Roulette |
+| :--: | :--: |
+| <img src="docs/screenshots/library.png" alt="35mm Club — movie library in English" width="100%" /> | <img src="docs/screenshots/roulette.png" alt="35mm Club — redesigned roulette in English" width="100%" /> |
+| **Stats** | **Achievements** |
+| <img src="docs/screenshots/stats.png" alt="35mm Club — statistics in English" width="100%" /> | <img src="docs/screenshots/achievements.png" alt="35mm Club — achievement showcase in English" width="100%" /> |
+
+<p align="center">
+  <img src="docs/screenshots/profile.png" alt="35mm Club — profile with rank, ribbons and recent achievements in English" width="880" />
+</p>
+
+## 🚀 What's new in 1.4.1
 
 | | |
 | :-- | :-- |
-| 💾 **Backup v2** | A versioned JSON backup with all of your data, restored in a single transaction — all or nothing. Old v1 backups still import; anything v1 never saved (TV progress, notes) can't be recovered from them. |
-| 📒 **XP ledger** | XP is now backed by a ledger, so repeated actions are idempotent: the same episode or status action can't award XP twice. Toggling a status or unmarking an episode no longer farms XP. |
-| 🔐 **Sync hardening** | Incoming changes are validated, every sync message is signed for the session, deletions leave tombstones, and a new device needs explicit approval on **both** devices. |
-| 🔗 **Anime links** | Fixed corrupted anime links. |
-| 👯 **Duplicate titles** | Duplicate-title glitches are fixed. |
-| 🌍 **i18n polish** | Copy and translation fixes across English, Russian and Chinese. |
-| 🎡 **Roulette redesign** | A fresh look for "What to watch?" — spin the wheel, get a winner, add it to your library in one click. |
-| ⭐ **Star prompt** | The support modal now invites you to star 35mm Club on GitHub. |
-| 💻 **More platforms** | macOS (universal) and Linux (AppImage, .deb, .rpm) join Windows and Android. |
+| 📥 **Import your watch history** | Bring your list from **Letterboxd**, **IMDb**, **Trakt**, **Shikimori / MyAnimeList**, **Kinopoisk**, **AniList**, or a generic CSV/TSV. Auto-detects the service and format, previews everything, matches titles against your library or TMDB/Shikimori, preserves ratings, dates, notes and watch status, and reports whatever it couldn't find. |
+| 🪟 **35mm Club titlebar on Windows** | The stock white Windows titlebar is gone. The app now has its own black titlebar that matches the interface — drag the window, double-click to maximize, resize from the edges, and use working minimize / maximize / restore / close buttons. macOS, Linux and Android keep their native chrome. |
+| 😂 **+150 new meme achievements** | 50 new achievements for TV shows, 50 for movies and 50 for anime — 450+ in total. Same unhinged energy as the original set, written in Russian, English and Simplified Chinese, every one with a brand-new icon. |
+| ⭐ **Star button, now on-brand** | The "Star on GitHub" button in the support modal is compact and orange, matching the rest of the app. |
+| 🖼️ **Fresh English screenshots** | A new screenshot gallery in this README shows the real interface in English. |
+
+> **Also from 1.4.0:** all-or-nothing Backup v2, the XP ledger that killed farming, hardened Wi-Fi sync, duplicate-title cleanup, anime link fixes and the redesigned roulette.
 
 ## ✨ Highlights
 
@@ -61,10 +71,11 @@ No account. No subscription. No telemetry. Windows, Android, Linux and macOS —
 - **Rewatches and diary** — log every watch with a date, rating and notes; a dedicated Rewatches view counts them all.
 - **Custom collections** — your own lists with poster previews.
 - **Statistics** — status, rating, month and weekday donuts, plus top-rated and most-rewatched lists.
+- **List import** — pull your watch history from Letterboxd, IMDb, Trakt, Shikimori / MyAnimeList, Kinopoisk, AniList, or a plain CSV/TSV.
 
 ### 🎖️ A little military flair
 
-- **300+ achievements** across Common, Rare, Epic and Legendary tiers, each with its own icon and description.
+- **450+ achievements** across Common, Rare, Epic and Legendary tiers, each with its own icon and description.
 - **10 ranks**, from Private to General, earned with XP.
 - **Ribbon rack (kokarda)** — unlocks at level 20 (Major) and grows as you climb and collect.
 - **Roulette** — let the wheel pick tonight's watch from a random pool of movies, shows or anime; add the winner in one click.
@@ -114,7 +125,7 @@ Grab the current build from **[Releases → latest](https://github.com/invisible
 - **Outbound requests:** only to TMDB, Shikimori, AniList and Bangumi for metadata, and to `api.iconify.design` for icon artwork. Your library contents are not sent.
 - **Wi-Fi sync is for trusted local networks.** Devices talk directly to each other and sign the handshake with Ed25519 keys; there is no end-to-end encryption and no cloud relay. Don't use it on public or shared networks.
 - **Backups are plain JSON.** They contain your full library and progress — store them privately.
-- **Stable identifier:** `com.invisiblelevel.thirtyfivemmclub` was not changed for 1.4.0, so the data folder keeps working after the app is renamed to **35mm Club**.
+- **Stable identifier:** `com.invisiblelevel.thirtyfivemmclub` has never changed, so the data folder keeps working after the app was renamed to **35mm Club**.
 
 Read the full [Privacy Policy](PRIVACY.md).
 
@@ -156,7 +167,7 @@ You'll need JDK 17, the Android SDK and an NDK (the release workflow uses NDK r2
 
 ### Release automation
 
-Pushing a tag that starts with `v` (for example `v1.4.0`) runs [`.github/workflows/release.yml`](.github/workflows/release.yml):
+Pushing a tag that starts with `v` (for example `v1.4.1`) runs [`.github/workflows/release.yml`](.github/workflows/release.yml):
 
 1. **prepare** creates a draft GitHub release for the tag (or reuses one).
 2. **desktop** builds Windows NSIS/MSI, Linux AppImage/DEB/RPM and the macOS universal DMG in parallel.
@@ -208,19 +219,17 @@ Translations live in `src/lib/i18n/locales/`. Found a clumsy phrase in English, 
 
 **35mm Club** — локальный трекер фильмов, сериалов и аниме с XP, званиями, ачивками и кокардой. Все данные хранятся на твоём устройстве: без аккаунтов, облака, рекламы и телеметрии.
 
-Добавляй тайтлы, отмечай серии, ставь оценки и веди дневник — приложение само превратит это в опыт, десять воинских званий и 300+ достижений. Интерфейс полностью переведён на русский, английский и упрощённый китайский.
+Добавляй тайтлы, отмечай серии, ставь оценки и веди дневник — приложение само превратит это в опыт, десять воинских званий и 450+ достижений. Интерфейс полностью переведён на русский, английский и упрощённый китайский.
 
-### Что нового в 1.4.0
+### Что нового в 1.4.1
 
-- 💾 **Бэкап v2** — версионированный JSON со всеми пользовательскими данными и импортом в одной транзакции (всё или ничего). Старые бэкапы v1 читаются, но то, чего в них не было (прогресс сериалов, заметки), из них не восстановить.
-- 📒 **XP-леджер** — повторные действия идемпотентны: одна и та же серия или смена статуса не принесёт XP дважды. Качели статусов и переотметки больше не фармят опыт.
-- 🔐 **Крепче синхронизация** — входящие изменения проверяются, сообщения подписываются в рамках сессии, удаления оставляют tombstone'ы, а новое устройство требует явного подтверждения на **обоих** устройствах.
-- 🔗 **Аниме-ссылки** — починены повреждённые ссылки, из-за которых ломались страницы аниме.
-- 👯 **Дубликаты** — исправлены баги с дублированием тайтлов.
-- 🌍 **i18n** — вычитка и исправления переводов на всех трёх языках.
-- 🎡 **Новая рулетка** — обновлённый дизайн «Что посмотреть?».
-- ⭐ **Звезда на GitHub** — в окне поддержки появилась кнопка, чтобы поставить проекту звезду.
-- 💻 **Больше платформ** — к Windows и Android добавились macOS (universal) и Linux.
+- 📥 **Импорт списков** — перенеси историю из **Letterboxd**, **IMDb**, **Trakt**, **Shikimori / MyAnimeList**, **Кинопоиска**, **AniList** или обычного CSV/TSV. Автоопределение сервиса и формата, превью перед импортом, умный поиск совпадений через твою библиотеку или TMDB/Shikimori, сохранение оценок, дат, заметок и статусов. В конце — отчёт: что добавилось, что уже было и что не нашлось.
+- 🪟 **Свой топбар на Windows** — стандартная белая шапка заменена на чёрную в стиле приложения: окно перетаскивается, разворачивается двойным кликом и тянется за края, кнопки «свернуть / развернуть / закрыть» рабочие. На macOS, Linux и Android остаётся родная системная рамка.
+- 😂 **+150 мемных ачивок** — по 50 для сериалов, кино и аниме, всего 450+. В том же духе, что и старые, с подписями на русском, английском и китайском и уникальными иконками.
+- ⭐ **Кнопка звезды** — в донат-модалке теперь компактная оранжевая кнопка в стиле приложения.
+- 🖼️ **Свежие скриншоты** — галерея реального интерфейса на английском в этом README.
+
+> **Из 1.4.0:** бэкап v2 «всё или ничего», XP-леджер, укреплённая синхронизация, чистка дублей, исправленные аниме-ссылки и новый дизайн рулетки.
 
 ### Установка
 
@@ -268,9 +277,9 @@ npm run tauri build           # сборка десктопных пакетов
 
 ## 中文
 
-**35mm Club** 是一款本地优先的电影、剧集与动漫追踪应用：经验值、军衔、300+ 成就、勋表，以及局域网设备间的 Wi-Fi 同步。所有数据都保存在你设备上的单个 SQLite 文件中——没有账号、没有云端、没有遥测。
+**35mm Club** 是一款本地优先的电影、剧集与动漫追踪应用：经验值、军衔、450+ 成就、勋表，以及局域网设备间的 Wi-Fi 同步。所有数据都保存在你设备上的单个 SQLite 文件中——没有账号、没有云端、没有遥测。
 
-支持 English / Русский / 简体中文，提供深色、浅色与跟随系统主题。1.4.0 带来了更安全的备份 v2、防止重复刷取的经验值账本、强化的同步流程与全新的轮盘界面，并新增 macOS 与 Linux 版本。
+支持 English / Русский / 简体中文，提供深色、浅色与跟随系统主题。1.4.1 新增了从 Letterboxd、IMDb、Trakt、Shikimori / MyAnimeList、Kinopoisk、AniList 导入列表的功能，Windows 自定义黑色标题栏，以及 150 个新的搞笑成就（总计 450+）。
 
 从 [Releases](https://github.com/invisiblelevel/35mm-club/releases/latest) 下载适合你平台的安装包。Wi-Fi 同步仅适用于可信的本地网络（流量未做端到端加密）。完整说明请阅读上方的 English 部分。
 

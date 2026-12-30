@@ -1,6 +1,6 @@
 [package]
 name = "thirty_five_mm_club"
-version = "1.4.0"
+version = "1.4.1"
 description = "35mm Club — local-first movie, TV & anime tracker"
 authors = ["you"]
 edition = "2024"

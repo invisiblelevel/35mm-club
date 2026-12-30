@@ -157,3 +157,63 @@ fn old_v1_backup_still_imports_titles_and_diary() {
     assert_eq!(count(&conn, "SELECT COUNT(*) FROM watch_entries"), 1);
     assert_eq!(count(&conn, "SELECT COUNT(*) FROM collection_items"), 1);
 }
+
+#[test]
+fn v141_achievements_are_seeded_with_unique_icons() {
+    let conn = fresh_db();
+    assert_eq!(count(&conn, "SELECT COUNT(*) FROM achievements WHERE code LIKE '%\\_v141\\_%' ESCAPE '\\'"), 150);
+    for cat in ["tv", "movie", "anime"] {
+        assert_eq!(
+            count(&conn, &format!("SELECT COUNT(*) FROM achievements WHERE code LIKE '%_v141_%' AND category = '{}'", cat)),
+            50
+        );
+    }
+    assert_eq!(count(&conn, "SELECT COUNT(DISTINCT icon) FROM achievements WHERE code LIKE '%_v141_%'"), 150);
+    // None of the new icons may repeat an older achievement's icon.
+    assert_eq!(
+        count(&conn, "SELECT COUNT(*) FROM achievements a JOIN achievements b ON a.icon = b.icon AND a.id != b.id WHERE a.code LIKE '%_v141_%'"),
+        0
+    );
+}
+
+#[test]
+fn v141_new_condition_types_unlock_correct_achievements() {
+    let conn = fresh_db();
+    // One completed movie with rating, runtime and a huge runtime total threshold directly satisfied.
+    conn.execute("INSERT INTO titles (tmdb_id, type, title, runtime, year) VALUES (999901, 'movie', 'Test Movie', 1440, 2020)", []).unwrap();
+    let movie_title = conn.last_insert_rowid();
+    conn.execute("INSERT INTO user_titles (title_id, status, rating) VALUES (?1, 'completed', 9.0)", [movie_title]).unwrap();
+    // A long-running anime: 100 watched episodes (One Piece MAL 21) + 100 total.
+    conn.execute("INSERT INTO titles (tmdb_id, type, title, episodes_total) VALUES (21, 'anime', 'Test Anime', 1000)", []).unwrap();
+    let anime_title = conn.last_insert_rowid();
+    conn.execute("INSERT INTO user_titles (title_id, status, anime_episodes_watched) VALUES (?1, 'watching', 100)", [anime_title]).unwrap();
+    // A TV show with one fully watched 100-episode season.
+    conn.execute("INSERT INTO titles (tmdb_id, type, title, episodes_total) VALUES (999902, 'tv', 'Test Show', 100)", []).unwrap();
+    let tv_title = conn.last_insert_rowid();
+    conn.execute("INSERT INTO user_titles (title_id, status) VALUES (?1, 'completed')", [tv_title]).unwrap();
+    conn.execute("INSERT INTO seasons (title_id, tmdb_season_number, name, episode_count) VALUES (?1, 1, 'Season 1', 100)", [tv_title]).unwrap();
+    let season_id = conn.last_insert_rowid();
+    for ep in 1..=100 {
+        conn.execute("INSERT INTO episodes (season_id, tmdb_episode_number, name) VALUES (?1, ?2, 'Episode')", rusqlite::params![season_id, ep]).unwrap();
+        let episode_id = conn.last_insert_rowid();
+        conn.execute("INSERT INTO user_episodes (episode_id) VALUES (?1)", [episode_id]).unwrap();
+    }
+
+    let unlocked = crate::achievements::check_achievements_internal(&conn).unwrap();
+    let codes: std::collections::HashSet<&str> = unlocked.iter().map(|a| a.code.as_str()).collect();
+    for expected in [
+        "movie_v141_movies_count_1",
+        "movie_v141_movies_completed_1",
+        "movie_v141_movies_rated_1",
+        "movie_v141_runtime_total_1440",
+        "anime_v141_anime_count_1",
+        "anime_v141_onepiece_100",
+        "anime_v141_anime_episodes_100",
+        "tv_v141_tv_count_1",
+        "tv_v141_tv_completed_1",
+        "tv_v141_tv_episodes_100",
+    ] {
+        assert!(codes.contains(expected), "expected achievement '{}' to unlock; got {:?}", expected, codes);
+    }
+    assert!(!codes.contains("movie_v141_movies_count_3"));
+}

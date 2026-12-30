@@ -1,6 +1,6 @@
 {
   "name": "thirtyfivemmclub",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "35mm Club — local-first movie, TV & anime tracker",
   "type": "module",
   "scripts": {

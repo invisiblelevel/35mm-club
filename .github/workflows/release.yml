@@ -1,9 +1,9 @@
-name: Release
+﻿name: Release
 
 # Builds and publishes 35mm Club for every platform when a version tag is pushed:
 #
-#   git tag v1.4.0
-#   git push origin v1.4.0
+#   git tag v1.4.1
+#   git push origin v1.4.1
 #
 # Pipeline
 #   prepare  creates (or reuses) a DRAFT GitHub release for the tag
@@ -28,7 +28,7 @@ name: Release
 # decoded into $RUNNER_TEMP and are never committed.
 #
 # Manual re-run: Actions -> Release -> Run workflow and enter an existing tag
-# (for example v1.4.0).
+# (for example v1.4.1).
 
 on:
   push:
@@ -37,7 +37,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to build and publish (for example v1.4.0)'
+        description: 'Existing tag to build and publish (for example v1.4.1)'
         required: true
         type: string
 
@@ -69,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::Refusing to release from '$TAG' - expected a v-prefixed version tag such as v1.4.0."
+            echo "::error::Refusing to release from '$TAG' - expected a v-prefixed version tag such as v1.4.1."
             exit 1
           fi
 

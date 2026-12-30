@@ -156,7 +156,10 @@ fn check_achievements_inner(conn: &Connection) -> Result<Vec<Achievement>, Strin
 
     for (id, code, category, icon, xp_reward, scope, tier, is_secret, title_key, description_key, cond_type, cond_value_opt, required) in pending {
         let cond_value = cond_value_opt.unwrap_or(0);
-        let is_counter = matches!(cond_type.as_str(), "total_count" | "movies_count" | "tv_count" | "anime_count" | "status_planned" | "status_on_hold" | "status_dropped" | "tv_seasons_completed" | "anime_episodes_watched" | "rewatch_count" | "rewatch_same_title");
+        let is_counter = matches!(cond_type.as_str(), "total_count" | "movies_count" | "tv_count" | "anime_count" | "status_planned" | "status_on_hold" | "status_dropped" | "tv_seasons_completed" | "anime_episodes_watched" | "rewatch_count" | "rewatch_same_title"
+            | "movies_completed_count" | "movies_rated_count" | "movie_runtime_total" | "movies_rewatch_count"
+            | "tv_completed_count" | "tv_episodes_watched_total" | "tv_seasons_watched_total"
+            | "anime_completed_count" | "anime_episodes_watched_total");
         let no_id_type = matches!(cond_type.as_str(), "ratings_1" | "night_watch" | "user_rating_with_low_tmdb" | "daily_completed" | "tv_episodes_completed" | "anime_episodes_completed" | "anime_franchise_completed");
         if cond_value == 0 && !is_counter && !no_id_type { continue; }
 
@@ -165,6 +168,51 @@ fn check_achievements_inner(conn: &Connection) -> Result<Vec<Achievement>, Strin
             "movies_count" => movies_count >= cond_value,
             "tv_count" => tv_count >= cond_value,
             "anime_count" => anime_count >= cond_value,
+            "movies_completed_count" => {
+                let c: i64 = conn.query_row("SELECT COUNT(*) FROM user_titles ut JOIN titles t ON t.id = ut.title_id WHERE t.type = 'movie' AND ut.status = 'completed'", [], |r| r.get(0)).unwrap_or(0);
+                c >= cond_value
+            }
+            "movies_rated_count" => {
+                let c: i64 = conn.query_row("SELECT COUNT(*) FROM user_titles ut JOIN titles t ON t.id = ut.title_id WHERE t.type = 'movie' AND ut.rating IS NOT NULL", [], |r| r.get(0)).unwrap_or(0);
+                c >= cond_value
+            }
+            "movie_runtime_total" => {
+                let c: i64 = conn.query_row("SELECT COALESCE(SUM(t.runtime), 0) FROM user_titles ut JOIN titles t ON t.id = ut.title_id WHERE t.type = 'movie' AND ut.status = 'completed'", [], |r| r.get(0)).unwrap_or(0);
+                c >= cond_value
+            }
+            "movies_rewatch_count" => {
+                let c: i64 = conn.query_row("SELECT COUNT(*) FROM watch_entries we JOIN user_titles ut ON ut.id = we.user_title_id JOIN titles t ON t.id = ut.title_id WHERE we.is_rewatch = 1 AND t.type = 'movie'", [], |r| r.get(0)).unwrap_or(0);
+                c >= cond_value
+            }
+            "tv_completed_count" => {
+                let c: i64 = conn.query_row("SELECT COUNT(*) FROM user_titles ut JOIN titles t ON t.id = ut.title_id WHERE t.type = 'tv' AND ut.status = 'completed'", [], |r| r.get(0)).unwrap_or(0);
+                c >= cond_value
+            }
+            "tv_episodes_watched_total" => {
+                let c: i64 = conn.query_row("SELECT COUNT(*) FROM user_episodes ue JOIN episodes e ON e.id = ue.episode_id JOIN seasons s ON s.id = e.season_id JOIN titles t ON t.id = s.title_id WHERE t.type = 'tv'", [], |r| r.get(0)).unwrap_or(0);
+                c >= cond_value
+            }
+            "tv_seasons_watched_total" => {
+                let c: i64 = conn.query_row(
+                    "SELECT COUNT(*) FROM (
+                        SELECT s.id FROM seasons s JOIN titles t ON t.id = s.title_id
+                        WHERE t.type = 'tv'
+                        GROUP BY s.id
+                        HAVING (SELECT COUNT(*) FROM episodes e WHERE e.season_id = s.id) > 0
+                           AND (SELECT COUNT(*) FROM episodes e WHERE e.season_id = s.id) =
+                               (SELECT COUNT(*) FROM user_episodes ue JOIN episodes e ON e.id = ue.episode_id WHERE e.season_id = s.id)
+                    )", [], |r| r.get(0)
+                ).unwrap_or(0);
+                c >= cond_value
+            }
+            "anime_completed_count" => {
+                let c: i64 = conn.query_row("SELECT COUNT(*) FROM user_titles ut JOIN titles t ON t.id = ut.title_id WHERE t.type = 'anime' AND ut.status = 'completed'", [], |r| r.get(0)).unwrap_or(0);
+                c >= cond_value
+            }
+            "anime_episodes_watched_total" => {
+                let c: i64 = conn.query_row("SELECT COALESCE(SUM(ut.anime_episodes_watched), 0) FROM user_titles ut JOIN titles t ON t.id = ut.title_id WHERE t.type = 'anime'", [], |r| r.get(0)).unwrap_or(0);
+                c >= cond_value
+            }
 			"status_planned" => status_planned >= cond_value,
             "status_on_hold" => status_on_hold >= cond_value,
             "status_dropped" => status_dropped >= cond_value,

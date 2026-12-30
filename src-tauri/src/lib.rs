@@ -6,6 +6,7 @@ mod commands;
 mod cover_cache;
 mod db;
 mod diary_collections;
+mod list_import;
 mod models;
 mod roulette;
 mod shikimori;
@@ -161,6 +162,9 @@ pub fn run() {
             commands::update_anime_progress,
             commands::export_data,
             commands::import_data,
+            // Импорт списков из внешних трекеров
+            list_import::import_list_preview,
+            list_import::import_list_apply,
             // Кэш обложек
             commands::cache_cover,
             commands::cleanup_cover_cache,

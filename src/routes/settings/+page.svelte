@@ -6,6 +6,7 @@
   import { Settings as SettingsIcon, Globe, Sun, Moon, Monitor, AlertTriangle, RefreshCw, Download, Upload, Wifi, Smartphone, Monitor as PcIcon, Trash2, Loader2, CheckCircle2 } from 'lucide-svelte';
   import { settings } from '$lib/settings.svelte';
   import PageHeader from '$lib/components/PageHeader.svelte';
+  import ListImport from '$lib/components/ListImport.svelte';
   import { save, open } from '@tauri-apps/plugin-dialog';
   import { writeTextFile, readTextFile } from '@tauri-apps/plugin-fs';
   import { openUrl } from '@tauri-apps/plugin-opener';
@@ -597,6 +598,9 @@
       {/if}
     </div>
   </section>
+
+  <!-- ИМПОРТ СПИСКОВ ИЗ ВНЕШНИХ ТРЕКЕРОВ -->
+  <ListImport />
 
   <!-- ОПАСНАЯ ЗОНА -->
   <section class="bg-surface border border-red-900/50 rounded-xl p-4 md:p-6">

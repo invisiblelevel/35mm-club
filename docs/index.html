@@ -413,7 +413,7 @@
       font-weight: 500;
     }
 
-    /* ==== WHAT'S NEW (1.4.0) ==== */
+/* ==== WHAT'S NEW (1.4.1) ==== */
     .release-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -733,7 +733,7 @@
     <div class="container">
       <div class="hero-badge">
         <span class="dot"></span>
-        v1.4.0 — now on Windows, Android, Linux &amp; macOS
+        v1.4.1 — list import, 150 new achievements &amp; a Windows titlebar
       </div>
       <h1>
         Your cinema.<br>
@@ -744,7 +744,7 @@
       </p>
       <div class="hero-actions">
         <a href="https://github.com/invisiblelevel/35mm-club/releases/latest" class="btn btn-primary" target="_blank" rel="noopener">
-          ↓ Download v1.4.0
+        ↓ Download v1.4.1
         </a>
         <a href="https://github.com/invisiblelevel/35mm-club/stargazers" class="btn btn-star" target="_blank" rel="noopener">
           ★ Star on GitHub
@@ -771,19 +771,37 @@
   <section id="new">
     <div class="container">
       <div class="section-header reveal">
-        <div class="section-eyebrow">Release 1.4.0</div>
+        <div class="section-eyebrow">Release 1.4.1</div>
         <h2>What's new.</h2>
-        <p>A safer library, an honest XP system, a tougher sync — and a fresh face for the wheel.</p>
+        <p>Your watch history from other services, a proper black Windows titlebar and 150 more unhinged achievements.</p>
       </div>
 
       <div class="release-grid">
         <div class="release reveal">
           <div class="release-head">
-            <div class="release-icon" aria-hidden="true">🎡</div>
-            <span class="release-tag">Roulette</span>
+            <div class="release-icon" aria-hidden="true">📥</div>
+            <span class="release-tag">List import</span>
           </div>
-          <h3>Roulette, redesigned</h3>
-          <p>“What to watch?” got a fresh look. Spin the wheel for a random movie, show or anime and add the winner to your library in one click.</p>
+          <h3>Bring your list with you</h3>
+          <p>Import from Letterboxd, IMDb, Trakt, Shikimori / MyAnimeList, Kinopoisk, AniList or a plain CSV. Ratings, dates, notes and watch status survive — with a preview and a clear report of anything that couldn't be matched.</p>
+        </div>
+
+        <div class="release reveal">
+          <div class="release-head">
+            <div class="release-icon" aria-hidden="true">🪟</div>
+            <span class="release-tag">Windows</span>
+          </div>
+          <h3>A titlebar that belongs here</h3>
+          <p>The stock white Windows bar is replaced by a black 35mm Club titlebar. Drag to move, double-click to maximize, resize from the edges — minimize, maximize/restore and close all work. Other platforms keep their native chrome.</p>
+        </div>
+
+        <div class="release reveal">
+          <div class="release-head">
+            <div class="release-icon" aria-hidden="true">😂</div>
+            <span class="release-tag">Achievements</span>
+          </div>
+          <h3>+150 new meme achievements</h3>
+          <p>Fifty for TV, fifty for movies, fifty for anime — with original meme-grade copy in English, Russian and Chinese, and 150 brand-new icons. That's 450+ achievements now.</p>
         </div>
 
         <div class="release reveal">
@@ -792,16 +810,7 @@
             <span class="release-tag">Backup v2</span>
           </div>
           <h3>Backups that can't half-restore</h3>
-          <p>A versioned JSON backup of all your data, restored in a single transaction — all or nothing. Old v1 backups still import, though data v1 never saved can't be recovered from them.</p>
-        </div>
-
-        <div class="release reveal">
-          <div class="release-head">
-            <div class="release-icon" aria-hidden="true">📒</div>
-            <span class="release-tag">XP ledger</span>
-          </div>
-          <h3>No more XP farming</h3>
-          <p>XP is now backed by a ledger, so repeated actions are idempotent: the same episode or status action can't award XP twice. Toggling a status no longer pays out.</p>
+          <p>A versioned JSON backup of all your data, restored in a single transaction — all or nothing. Old v1 backups still import.</p>
         </div>
 
         <div class="release reveal">
@@ -810,25 +819,16 @@
             <span class="release-tag">Sync</span>
           </div>
           <h3>Hardened Wi-Fi sync</h3>
-          <p>More validation before incoming changes are applied, plus fixes across the pairing flow. Still direct between your devices — no cloud relay.</p>
+          <p>Both devices confirm a new pairing, session messages are signed, deletions leave tombstones — direct between your devices, no cloud relay.</p>
         </div>
 
         <div class="release reveal">
           <div class="release-head">
-            <div class="release-icon" aria-hidden="true">🔗</div>
-            <span class="release-tag">Fixes</span>
+            <div class="release-icon" aria-hidden="true">🎡</div>
+            <span class="release-tag">Roulette</span>
           </div>
-          <h3>Cleaner links, no duplicates</h3>
-          <p>Corrupted anime links are fixed, duplicate-title glitches are gone, and English, Russian and Chinese copy got a thorough polish.</p>
-        </div>
-
-        <div class="release reveal">
-          <div class="release-head">
-            <div class="release-icon" aria-hidden="true">💻</div>
-            <span class="release-tag">Platforms</span>
-          </div>
-          <h3>macOS &amp; Linux join the club</h3>
-          <p>Universal macOS and Linux builds (AppImage, .deb, .rpm) arrive alongside Windows and Android — all built from the same release.</p>
+          <h3>Roulette, redesigned</h3>
+          <p>Brass rim, real poster cards, a ticking needle and a winner spotlight — spin the wheel and add the winner to your library in one click.</p>
         </div>
       </div>
     </div>
@@ -858,7 +858,7 @@
 
         <div class="feature reveal">
           <div class="feature-icon">🏆</div>
-          <h3>300+ achievements</h3>
+          <h3>450+ achievements</h3>
           <p>From Common to Legendary. Earn them for watching, rating, completing franchises and more.</p>
         </div>
 
@@ -878,6 +878,12 @@
           <div class="feature-icon">📔</div>
           <h3>Diary &amp; collections</h3>
           <p>Watch history with dates, ratings and notes, a rewatch log, and custom collections with poster previews.</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="feature-icon">📥</div>
+          <h3>List import</h3>
+          <p>Letterboxd, IMDb, Trakt, Shikimori / MyAnimeList, Kinopoisk, AniList and generic CSV/TSV — with smart matching and an unmatched report.</p>
         </div>
 
         <div class="feature reveal">
@@ -901,7 +907,7 @@
 
       <div class="stats reveal">
         <div class="stat">
-          <div class="stat-value">300+</div>
+          <div class="stat-value">450+</div>
           <div class="stat-label">Achievements</div>
         </div>
         <div class="stat">

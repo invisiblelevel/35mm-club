@@ -156,330 +156,1753 @@
       "title": "\"Fear of Logs on the Highway\"",
       "desc": "Watch all the elaborate ways Death takes teenagers, get a lifelong phobia of logging trucks on the highway, tanning beds and laser eye surgery."
     },
-	"godfather_offer": { "title": "\"An Offer You Can't Refuse\"", "desc": "Immerse yourself in the Sicilian mafia drama for 9 hours, pet the cat with Marlon Brando, learn the laws of the Corleone family and never go against your own." },
-    "mission_impossible_stunt": { "title": "\"Tom Cruise Without a Stunt Double\"", "desc": "Watch Tom Cruise jump off cliffs on a motorcycle, hang on the wing of a taking-off plane and cling to a skyscraper in Dubai without stuntmen while the entire crew's hair turns grey." },
-    "hunger_games_mockingjay": { "title": "\"Mockingjay\"", "desc": "Survive the Capitol arena, shoot a bow with Katniss, go through a teenage revolution and attend a ballet with President Snow." },
-    "halloween_myers": { "title": "\"Uninvited Guest with a Knife\"", "desc": "Endure an endless marathon with a silent man in a blue jumpsuit and white mask who walks but somehow always catches up with running victims." },
-    "ocean_eleven_heist": { "title": "\"Ocean's Eleven\"", "desc": "Rob the most secure casinos in Las Vegas with George Clooney and Brad Pitt while Brad Pitt constantly eats something on screen throughout all three films." },
-    "madagascar_smile_and_wave": { "title": "\"Smile and Wave!\"", "desc": "Escape from Central Park Zoo, throw wild dances to I Like to Move It with Julien and pay tribute to the elite penguin special forces." },
-    "scream_ghostface": { "title": "\"What's Your Favorite Scary Movie?\"", "desc": "Answer the call of the maniac in the white mask, go through all horror cliches, guess the killer before the final twist and learn the main rule: never say \"I'll be right back\"." },
-	
-	 
-    "predator_hunter": { "title": "\"Prey for the Hunter\"", "desc": "Cover yourself in mud from head to toe, learn the phrase \"If it bleeds, we can kill it\" and follow the evolution of an alien hunter with a thermal vision icon." },
-    "evil_dead_groovy": { "title": "\"Groovy, Baby!\"", "desc": "Attach a chainsaw instead of a severed hand, read the Necronomicon spell (without mistakes!) and start a real bloody mess in a forest cabin." },
-    "ghostbusters_proton": { "title": "\"Who You Gonna Call?\"", "desc": "Charge the proton pack, cross the streams against safety rules and beat up the Stay Puft Marshmallow Man to the legendary 80s soundtrack." },
-    "rocky_balboa_eye": { "title": "\"Eye of the Tiger\"", "desc": "Drink a raw egg for breakfast, run up the Philadelphia Museum of Art steps, endure 12 rounds from Ivan Drago and scream across the ring: \"ADRIAN!\"" },
-    "creed_legacy": { "title": "\"Balboa's Heir\"", "desc": "Wrap your hands, take the baton from old Rocky, withstand the challenge from Ivan Drago's son and prove that the legacy is in good hands." },
-    "conjuring_universe": { "title": "\"Part-Time Exorcist\"", "desc": "Survive all the jump scares and paranormal phenomena in haunted houses, help the Warrens hide another cursed doll and never go into the dark basement." },
-    "planet_of_apes": { "title": "\"Apes Together Strong!\"", "desc": "Follow Caesar's journey from a lab primate to the leader of a new civilization, learn sign language and scream across the Golden Gate Bridge: \"NO!\"" },
-    "kingsman_manners": { "title": "\"Manners Maketh Man\"", "desc": "Order a perfect double-breasted suit from the tailor, go to a British pub, lock the door and elegantly beat up thugs with a bulletproof umbrella." },
-	
-	
-	 
-    "tv_firefly_browncoat": { "title": "\"Browncoat\"", "desc": "Watch the cult space western, curse the Fox bosses, mark the cancellation date in your calendar and cry for the rest of your life at the sight of toy dinosaurs and phrases about \"a leaf on the wind\"." },
-    "tv_walking_dead_coral": { "title": "\"CORAL!\"", "desc": "Push through 11 seasons of endless crying, forest fights and soapy dialogue for 15 minutes of zombie action, learn the Carl meme and scream through the whole house: \"CORAL!\"" },
-    "tv_lost_numbers": { "title": "\"4 8 15 16 23 42\"", "desc": "Endure 6 seasons of mysteries, smoke monsters, bunkers and running around the island, enter the numbers into the terminal every 108 minutes, and at the finale sit with an empty head and ask one question: \"And that's fucking it?!\"" },
-    "tv_prison_break_tattoo": { "title": "\"Map on the Ass\"", "desc": "Tattoo the blueprints of Fox River prison on your whole body, escape in the first season, and then spend 4 more seasons stepping on the same rake, escaping from other prisons, because Michael Scofield just can't sit at home." },
-    "tv_breaking_bad_cook": { "title": "\"Real Chemist\"", "desc": "Follow the transformation of a modest chemistry teacher in his underpants into the main drug lord of New Mexico, learn the chemical formula of blue meth and remember the main truth forever: \"Yo, Bitch!\"" },
-    "tv_got_coffee_cup": { "title": "\"Starbucks Cup\"", "desc": "Live 8 years for battles, dragons and intrigues of Westeros, survive the Red Wedding, and in season 8 burn from the farts over the script and find that forgotten coffee cup on Daenerys's table." },
-    "tv_supernatural_pie": { "title": "\"Impala Driver\"", "desc": "Kill 15 years of your life on a marathon of the Winchester brothers, listen to Carry On Wayward Son 500 times, die and resurrect with Sam and Dean at least 10 times and demand your pie!" },
-    "tv_office_that_what_she_said": { "title": "\"That's what she said!\"", "desc": "Spend hundreds of hours in the company of Michael Scott and Dunder Mifflin, survive the most dexterous Spanish shame in the episode \"Scott's Tots\" and insert the joke \"That's what she said\" into absolutely any conversation." },
-    "tv_x_files_truth": { "title": "\"The Truth Is Out There\"", "desc": "Immerse yourself in the paranoia of the 90s, whistle the cult theme on the intro, search for aliens and green men with Mulder while Scully with a stone face explains everything by swamp gases." },
-    "tv_sherlock_sociopath": { "title": "\"High-Functioning Sociopath\"", "desc": "Build a mind palace with Benedict Cumberbatch, examine dirt on boots with a microscope and wait 3 years for a new season while the authors get tangled in their own detective plots." },
-    "tv_sopranos_duck": { "title": "\"Member of the Soprano Family\"", "desc": "Take a psychotherapy course with Tony Soprano, feed the ducks in the pool, eat gabagool, learn the Italian profanity dialect and yell at the TV because of the sudden black screen at the very finale." },
-    "tv_twin_peaks_pie": { "title": "\"Damn Good Coffee!\"", "desc": "For 30 years figure out who the hell killed Laura Palmer, drink 100 cups of \"damn good coffee\", eat cherry pie, enter the Red Room and understand fuck all from David Lynch's season 3." },
-    "tv_friends_pivot": { "title": "\"FRIENDS: ETERNAL REPEAT\"", "desc": "Watch all 10 seasons of the legendary sitcom, argue to a fight about \"WE WERE ON A BREAK!\", learn to carry a sofa screaming \"PIVOT!\" and play this show in the background while eating for the rest of your days." },
-    "tv_boys_compound_v": { "title": "\"Victim of Compound V\"", "desc": "See the true face of psychopathic supes, endure Homelander's laser eyes, giant penises, kilograms of guts and a meat grinder after which regular superhero cartoons seem like kindergarten." },
-    "tv_black_mirror_screen": { "title": "\"Looked into the Dark Screen\"", "desc": "Watch technology break humanity, survive the very first wild episode about the prime minister and the pig, and after each episode sit in silence and look with horror at the turned-off screen of your smartphone." },
-	
-	 
-    "tv_mandalorian_way": { "title": "\"This Is the Way\"", "desc": "Watch a stern mercenary in an iron mask work as a nanny for a green-eared baby, buy yourself a Baby Yoda figurine and repeat with a serious face to any life situation: \"This is the Way\"." },
-    "tv_better_call_saul_lawyer": { "title": "\"Better Call Saul!\"", "desc": "Follow the path from a small-time con man Jimmy McGill to the lawyer of all Albuquerque gangsters, survive the drama of Chuck and the tape, sit through all 6 seasons and realize the spin-off turned out no worse than Breaking Bad." },
-    "tv_dexter_plastic_wrap": { "title": "\"Miami Hitchhiker\"", "desc": "Wrap the room in stretch film, study blood splatter on the wallpaper, punish bad guys with Dexter according to the Code of Harry and burst into tears at the finale with the lumberjack." },
-    "tv_peaky_blinders_by_order": { "title": "\"By Order of the Peaky Blinders!\"", "desc": "Buy a cap, walk slowly to the music of Red Right Hand, take a drag of a cigarette every 5 seconds, yell \"BY ORDER OF THE PEAKY BLINDERS!\" and pretend you're now a real gypsy gangster from Birmingham." },
-    "tv_chernobyl_not_great": { "title": "\"3.6 Roentgen — Not Great, Not Terrible\"", "desc": "Watch the best HBO miniseries, go deaf from the crackle of the dosimeter, learn the phrase about 3.6 roentgen and forever remember the price of lies." },
-    "tv_stranger_things_running_up": { "title": "\"Escape from Vecna\"", "desc": "Immerse yourself in the 80s vibe, play D&D in the basement, escape from the Upside Down to Kate Bush's Running Up That Hill and eat a pack of Eggo waffles." },
-    "tv_silicon_valley_middle_out": { "title": "\"Compression Algorithm\"", "desc": "Invent the Middle-Out algorithm, escape from Indian investors, survive 100 nervous breakdowns of Richard and understand how the Palo Alto IT scene really works." },
-    "tv_fargo_ok_then": { "title": "\"Aga, Ok Then\"", "desc": "Start a bloody mess in snowy Minnesota, meet strange killers, hear the phrase \"Aga, ok then\" 500 times and wonder how ordinary stupidity leads to a mountain of corpses." },
-    "tv_arcane_league": { "title": "\"Tears of Zaun\"", "desc": "Watch the masterpiece animation from Riot Games, fall in love with the crazy Jinx, go deaf from the soundtrack and swear never to download League of Legends itself." },
-	
-	    
-    "anime_konosuba_party": { "title": "\"Party of Idiots\"", "desc": "Assemble a team of a useless alcoholic goddess, a maniac bomber with one spell a day and a masochist who cums from slaps, so that under the control of a nerdy owl with a panty fetish they accidentally save the world through the ass." },
-    "anime_pingpong_club": { "title": "\"Masters of Cringe and Degenerate Sports\"", "desc": "Watch all episodes of this ancient masterpiece, get a lifelong psychological trauma from the local jokes of the 300 level and forever forget what normal, healthy ping-pong even looked like." },
-	
-	    
-    "anime_prison_school": { "title": "\"Masters of Prison Shit-Mining\"", "desc": "Go through all circles of school GULAG under the supervision of cruel whip-wielding wardens, where survival is built on absolute shame, escapes through toilets and proof that human dignity is an empty sound." },
-    "anime_redo_healer": { "title": "\"The Kindest Healer in the Area\"", "desc": "Watch all episodes of this exemplary hybrid of hard hentai and dark fantasy, where the protagonist 'heals' princesses and guards so hard that the viewer themselves should be sent to compulsory psychotherapy." },
-    "anime_death_note": { "title": "\"Battle of the Hunchbacked Schizophrenics\"", "desc": "Watch two genius autists play tennis for 35 episodes straight, eat strawberry cakes by the handful, sit on chairs with their feet up and build such multi-step schemes as if they were deciding the fate of the galaxy, not skipping class." },
-    "anime_nagatoro": { "title": "\"Toxic Pickup for Dummies\"", "desc": "Go through all circles of squinting, crimson cheeks, stuttering and mental slavery, watching how bullying of a downtrodden geek slowly but surely turns into sappy romance under the approving laughter of friends." },
-    "anime_elfen_lied": { "title": "\"Requiem for Dismembered Youth\"", "desc": "Pick up a naked pink-haired girl with amnesia on the beach who only makes 'Nyu' sounds, and five minutes later start a bloody massacre with severed limbs and brains flying across the walls to the divine choral chanting of Lilium." },
-    "anime_higurashi": { "title": "\"Whirlpool of Schizophrenia\"", "desc": "Go through all the sadistic arcs of this mental meat grinder, where every few episodes the timeline resets so you can watch your favorite girlfriends take turns going insane and start cutting each other with rusty knives again." },
-    "anime_chainsaw_man": { "title": "\"Meat Sandwich\"", "desc": "Sell your kidney, eye and conscience for the right to eat bread with jam, make a contract with a devil dog and turn into a walking chainsaw to die endlessly for a kiss." },
-    "anime_black_lagoon": { "title": "\"Lead Rain\"", "desc": "Watch both seasons under the endless roar of heavy machine guns, mercenary curses, cigarette smoke and moral decay in a god-forsaken smuggler town." },
-	
-	    
-    "anime_naruto_legend": { "title": "\"Legend of the Hidden Leaf\"", "desc": "Sit through 700+ episodes for a great goal, but spend three hundred of them on mushroom battles, stupid dreams in a tent and memories of how Sasuke ate a tomato. At the end, scream 'dattebayo'!" },
-    "anime_yani_neko": { "title": "\"Drug Cat\"", "desc": "Watch this acid indie trash under the acrid smell of tobacco, hopelessness, surreal pixels and endless nervous breakdowns at the bottom of everyday life." },
-    "anime_gurren_lagann": { "title": "\"Alpha Pathos\"", "desc": "Yell at the top of your lungs pathetic speeches about drilling the heavens, ride on the armor of a robot without a shirt and win any fight solely on the power of brotherly love and screams." },
-    "anime_toradora": { "title": "\"Tsundere Factory\"", "desc": "Spend 25 episodes in permanent Spanish shame, trying to set up two absolutely insane and blind slowpokes while you yourself are slowly but surely tied to this toxic kitchen." },
-    "anime_chi_sweet_home": { "title": "\"Cat Terror\"", "desc": "Get an acute overdose of cloying cuteness, where the worst crime per season is accidentally peeing past the litter box or stealing a piece of fish." },
-    "anime_made_in_abyss": { "title": "\"Children's Minced Meat\"", "desc": "Watch a colorful cartoon about cute chibis that suddenly turns into a sophisticated festival of biopunk, dismemberment, psychological trauma and turning children into cutlery." },
-	
-	 
-    "anime_mushoku_tensei": { "title": "\"Uncle from the Back Alley\"", "desc": "Get transported to a fantasy world as a newborn baby, keeping the mind of a 34-year-old shut-in virgin, and immediately start groping your own nanny's panties with the face of a maniac." },
-    "anime_fullmetal_alchemist": { "title": "\"Coroner of the Year\"", "desc": "Try to resurrect your dead mom with chalk, a circle and a couple of cans of chemicals, only to get a fleshy nightmare in return and pay with an arm, a leg and your brother." },
-    "anime_bleach": { "title": "\"Professional Recycler\"", "desc": "Die of boredom watching hundreds of filler episodes about some no-names invading, just so the main villain can be defeated in the arc finale by a single deus ex machina strike." },
-    "anime_sword_art_online": { "title": "\"Lord of Random\"", "desc": "Get stuck in a VR game where dying in-game means a real coffin, but instead of grinding and surviving, quickly assemble a harem of schoolgirls and open a cafe in an alt-save." },
-    "anime_berserk": { "title": "\"Therapist with a Club\"", "desc": "Go through so much mental and physical abuse from the plot that even your personal demon guardian starts patting you on the shoulder sympathetically in the rain." },
-	
-	   
-    "anime_count_10": { "title": "\"TV Tourist\"", "desc": "Barged into anime with your foot, watched Death Note, a couple of Miyazaki films and now think you've reached zen. You think everyone else is crazy, but you're already eyeing pink-haired waifus." },
-    "anime_count_50": { "title": "\"Desk Neighbor\"", "desc": "You can already tell Naruto from Bleach, stopped flinching at Japanese names, and confidently navigate school romance. Slowly giving up on real life and starting to order figures." },
-    "anime_count_150": { "title": "\"Hardened Otaku\"", "desc": "The boss has arrived. You know all the isekai cliches by heart, can lecture for hours about the quality of animation in fillers, and strictly watch everything only with subs, despising dubs." },
-    "anime_count_300": { "title": "\"Professional Night Owl\"", "desc": "Curtains drawn shut, the sun causes third-degree burns, and the last time you were outside was under President Yeltsin. Mom has stopped knocking when bringing dumplings to your PC." },
-    "anime_count_500": { "title": "\"Mental Samurai\"", "desc": "You've watched the entire backbone of the industry. Your brain has smoothly rebuilt itself to perceive Japanese humor, you get references to decade-old memes, and you sincerely await season 2 of Highschool of the Dead." },
-    "anime_count_750": { "title": "\"Insomnia Syndicate\"", "desc": "Sleep is for the weak. You binge three seasons a night, feed on energy drinks and chips, and your eyes glow brighter in the dark than a monitor with an open MyAnimeList." },
-    "anime_count_1000": { "title": "\"Archivist of the Abyss\"", "desc": "Congratulations, bro, you've hit rock bottom. You know by heart all the passing isekai of 2014, remember the plots of fifty different school harems, and can quote villain monologues in Japanese (by sound)." },
-    "anime_count_1500": { "title": "\"Anime Deity\"", "desc": "Your soul has finally separated from your body and now resides somewhere on Crunchyroll servers. You've seen such shit and such masterpieces that you can no longer be shaken by any gore, glass, or isekai dad. You are a samurai without fear or reproach, whose room has turned into a temple of plastic waifus." },
-	
-	
-    "movie_count_10": { "title": "\"Popcorn Lover\"", "desc": "You enter the cinema club with blockbusters from the top of Kinopoisk. You know Marcellus Wallace from memes, Christopher Nolan from a dream within a dream, and if you turn on an art film without explosions, you fall asleep at the fifteenth minute." },
-    "movie_count_50": { "title": "\"Night Movie Night\"", "desc": "You confidently distinguish Scorsese from Spielberg, on Friday evenings you stock up on beer for thrillers with David Fincher, and you can already join the debate about who is cooler — Christian Bale's Batman or Ben Affleck's." },
-    "movie_count_150": { "title": "\"Sofa Critic\"", "desc": "Your room is littered with empty cans, and you're seriously lecturing in the comments about 'music video editing' and 'depth of metaphors' in yet another five-hour arthouse. You only go to cinemas with a serious face, judging popcorn munchers." },
-    "movie_count_300": { "title": "\"Lord of the Torrents\"", "desc": "You know by heart the filmographies of all 'New Wave' directors, download films in 4K Remux weighing 80 gigs via VPN, and look down on people for whom the pinnacle of cinema is 'Fast & Furious'." },
-    "movie_count_500": { "title": "\"Cinephile in Rehab\"", "desc": "Your hard drive is stuffed with black-and-white classics of the 40s, French existentialism, and Iranian dramas about boys on bicycles. You've long forgotten what the street smells like, and the sun irritates your retina." },
-    "movie_count_750": { "title": "\"Morgue Operator\"", "desc": "You've watched all the world cinema of category 'B', the trash shriekers of the seventies, body horror with polymer dismemberment, and festival arthouse where they silently stare at a wall for three hours. Your psyche is rolled in concrete." },
-    "movie_count_1000": { "title": "\"Matrix Architect\"", "desc": "You know the plots of all existing scripts, guessing the ending from the first frame is a piece of cake for you, and you quote character dialogues in real life instead of normal words." },
-    "movie_count_1500": { "title": "\"Living Cinematograph\"", "desc": "Your brain has completely turned into film. You exist outside of time and space, your life is divided into a three-act structure with a twist at the end. Reality itself seems to you like a dull cinematic with bad casting." },
-	
-	    
-    "tv_count_10": { "title": "\"Pilot Dinner\"", "desc": "You sat down to watch a couple of episodes with dumplings and woke up at 3 AM saying 'just one more and then definitely sleep'. You know who Walter White is and sincerely believe you can stop at one season." },
-    "tv_count_50": { "title": "\"Weekend Marathoner\"", "desc": "You swallow entire seasons in one sitting. Your weekends are officially booked by streaming services, and the phrase 'skip intro' causes you genuine discomfort." },
-    "tv_count_150": { "title": "\"Cliffhanger Victim\"", "desc": "Your psyche is shaken by constant season finales where the main character is blown up in the last second. You sincerely hate the writers, but still turn on the next season at 4 AM before work." },
-    "tv_count_300": { "title": "\"Professional Couch Potato\"", "desc": "You remember the plots of all eight seasons of House M.D., can list all the babes from Supernatural, and seriously explain to your friends why the dumped finale of Game of Thrones is a personal trauma for your entire life." },
-    "tv_count_500": { "title": "\"Spoiler Catcher\"", "desc": "You don't go online the day before a new episode drops to avoid ruining your trip. Your life has turned into an endless release calendar, and friends are afraid to open their mouths around you in case they accidentally spoil a twist." },
-    "tv_count_750": { "title": "\"Serial Alcoholic\"", "desc": "You've rewatched everything: from gloomy British detective shows where they search for a missing sock for three seasons, to 80-episode Korean dramas about the love of a rich man and a poor waitress. Closing your eyes means missing an important plot thread." },
-    "tv_count_1000": { "title": "\"Master of Binge Watching\"", "desc": "You don't just watch — you live at 1.5x and 2x speed. Your brain has learned to process four storylines at once, and the reflected light from the laptop screen is forever frozen in your eyes." },
-    "tv_count_1500": { "title": "\"Living Netflix\"", "desc": "Congratulations, bro, you've devoured your entire real life for the sake of others' virtual stories. You remember every 90s sitcom, all soap operas and procedural fillers. Your room is a film set, and you've long been waiting for the renewal of your own season." },
-	
-	"movie_bond": { "title": "\"British Gentleman\"", "desc": "Change the faces of 007 agents, but keep three things unchanged: the signature martini (shaken, not stirred), a pile of corpses behind you, and a wrecked Aston Martin." },
-    "movie_avatar": { "title": "\"Blue Collector\"", "desc": "Make the internet joke for 15 years that \"nobody remembers the names of the Avatar characters\", then release a sequel and collect three billion bucks again on beautiful blue graphics." },
-    "movie_brat": { "title": "\"Brotherly Showdown\"", "desc": "Quote the cult Balabanov dilogy about the power of truth and rotten Americans, buy chunky knit sweaters, and sincerely believe that Danila Bagrov would approve of your vibe." },
-    "movie_xmen": { "title": "\"Unfinished Retcon\"", "desc": "Confuse the timeline so much that even the writers have no idea in what year Wolverine lost his memory, why Professor Xavier walks, dies, and goes bald again in turns." },
-    "movie_taken": { "title": "\"Hollywood's Main Thug\"", "desc": "Rebrand dramatic actor Liam Neeson as a grandpa killer who calls Albanian bandits on a flip phone in every part and promises to stab them." },
-    "movie_bumer": { "title": "\"Gopnik Quote Book\"", "desc": "Sell a million polyphonic ringtones for button phones and make all the 2000s schoolkids scream \"That's not who we are, that's just life\" in unison during breaks." },
-    "movie_home_alone": { "title": "\"New Year Sadist\"", "desc": "You rewatch this every December with mandarins, rooting not for the kid, but for the burglars who by the laws of physics should have died from a fractured skull in the first ten minutes." },
-    "movie_wrong_turn": { "title": "\"Hellish Resort\"", "desc": "You will never in your life turn onto a forest dirt road in the middle of nowhere, because you know: a family of inbred cannibals with cleavers is already waiting for you there." },
-    "movie_red": { "title": "\"Retired Secret Agent\"", "desc": "You laugh at how a gang of pensioners led by Bruce Willis and Helen Mirren with machine guns destroys an elite special forces unit over morning coffee." },
-    "movie_jaws": { "title": "\"Sea Trip\"", "desc": "You get a panic attack and remember John Williams' ominous two-note theme every time you go into water deeper than your knee." },
-    "movie_kick_ass": { "title": "\"Paper Genocide\"", "desc": "You cringe and admire at the same time how a little girl in a purple wig under cheerful music minces the mafia into meat with knives and a bazooka." },
-    "movie_riddick": { "title": "\"Space Dumpster\"", "desc": "Evolution of the year: start with a cozy niche horror about a bald criminal with a knife and a cup, then ride into a three-hour space opera with necromongers and a hundred-million-dollar budget, so everyone sits there in awe of the abrupt genre shift." },
-    "movie_28_days": { "title": "\"Dead Season\"", "desc": "A turning point in the genre, when Danny Boyle shot an empty London on a cheap digital camera to eerie post-rock and made zombies run at Olympic sprinter speed, burying slow zombies of the past century forever." },
-    "movie_jurassic": { "title": "\"Toothy Arithmetic\"", "desc": "The brilliant business plan of an entire era: pour billions into an island with genetically modified lizards, save on security and sysadmins, and then watch for three hours as a T-Rex eats lawyers to John Williams' orchestral epic." },
-    "movie_jeepers": { "title": "\"Toothy Province\"", "desc": "An endless search for trouble on abandoned American highways, where an ancient winged monster crawls out once every twenty years to eat stupid teenagers, while fans pray that this series is forgotten like a bad dream." },
-    "movie_bttf": { "title": "\"Time Loop on a DeLorean\"", "desc": "The quintessential sci-fi by Robert Zemeckis, where a mad professor and a guy in a denim jacket ride through decades, and the perfect script and 80s atmosphere never age at all." },
-    "movie_police_academy": { "title": "\"Parade of Freaks in Uniforms\"", "desc": "The main reason why all the 2000s yard kids wanted to learn to imitate machine gun sounds like John Jones, laughed their asses off at the Blue Oyster Bar, and memorized Mahoney's antics. Tu-turu-tu-tu-tu." },
-    "movie_nightmare": { "title": "\"Sleepy Nightmare\"", "desc": "Real psychological terror from your childhood, because of which you were afraid to stick your leg out from under the blanket at night, flinched at every rusty basement, and understood the hopelessness of existence: this burned pedophile in a striped rag will still get you in your sleep, no matter how you hide." },
-    "movie_hobbit": { "title": "\"Graphical Burn\"", "desc": "A mad attraction of greed, when a short children's fairy tale was stretched into three three-hour fillers, everything was smeared with soapy CGI plastic, dwarf noses were drawn in on computers, and everyone was forced to watch endless graphical crap instead of the good old soulful magic." },
-    "movie_die_hard": { "title": "\"Christmas Nut\"", "desc": "Remember how this movie replaced New Year fairy tales for you in childhood: blood, broken glass, a sweaty cop and Hans Gruber flying off a skyscraper. Pure delight. It's just a pity that in the end the story about a sweaty unshaven cop was turned into a soapy circus with computer explosions." },
-	
-	"movie_gruz_200": { "title": "\"Cargo 200\"", "desc": "Congratulations, you've officially lost two hours of mental health. Rest in peace, Aleksei Balabanov, and condolences to your nerves." },
-    "movie_human_centipede": { "title": "\"The Human Centipede\"", "desc": "Sewing mastery of the level of \"God\". Now you know more about digestion than a gastroenterologist." },
-    "movie_salo": { "title": "\"Salò, or the 120 Days of Sodom\"", "desc": "An Italian classic that everyone recommends but nobody fucking finishes. You're either a pervert or a schizophrenic film critic." },
-    "movie_serbian_film": { "title": "\"A Serbian Film\"", "desc": "Family movie for Saturday night. After this, your ex will seem like an angel to you." },
-    "movie_eraserhead": { "title": "\"Eraserhead\"", "desc": "The hum of radiators and a mutant chicken in the sink. Lynch was smoking some fierce shit, and now you've joined in." },
-    "movie_pink_flamingos": { "title": "\"Pink Flamingos\"", "desc": "Holy saints, dog shit in the frame is just the beginning. Your stomach is officially hardened with tar." },
-    "movie_antichrist": { "title": "\"Antichrist\"", "desc": "Nature is calling from the forest and asking to take this madness back. Von Trier sends you warm greetings through a therapist." },
-    "movie_das_experiment": { "title": "\"Das Experiment\"", "desc": "Executioners and victims have swapped places, and you're sitting there thinking: \"Why the fuck did I even turn this on?\"" },
-    "movie_dogtooth": { "title": "\"Dogtooth\"", "desc": "A family where a cat is a scary beast and the fence is the end of the world. Healthy relationships of a healthy person." },
-    "movie_under_the_skin": { "title": "\"Under the Skin\"", "desc": "Two hours of staring at an alien woman drowning men in black goo to ambient music. Art, fuck!" },
-    "movie_holy_mountain": { "title": "\"The Holy Mountain\"", "desc": "Alchemy, naked alchemists, shit in jars plated with gold, and a complete absence of logic. Acid nervously smokes on the sidelines." },
-    "movie_twin_peaks_fire": { "title": "\"Twin Peaks: Fire Walk with Me\"", "desc": "Bob screams from the mirror, the owls are not what they seem, and only one question spins in your head: \"Where's my coffee?\"" },
-    "movie_pi": { "title": "\"Pi\"", "desc": "A guy drills his own brain with a drill because of numbers. Almost like you when you try to debug your movie tracker." },
-    "movie_dead_man": { "title": "\"Dead Man\"", "desc": "\"You are dead, William Blake.\" And you're dead too, if you made it through this slow metaphysical trip to the end credits." },
-    "movie_sexual_parasite": { "title": "\"Sexual Parasite\"", "desc": "The title sounds like a Z-category porno parody shot on an intercom camera in a basement for a bottle of beer, but it's pure Japanese arthouse madness. Your brain has been officially raped by Japanese geniuses." },
-    "movie_cannibal_holocaust": { "title": "\"Cannibal Holocaust\"", "desc": "The turtles are in shock, the cameraman is in prison, and you're sitting there with a straight face at three in the morning." },
-    "movie_hard_to_be_god": { "title": "\"Hard to Be a God\"", "desc": "Three hours of fucking dirt, grunting, and medieval life. Pure cinematographic fetishism." },
-    "movie_five_bottles": { "title": "\"Five Bottles of Vodka\"", "desc": "Pure philosophical madness and existential pain from vocational school graduates who imagine themselves as Tarkovsky. After this, your depression leaves the chat because it's ashamed to compete with this mess." },
-    "movie_toxic_avenger": { "title": "\"The Toxic Avenger\"", "desc": "A guy got dunked head-first into toxic waste and became a superhero with a mop, mowing down scumbags left and right. Quintessential 80s trash where tits, guts, and acid humor are mixed in perfect proportion." },
-    "movie_blood_feast": { "title": "\"Blood Feast\"", "desc": "The fake blood looks like raspberry syrup, the actors perform worse than a stool, and director Herschell Gordon Lewis invented guts on screen long before it became mainstream. Historical shit, fuck!" },
-	
-	"status_planned_10": { "title": "\"Watch Later List\"", "desc": "Added 10 titles to \"Planned\". Started — now all that's left is finding the time." },
-    "status_planned_50": { "title": "\"Eternal List\"", "desc": "50 titles in \"Planned\". You already understand that watching everything is impossible, but you keep adding." },
-    "status_planned_100": { "title": "\"Promise Collector\"", "desc": "100 titles in \"Planned\". You promised yourself to watch them all. You're lying." },
-    "status_planned_300": { "title": "\"Archive of Unfulfilled\"", "desc": "300 titles in \"Planned\". This is no longer a list, it's a graveyard of hopes." },
-    "status_on_hold_10": { "title": "\"Postponed\"", "desc": "10 titles in \"On Hold\". Not exactly dropped, but not watched either." },
-    "status_on_hold_50": { "title": "\"Master of Pause\"", "desc": "50 titles in \"On Hold\". You can pause not only movies but life too." },
-    "status_on_hold_100": { "title": "\"Frozen Collection\"", "desc": "100 titles in \"On Hold\". Your library looks like a warehouse with a \"later\" sign." },
-    "status_dropped_10": { "title": "\"First Drop\"", "desc": "10 titles in \"Dropped\". You're not afraid to admit it wasn't for you." },
-    "status_dropped_50": { "title": "\"No Regrets\"", "desc": "50 titles in \"Dropped\". You know when to stop. Some people don't." },
-    "status_dropped_100": { "title": "\"Title Graveyard\"", "desc": "100 titles in \"Dropped\". You don't drop, you bury." },
-	
-	"tv_wire_streets": { "title": "Elite Nervous System Dissection", "desc": "Stringer, Marlo and endless cops on the wire. The smartest show you fell asleep to four times." },
-    "tv_succession_boar": { "title": "Rich People Cry Too (Fuck Off)", "desc": "Twenty hours straight of rich old men in expensive suits telling you to fuck off. Go watch more." },
-    "tv_last_of_us_clicker": { "title": "Mushroom Soup from Pedro", "desc": "A video game adaptation that didn't suck? What the fuck. Waiting for Pedro to lose his adopted daughter again." },
-    "tv_dark_loop": { "title": "German Mindfuck with a Loop", "desc": "\"Everything is connected\". Who is whose grandpa, nephew, and grandson? Your brain burned out in episode 2, but you pretended to get it." },
-    "tv_leftovers_departure": { "title": "Existential Mindfuck", "desc": "Everyone just vanished, and the leftovers walk around with sour faces. Philosophy level: \"I fell and I can't get up\"." },
-    "tv_true_detective_flat_circle": { "title": "Rust Cohle's Pessimism", "desc": "Time is a flat circle, and life is meaningless shit. But the intro and cinematography are sex." },
-    "tv_fargo_oh_geez": { "title": "Oh Geez, Corpse in the Meat Grinder", "desc": "\"Oh geez\", a corpse in a meat grinder, and stubborn cops. Minnesota never seemed so fucked up." },
-    "tv_sense8_psychic": { "title": "Orgiastic Cyberpunk", "desc": "Eight people feel each other's pain. Especially when the writers' minds go crazy." },
-    "tv_taboo_hardy": { "title": "Tom Hardy Growls", "desc": "Two hours of Tom just walking around London with shitty stubble and terrifying everyone. Life." },
-    "tv_mare_easttown": { "title": "Beer Depression", "desc": "Beer, snot, family affairs, smoking on the porch, and shattered hopes. A classic Monday." },
-    "tv_sharp_objects": { "title": "Southern Gothic and Trauma", "desc": "Southern gothic, alcoholism, and mental trauma. You urgently want a shower after watching." },
-    "tv_mr_robot_hello_friend": { "title": "Hacker in a Balaclava", "desc": "\"Hello, friend\". You're either a hacker in a balaclava or a schizophrenic talking to a chair." },
-    "tv_foundation_empire": { "title": "Mathematicians vs. Empire", "desc": "The empire is crumbling, mathematicians argue, and you're trying not to fall asleep during three-hour dialogues in glass scenery." },
-    "tv_andor_rebellion": { "title": "Star Wars for Adults", "desc": "Political intrigue, prison riots, and grumpy uncles. Turns out Star Wars can exist without Jedi and cringe." },
-    "tv_sen_cal_kapimi": { "title": "Turkish Nonsense for 200 Episodes", "desc": "The main character's abs are sharper than your bread knife. Grandma is happy, your masculinity is undermined." },
-    "tv_good_omens_angel_demon": { "title": "Gay Drama Amidst the Apocalypse", "desc": "Two old men set up a gay drama against the backdrop of the end of the world. Your inner fanfic fan is rejoicing." },
-    "tv_white_lotus_resort": { "title": "Suffering of Rich Snobs", "desc": "An elite vacation turns into a parade of hypocrisy and corpses. The bourgeoisie have it bad too, but at our expense." },
-    "tv_yellowstone_ranch": { "title": "Cowboys with Shotguns", "desc": "Lots of horses, cowboy hats, and shooting at neighbors. Your inner farming urge is activated." },
-    "tv_american_gods_acid": { "title": "Acid Trip", "desc": "Old gods suck their paws, new gods are smartphones and the internet. Stylish, trendy, understandable as fuck all." },
-    "tv_in_treatment_couch": { "title": "Therapy Session", "desc": "Fifty minutes of other people's mental problems. You don't have enough of your own, so chew on someone else's." },
-	
-	"tv_himym_bro_code": { "title": "Ruined Ending", "desc": "You listened to an old man's boring story for nine years just to find out he ran back to Aunt Robin anyway. Classic troll father-in-law." },
-    "tv_bbt_bazinga": { "title": "Bazinga", "desc": "Every time Sheldon says \"Bazinga\", your IQ drops by 5 points. But you kept watching." },
-    "tv_b99_noice": { "title": "Noice", "desc": "Terry loves yogurt, Jake acts like a dumbass, and Captain Holt doesn't blink. The best precinct in the neighborhood." },
-    "tv_parks_ron_swanson": { "title": "Meat and Waffles", "desc": "Ron Swanson approves of your meat, Leslie Knope — of your waffles. Bureaucracy has never been this hilarious." },
-    "tv_community_greendale": { "title": "Six Seasons and a Movie", "desc": "You officially know your way around meta-irony and insane Christmas episodes." },
-    "tv_modern_family_dunphy": { "title": "Phil Dunphy Is Your Dad", "desc": "Phil Dunphy is your spiritual dad, and Claire is a walking heart attack. The perfect American dream with a twist." },
-    "tv_scrubs_eagle": { "title": "Eagle!", "desc": "\"Eagle!\", the grumpy Janitor, and tears during the final song. You grew up on this show, old man." },
-    "tv_always_sunny_gang": { "title": "Worst People on Earth", "desc": "No morals, pure schizophrenia, screaming, and degradation. The nicest sitcom about the worst people on Earth." },
-    "tv_fawlty_towers_cringe": { "title": "Don't Tread on My Foot", "desc": "Your hand won't leave your face from the second episode. The British joke so hard it makes your teeth ache." },
-    "tv_office_uk_cringe": { "title": "Office Cringe", "desc": "Your hand won't leave your face from the second episode. The British joke so hard it makes your teeth ache." },
-    "tv_silicon_valley_pied_piper": { "title": "Urine Compression", "desc": "Urine compression algorithm, lawsuits over the \"average weight\" patent, and Erlich Bachman sucking on a hookah. Real IT life." },
-    "tv_two_half_men_charlie": { "title": "Womanizing Alcoholic", "desc": "Charlie Sheen drank, played piano, and banged models before it was mainstream. Golden cable classic." },
-    "tv_good_place_kant": { "title": "Kantian Philosophy with Beer", "desc": "Holy shrimp! You're in heaven, even though you've been a bastard in life. Kantian philosophy with beer." },
-    "tv_bojack_horseman": { "title": "Depressed Horse", "desc": "An anthropomorphic horse suffers from depression better than you. Congrats, you've found a mirror to your soul." },
-    "tv_key_peele_ayy": { "title": "Ayy-ayy-ayy!", "desc": "\"Ayy-ayy-ayy!\" — you scream when you remember American football players' names. Pure kekable." },
-    "tv_wwdits_vampires": { "title": "Hipster Vampires", "desc": "Batou, Laszlo, and Colin Robinson (an energy vampire that makes you want to hang yourself). Immortal alcoholics' life in all its glory." },
-    "tv_ted_lasso_believe": { "title": "Ultimate Optimism", "desc": "An American football coach teaches Brits to play soccer using biscuits. That level of kindness made your teeth ache." },
-    "tv_after_life_jervey": { "title": "Life on Max", "desc": "Wife died, nothing to lose, so now you can be rude to every bastard you meet. Life on max." },
-    "tv_fleabag_camera": { "title": "Look at the Camera", "desc": "British humor, existential mindfuck, and a hot priest. The perfect recipe for ruining your own life." },
-    "tv_the_bear_kitchen": { "title": "Give Me Sandwiches!", "desc": "\"Herd, fuck you! Give me sandwiches!\". After this show, working at a factory will seem like a sanatorium to you." },
-    "tv_monty_python_inquisition": { "title": "Spanish Inquisition", "desc": "Nobody expects the Spanish Inquisition! Your brain is officially broken from walking the line." },
-	
-	"tv_csi_evidence": { "title": "UV Lamp", "desc": "Shined a blue flashlight, shined it on semen — the criminal is found. 2000s tech that makes modern experts' asses burn." },
-    "tv_mentalist_blink": { "title": "Guess by the Blink", "desc": "Smiled, drank tea, solved 15 secret conspiracies in 40 minutes. Patrick Jane is the daddy of mentalism, Red John can suck it." },
-    "tv_bones_skeleton": { "title": "Decomposition of 100+ Skeletons", "desc": "Licking skulls, anthropology on fingers, and romance over a decomposed corpse from a swamp." },
-    "tv_criminal_minds_profile": { "title": "Psychotype of 50 Maniacs", "desc": "Now you know that any quiet neighbor collecting stamps actually keeps three people in his basement." },
-    "tv_fringe_walter": { "title": "Acid and Cows", "desc": "Acid, parallel worlds, cows in the lab, and LSD with a cup of tea. X-Files on steroids." },
-    "tv_hannibal_dinner": { "title": "Exquisite Cuisine", "desc": "Aesthetics, cinematography, and meat of unknown origin. After this show, supermarket mincemeat raises questions." },
-    "tv_castle_writer": { "title": "Writer Gets in Cops' Way", "desc": "He just came to troll and bang the detective, but ended up solving half of New York's crimes." },
-    "tv_bsg_so_say_we_all": { "title": "So Say We All", "desc": "Are we Cylons or not?! Military space, drama, paranoia, and the phrase \"So say we all\" that gives you goosebumps on your balls." },
-    "tv_doctor_who_tardis": { "title": "Blue Box", "desc": "Blue box, sonic screwdriver, and cardboard aliens from the 60s. The most fucked up and greatest sci-fi in history." },
-    "tv_star_trek_picard": { "title": "Facepalm with Picard", "desc": "Diplomacy in space, teleportation, and phasers. You've officially joined the old-timer Trekkie club." },
-    "tv_expanse_protomolecule": { "title": "Real Physics in Space", "desc": "Gravity painfully hits your kidneys, asteroid belts rebel, and the protomolecule mutates its own shit. Realism, bitch." },
-    "tv_stargate_ring": { "title": "Giant Water Ring", "desc": "Gods are just aliens with worms in their heads. Peter Griffin and Colonel O'Neill say hi." },
-    "tv_resident_alien_tudyk": { "title": "Alan Tudyk Pretends to Be a Doctor", "desc": "An alien learns human language from sitcoms and tries not to kill a little kid who can see him. Pure kek." },
-    "tv_orville_macfarlane": { "title": "Parody Better Than the Original", "desc": "Jokes about alien asses smoothly transition into brutal space drama. Seth knows how, when he wants to." },
-    "tv_simpsons_seasons": { "title": "Future Predictors", "desc": "Homer drinks Duff, Bart writes on the board, and the writers guessed the future 20 years ahead again. Masons are resting." },
-    "tv_south_park_seasons": { "title": "They Killed Kenny", "desc": "They killed Kenny! You bastards! Humor on the edge of a criminal code article, which is why we love Matt and Trey." },
-    "tv_family_guy_seasons": { "title": "Cutaway Gag", "desc": "Remember when Peter fought the giant chicken? Yeah, we remember too. Absurdity level: \"hold my beer\"." },
-    "tv_futurama_seasons": { "title": "Seymour the Dog", "desc": "Bender with a shiny metal ass and the tears of a thirty-year-old man over a loyal dog. Painful, bitch." },
-    "tv_american_dad_seasons": { "title": "400 Roger Costumes", "desc": "Roger changed 400 costumes, got drunk, got high, and saved the world. The best animation character." },
-    "tv_king_of_hill_seasons": { "title": "Propane and Propane Accessories", "desc": "Yup. Mm-hmm. The life of simple rednecks from Texas without unnecessary fuss. Pure boomer joy." },
-    "tv_bojack_horseman": { "title": "Five Wagons of Depression", "desc": "You thought it was a comedy? Here are five wagons of depression, alcoholism, and loneliness. Enjoy." },
-    "tv_archer_danger_zone": { "title": "Danger Zone!", "desc": "An alcoholic special agent with an Oedipus complex destroys everything he touches." },
-    "tv_twilight_zone": { "title": "Grandfather of TV Mystery", "desc": "Black-and-white plot twists that make Black Mirror shyly smoke on the sidelines. 50s classic." },
-    "tv_ahs_switch": { "title": "Three Setting Changes", "desc": "Evan Peters and Sarah Paulson are screaming again, and Ryan Murphy mixes stylish horror with total chaos." },
-    "tv_twin_peaks_s3": { "title": "Episode 8 Without Doping", "desc": "Atomic explosion, black-and-white bugs, Dougie Jones, and \"Gotta light?\". David Lynch finally shit in everyone's brains." },
-    "tv_inside_no9_twist": { "title": "Twist at the End", "desc": "One room, two actors, and a plot twist that leaves you sitting with your mouth open for ten minutes." },
-    "tv_heroes_save_cheerleader": { "title": "Save the Cheerleader", "desc": "The first season is a legend and a masterpiece. Everything after — forget it like a bad dream, it never existed." },
-    "tv_grimm_wesen": { "title": "True Faces of Creatures", "desc": "Wolves, creatures, and ancient books. Brothers Grimm fairy tales retold by the Mentals in the neighborhood." },
-	
-	"anime_ghibli_miyazaki": { "title": "Ghibli", "desc": "Holy spirits, a walking castle on chicken legs, and eating sweets until you puke. After this you want to quit your job and go live in the forest with the forest gods." },
-	"anime_evangelion": { "title": "Clap-Clap, Emo Kid!", "desc": "Congrats, you watched a spinning pillar for 30 minutes while a depressed teen screamed, and everyone clapped at the end. You understood nothing but felt it." },
-    "anime_cowboy_bebop": { "title": "Smoky Space", "desc": "See you, space cowboy… Now sit in an empty room to Space Lion and think about your worthless life." },
-    "anime_trigun": { "title": "Pacifist with a Machine Gun", "desc": "A man with a 60 billion double-dollar bounty who just wants to eat donuts. Love and peace, bitch!" },
-    "anime_gits_1995": { "title": "Fight in Your Birthday Suit", "desc": "Major Kusanagi doesn't even need clothes to blow your mind with musings on what a soul is in a world of wires." },
-    "anime_akira": { "title": "Goodbye, My Clutch!", "desc": "Tetsuooooo! Kanedaaaaa! The legendary bike drift under the screams of a mutating brute." },
-    "anime_ghibli_miyazaki": { "title": "Grandpa Won't Hold Back the Pension", "desc": "Holy spirits, a walking castle on chicken legs, and eating sweets until you puke. After this, you want to quit your job and live in the forest with the forest gods." },
-    "anime_perfect_blue": { "title": "Paranoia Behind the Scenes", "desc": "Nolan's thrillers smoke in the corner while the 3D brain of a pop singer melts from stalkers." },
-    "anime_hellsing_ultimate": { "title": "Nighttime Disinfector", "desc": "\"Bitches from the Millennium battalion, heel!\" Tekken style, rivers of blood, and a sea of pathos." },
-    "anime_samurai_champloo": { "title": "Edo-Era Breakdance", "desc": "Breakdancing with katanas, the stench of sake, and dumb arguments between a samurai and a hip-hopper." },
-    "anime_fma_2003": { "title": "Exchange Rate Not by the Central Bank", "desc": "The version where the ending is a pure emotional wound and tears on a rainy bridge." },
-    "anime_grave_fireflies": { "title": "Emotional Cripple", "desc": "The only thing worse than a bombing raid is watching this anime. You'll never put it on again, promise." },
-    "anime_gantz": { "title": "Let's Assemble a Puzzle from Meat", "desc": "Naked girls, ugly aliens, a meat grinder, and a complete lack of morals." },
-    "anime_monster": { "title": "Doctor with a Savior Complex", "desc": "Johan Liebert didn't even say a word, and half of Europe has already gone mad." },
-    "anime_paranoia_agent": { "title": "Sports Equipment Right to the Forehead", "desc": "Social satire, flying hoodies, and mass psychosis. Satoshi Kon masterfully shat on your rose-colored glasses." },
-    "anime_rurouni_kenshin": { "title": "Dangerous Patient on the Loose", "desc": "A whiny samurai turns into a ruthless daddy at the sight of enemies." },
-    "anime_claymore": { "title": "Unfinished Clinic", "desc": "Monsters eat people, girls slash monsters, and the manga was never properly adapted to the end." },
-    "anime_wolfs_rain": { "title": "Wandering Orderlies", "desc": "Snow, post-apocalypse, edgy wolves in human form, and endless fillers." },
-    "anime_ergo_proxy": { "title": "Philosophy Under Depression", "desc": "Androids become self-aware, philosophize with Descartes quotes, and you sit in the dark trying to figure out what the fuck is going on." },
-	
-	"anime_one_piece": { "title": "One Piece", "desc": "Endure 1000+ episodes to find out what the One Piece is." },
-    "anime_hxh": { "title": "Grandpa's Sciatica", "desc": "Togashi went off to treat his back again, and you were left crying over the off-screen and Gon's depression." },
-    "anime_mha": { "title": "Eat My Hair", "desc": "\"Plus Ultra!\". Eat my hair and go to the trauma ward." },
-    "anime_demon_slayer": { "title": "Water Breathing", "desc": "Plot on half an A4 page, but the water breathing looks better than your wedding." },
-    "anime_jujutsu_kaisen": { "title": "Rotten Finger", "desc": "The kid ate an ancient dried fruit and became a vessel of evil." },
-    "anime_fairy_tail": { "title": "Power of Friendship", "desc": "You got beaten to a pulp, but you remembered the guild, turned on the dragon roar, and wrote the enemy into the textures." },
-    "anime_jojo": { "title": "Pathos Flex", "desc": "Two-meter muscular men in latex flex to Italo-disco and fight with spirits." },
-    "anime_black_clover": { "title": "Vocal Strain", "desc": "Asta screams as if he's being cut without anesthesia." },
-    "anime_magi": { "title": "Eastern Sheikh", "desc": "Aladdin and Alibaba do Eastern stuff, boobs, magic, and economic reforms." },
-    "anime_seven_deadly_sins": { "title": "Paint Render", "desc": "Escanor smacks people in the sun, and in season 3 the frames were drawn on a knee." },
-    "anime_dr_stone": { "title": "Crafting from Shit", "desc": "Everyone turned to stone, but the main nerd rebuilds technology from scratch." },
-    "anime_fire_force": { "title": "Sound Barrier", "desc": "The sound effects of the hits here are like a grenade exploding nearby." },
-    "anime_ippo": { "title": "Dempsey Roll", "desc": "You got inspired, did 5 push-ups, ran out of breath, and went back to eating dumplings." },
-    "anime_haikyuu": { "title": "Jump Over the Net", "desc": "Schoolkids fight over a volleyball with the pathos of ancient gods." },
-    "anime_kuroko": { "title": "Cheating Basketball", "desc": "One throws across the whole court, the second is invisible, the third enters the \"Zone\"." },
-    "anime_blue_exorcist": { "title": "Rebellion Against the Devil", "desc": "Teenage rebellion against hell with blue flames and a pathos sword." },
-    "anime_record_ragnarok": { "title": "Slideshow to Death", "desc": "Zero animation, frames change once a minute, but the testosterone level blows the fuses." },
-    "anime_one_punch_man": { "title": "Bald Cape", "desc": "The bald cape breaks shonen laws in 0.1 seconds while worrying about beef discounts." },
-    "anime_shaman_king": { "title": "Look Around", "desc": "Spirits bond with the disembodied, and Yoh Asakura just wants to lie on the grass and listen to his player." },
-    "anime_fate_ubw": { "title": "Sword Spam", "desc": "Archer throws swords, Shirou yells about justice, and Saber eats food for three." },
-	
-	"anime_rezero": { "title": "PTSD from a Blue-Haired Maid", "desc": "Die 500 times in a row and catch an existential shock. The truck-kun sent you to a fairy tale, but instead of a harem you got PTSD, torture and cultists." },
-    "anime_slime": { "title": "Communism for Slimes", "desc": "Die from a thug's knife and be reborn as an all-powerful slime. You're now blue goo without balls, but you built communism for wolves and orcs." },
-    "anime_shield_hero": { "title": "Lawyer of the Raccoon Slave", "desc": "Take a plank in your hands and get framed in the very first episode." },
-    "anime_realist_hero": { "title": "Middle Manager in Fantasy", "desc": "Conquer the kingdom not with a sword, but with an annual tax report. Economics, bitch!" },
-    "anime_emminence_shadow": { "title": "Sigma-Schizophrenic", "desc": "Yell \"I... AM... ATOMIC!\" with the most serious face possible. The guy plays a mega-edgy superhuman, makes up crazy conspiracies on the fly, and they TURN OUT TO BE TRUE." },
-    "anime_slime_300": { "title": "300 Years of Chilling", "desc": "Die from office overwork and chill on a farm for three centuries. The dream of any tired sysadmin." },
-    "anime_campfire_cooking": { "title": "Fantasy Boss Food Delivery", "desc": "Summon a mythical wolf with the smell of roasted pork from an online store." },
-    "anime_ngnl": { "title": "Ten Years of Waiting", "desc": "Beat a god at chess and grow old waiting for season 2." },
-    "anime_spider": { "title": "Red-Eyed Spider Hikikomori", "desc": "Reincarnate as an eight-legged creature at the bottom of the shittiest dungeon." },
-    "anime_uncle": { "title": "SEGA Fan from a Coma", "desc": "Lie as a vegetable for 17 years and return with imba magic. The base for old-timers." },
-    "anime_cautious_hero": { "title": "Level 80 Paranoid", "desc": "Nuke the weakest slime with an atom bomb \"just in case\"." },
-    "anime_faraway_paladin": { "title": "Raised by a Crypt", "desc": "Grow up under the wing of a ghost, a skeleton and a mummy." },
-    "anime_k_on": { "title": "Tea Club Without a Single Note", "desc": "Drink tea with sweets instead of band practice. Zero plot, almost no music, but your endorphins broke the roof." },
-    "anime_clannad": { "title": "Season 2 Depression", "desc": "Watch the sequel and hide under a blanket for a month. Started as a vanilla harem, ended as harsh adult reality." },
-    "anime_umaru": { "title": "Orange Parasite Ball", "desc": "Put on hamster pajamas, open chips and go into deep degradation." },
-    "anime_rent_a_girlfriend": { "title": "Sponsor of Paid Girlfriends", "desc": "Spend all your savings on renting virtual dates. The main character is a perfect cuck and master of fuck-ups." },
-    "anime_kaguya": { "title": "Intellectual Schizo in Love", "desc": "Set up a chess-tournament-level multi-move to get a date. \"O kawaii...\"." },
-    "anime_nichijou": { "title": "Principal vs. Deer", "desc": "Watch the school principal fight a forest animal in a supermarket." },
-    "anime_your_lie_in_april": { "title": "Bucket of Tears to the Violin", "desc": "Cry to classical music and break your own heart. Spring, sakura and incurable drama." },
-    "anime_silent_voice": { "title": "Bullying and Redemption", "desc": "Realize what a bastard you were in school and try to fix it. Your soul is torn to shreds." },
-    "anime_violet_evergarden": { "title": "A Letter for One Kidney Punch", "desc": "Watch a weapon-girl learn to empathize with people. The animation by KyoAni looks more expensive than your apartment." },
-    "anime_kokoro_connect": { "title": "Swapping Bodies Like Gloves", "desc": "Swap bodies with classmates at the most inappropriate moment. The perfect test for friendship and psyche." },
-    "anime_tokyo_ghoul": { "title": "What's 1000 Minus 7?", "desc": "Crack your fingers to the iconic Unravel opening. Depression grandpa, white hair and cannibalism with coffee." },
-    "anime_psycho_pass": { "title": "Checkup at Sibyl", "desc": "Pass the crime coefficient scan at the local AI. You can be turned into mincemeat for being an anxious introvert." },
-    "anime_terra_formars": { "title": "Martian Gym", "desc": "Watch mutated cockroach-bros cause chaos on Mars. Brutal and fucked up." },
-    "anime_another": { "title": "Phobia of Pointed Umbrellas", "desc": "Catch a panic attack from ordinary stationery. Schoolkids die more elaborately than flies in an insectarium." },
-    "anime_school_days": { "title": "Legendary Nice Boat", "desc": "Watch the love triangle to the bloody finale with a boat. A lesson for dogs!" },
-    "anime_akame_ga_kill": { "title": "Game of Thrones, Japanese Style", "desc": "Get attached to characters so the writers can kill them all off. Everyone dies." },
-    "anime_future_diary": { "title": "Yandere Control with an Axe", "desc": "Start a relationship with a psychopath who has a diary about you on her smartphone. Love is evil, especially with a cleaver." },
-    "anime_deadman_wonderland": { "title": "Meat Amusement Park", "desc": "Fight with your own blood in a maximum-security prison. Fun holidays in the zone." },
-    "anime_inuyashiki": { "title": "Bang-Bang-Bang!", "desc": "Watch a cyborg grandpa do good while a schoolboy does evil with his finger. The wildest techno-thriller about a grandpa with lasers in his ass." },
-    "anime_promised_neverland_s1": { "title": "Season 2 Does Not Exist", "desc": "Find out the terrible secret of a cozy orphanage. (And we don't talk about season 2, it never happened!)." },
-	
-	"anime_dxd": { "title": "Boobs as an Engine of Progress", "desc": "The guy became a powerful demon purely to grope Rias Gremory's breasts. The greatest motivation in human history." },
-    "anime_to_love_ru": { "title": "Gravity Is My Bitch", "desc": "The laws of physics break every second so the main character falls exclusively into anatomically interesting places." },
-    "anime_demon_lord": { "title": "Demon Lord-Sodomite Against His Will", "desc": "The nerd got stuck in his character's body and is forced to play the lord-sodomite. Fanservice drips right onto the keyboard." },
-    "anime_interspecies": { "title": "Brothel Inspector", "desc": "The anime that got banned on almost all streaming services for being too genius. A guide to the nightlife of fantasy worlds." },
-    "anime_ao_chan": { "title": "Algebra vs Lust", "desc": "Dad is an erotic novel writer, and now his daughter's head is a mess from any touch of a boy. Horniness level 100." },
-    "anime_eromanga": { "title": "Family Ties Are No Obstacle", "desc": "\"She's not my blood sister, so it's fine!\". The quintessence of Japanese ecchi trash that you can't tear yourself away from." },
-    "anime_trinity_seven": { "title": "Undressing Magic", "desc": "The main character is the only guy in ecchi anime who is NOT shy about boobs and openly says he wants them all." },
-    "anime_uzaki": { "title": "SUGOI DEKAI!", "desc": "She's annoying, she yells, she keeps you from sleeping, but her curves break any argument. SUGOI DEKAI!" },
-    "anime_domestic_girlfriend": { "title": "Santa Barbara, Japanese Style", "desc": "Japanese Santa Barbara. Inches of Spanish shame, cheating, tears and the best opening in history (Crying for Rain)." },
-    "anime_shinmai_maou": { "title": "Hentai That Slipped onto TV", "desc": "It's literally hentai that accidentally slipped onto regular television disguised as a fantasy action. The physics of boobs reached the intergalactic level." },
-	
-	"anime_paprika": {
-    "title": "Sleep of Reason",
-    "desc": "Watch \"Paprika\" and realize that the sleep of reason produces not only monsters, but also red pepper shakers."
-},
-	
-	"rewatch_first": { "title": "Rewatcher", "desc": "Log your first rewatch." },
-    "rewatch_5_same": { "title": "Movie Masochist", "desc": "Rewatch one title 5 times." },
-    "rewatch_10_same": { "title": "Eternal Loop", "desc": "Rewatch one title 10 times." },
-    "rewatch_50_total": { "title": "Memory Collector", "desc": "Log 50 rewatches." }
+    "godfather_offer": {
+      "title": "\"An Offer You Can't Refuse\"",
+      "desc": "Immerse yourself in the Sicilian mafia drama for 9 hours, pet the cat with Marlon Brando, learn the laws of the Corleone family and never go against your own."
+    },
+    "mission_impossible_stunt": {
+      "title": "\"Tom Cruise Without a Stunt Double\"",
+      "desc": "Watch Tom Cruise jump off cliffs on a motorcycle, hang on the wing of a taking-off plane and cling to a skyscraper in Dubai without stuntmen while the entire crew's hair turns grey."
+    },
+    "hunger_games_mockingjay": {
+      "title": "\"Mockingjay\"",
+      "desc": "Survive the Capitol arena, shoot a bow with Katniss, go through a teenage revolution and attend a ballet with President Snow."
+    },
+    "halloween_myers": {
+      "title": "\"Uninvited Guest with a Knife\"",
+      "desc": "Endure an endless marathon with a silent man in a blue jumpsuit and white mask who walks but somehow always catches up with running victims."
+    },
+    "ocean_eleven_heist": {
+      "title": "\"Ocean's Eleven\"",
+      "desc": "Rob the most secure casinos in Las Vegas with George Clooney and Brad Pitt while Brad Pitt constantly eats something on screen throughout all three films."
+    },
+    "madagascar_smile_and_wave": {
+      "title": "\"Smile and Wave!\"",
+      "desc": "Escape from Central Park Zoo, throw wild dances to I Like to Move It with Julien and pay tribute to the elite penguin special forces."
+    },
+    "scream_ghostface": {
+      "title": "\"What's Your Favorite Scary Movie?\"",
+      "desc": "Answer the call of the maniac in the white mask, go through all horror cliches, guess the killer before the final twist and learn the main rule: never say \"I'll be right back\"."
+    },
+    "predator_hunter": {
+      "title": "\"Prey for the Hunter\"",
+      "desc": "Cover yourself in mud from head to toe, learn the phrase \"If it bleeds, we can kill it\" and follow the evolution of an alien hunter with a thermal vision icon."
+    },
+    "evil_dead_groovy": {
+      "title": "\"Groovy, Baby!\"",
+      "desc": "Attach a chainsaw instead of a severed hand, read the Necronomicon spell (without mistakes!) and start a real bloody mess in a forest cabin."
+    },
+    "ghostbusters_proton": {
+      "title": "\"Who You Gonna Call?\"",
+      "desc": "Charge the proton pack, cross the streams against safety rules and beat up the Stay Puft Marshmallow Man to the legendary 80s soundtrack."
+    },
+    "rocky_balboa_eye": {
+      "title": "\"Eye of the Tiger\"",
+      "desc": "Drink a raw egg for breakfast, run up the Philadelphia Museum of Art steps, endure 12 rounds from Ivan Drago and scream across the ring: \"ADRIAN!\""
+    },
+    "creed_legacy": {
+      "title": "\"Balboa's Heir\"",
+      "desc": "Wrap your hands, take the baton from old Rocky, withstand the challenge from Ivan Drago's son and prove that the legacy is in good hands."
+    },
+    "conjuring_universe": {
+      "title": "\"Part-Time Exorcist\"",
+      "desc": "Survive all the jump scares and paranormal phenomena in haunted houses, help the Warrens hide another cursed doll and never go into the dark basement."
+    },
+    "planet_of_apes": {
+      "title": "\"Apes Together Strong!\"",
+      "desc": "Follow Caesar's journey from a lab primate to the leader of a new civilization, learn sign language and scream across the Golden Gate Bridge: \"NO!\""
+    },
+    "kingsman_manners": {
+      "title": "\"Manners Maketh Man\"",
+      "desc": "Order a perfect double-breasted suit from the tailor, go to a British pub, lock the door and elegantly beat up thugs with a bulletproof umbrella."
+    },
+    "tv_firefly_browncoat": {
+      "title": "\"Browncoat\"",
+      "desc": "Watch the cult space western, curse the Fox bosses, mark the cancellation date in your calendar and cry for the rest of your life at the sight of toy dinosaurs and phrases about \"a leaf on the wind\"."
+    },
+    "tv_walking_dead_coral": {
+      "title": "\"CORAL!\"",
+      "desc": "Push through 11 seasons of endless crying, forest fights and soapy dialogue for 15 minutes of zombie action, learn the Carl meme and scream through the whole house: \"CORAL!\""
+    },
+    "tv_lost_numbers": {
+      "title": "\"4 8 15 16 23 42\"",
+      "desc": "Endure 6 seasons of mysteries, smoke monsters, bunkers and running around the island, enter the numbers into the terminal every 108 minutes, and at the finale sit with an empty head and ask one question: \"And that's fucking it?!\""
+    },
+    "tv_prison_break_tattoo": {
+      "title": "\"Map on the Ass\"",
+      "desc": "Tattoo the blueprints of Fox River prison on your whole body, escape in the first season, and then spend 4 more seasons stepping on the same rake, escaping from other prisons, because Michael Scofield just can't sit at home."
+    },
+    "tv_breaking_bad_cook": {
+      "title": "\"Real Chemist\"",
+      "desc": "Follow the transformation of a modest chemistry teacher in his underpants into the main drug lord of New Mexico, learn the chemical formula of blue meth and remember the main truth forever: \"Yo, Bitch!\""
+    },
+    "tv_got_coffee_cup": {
+      "title": "\"Starbucks Cup\"",
+      "desc": "Live 8 years for battles, dragons and intrigues of Westeros, survive the Red Wedding, and in season 8 burn from the farts over the script and find that forgotten coffee cup on Daenerys's table."
+    },
+    "tv_supernatural_pie": {
+      "title": "\"Impala Driver\"",
+      "desc": "Kill 15 years of your life on a marathon of the Winchester brothers, listen to Carry On Wayward Son 500 times, die and resurrect with Sam and Dean at least 10 times and demand your pie!"
+    },
+    "tv_office_that_what_she_said": {
+      "title": "\"That's what she said!\"",
+      "desc": "Spend hundreds of hours in the company of Michael Scott and Dunder Mifflin, survive the most dexterous Spanish shame in the episode \"Scott's Tots\" and insert the joke \"That's what she said\" into absolutely any conversation."
+    },
+    "tv_x_files_truth": {
+      "title": "\"The Truth Is Out There\"",
+      "desc": "Immerse yourself in the paranoia of the 90s, whistle the cult theme on the intro, search for aliens and green men with Mulder while Scully with a stone face explains everything by swamp gases."
+    },
+    "tv_sherlock_sociopath": {
+      "title": "\"High-Functioning Sociopath\"",
+      "desc": "Build a mind palace with Benedict Cumberbatch, examine dirt on boots with a microscope and wait 3 years for a new season while the authors get tangled in their own detective plots."
+    },
+    "tv_sopranos_duck": {
+      "title": "\"Member of the Soprano Family\"",
+      "desc": "Take a psychotherapy course with Tony Soprano, feed the ducks in the pool, eat gabagool, learn the Italian profanity dialect and yell at the TV because of the sudden black screen at the very finale."
+    },
+    "tv_twin_peaks_pie": {
+      "title": "\"Damn Good Coffee!\"",
+      "desc": "For 30 years figure out who the hell killed Laura Palmer, drink 100 cups of \"damn good coffee\", eat cherry pie, enter the Red Room and understand fuck all from David Lynch's season 3."
+    },
+    "tv_friends_pivot": {
+      "title": "\"FRIENDS: ETERNAL REPEAT\"",
+      "desc": "Watch all 10 seasons of the legendary sitcom, argue to a fight about \"WE WERE ON A BREAK!\", learn to carry a sofa screaming \"PIVOT!\" and play this show in the background while eating for the rest of your days."
+    },
+    "tv_boys_compound_v": {
+      "title": "\"Victim of Compound V\"",
+      "desc": "See the true face of psychopathic supes, endure Homelander's laser eyes, giant penises, kilograms of guts and a meat grinder after which regular superhero cartoons seem like kindergarten."
+    },
+    "tv_black_mirror_screen": {
+      "title": "\"Looked into the Dark Screen\"",
+      "desc": "Watch technology break humanity, survive the very first wild episode about the prime minister and the pig, and after each episode sit in silence and look with horror at the turned-off screen of your smartphone."
+    },
+    "tv_mandalorian_way": {
+      "title": "\"This Is the Way\"",
+      "desc": "Watch a stern mercenary in an iron mask work as a nanny for a green-eared baby, buy yourself a Baby Yoda figurine and repeat with a serious face to any life situation: \"This is the Way\"."
+    },
+    "tv_better_call_saul_lawyer": {
+      "title": "\"Better Call Saul!\"",
+      "desc": "Follow the path from a small-time con man Jimmy McGill to the lawyer of all Albuquerque gangsters, survive the drama of Chuck and the tape, sit through all 6 seasons and realize the spin-off turned out no worse than Breaking Bad."
+    },
+    "tv_dexter_plastic_wrap": {
+      "title": "\"Miami Hitchhiker\"",
+      "desc": "Wrap the room in stretch film, study blood splatter on the wallpaper, punish bad guys with Dexter according to the Code of Harry and burst into tears at the finale with the lumberjack."
+    },
+    "tv_peaky_blinders_by_order": {
+      "title": "\"By Order of the Peaky Blinders!\"",
+      "desc": "Buy a cap, walk slowly to the music of Red Right Hand, take a drag of a cigarette every 5 seconds, yell \"BY ORDER OF THE PEAKY BLINDERS!\" and pretend you're now a real gypsy gangster from Birmingham."
+    },
+    "tv_chernobyl_not_great": {
+      "title": "\"3.6 Roentgen — Not Great, Not Terrible\"",
+      "desc": "Watch the best HBO miniseries, go deaf from the crackle of the dosimeter, learn the phrase about 3.6 roentgen and forever remember the price of lies."
+    },
+    "tv_stranger_things_running_up": {
+      "title": "\"Escape from Vecna\"",
+      "desc": "Immerse yourself in the 80s vibe, play D&D in the basement, escape from the Upside Down to Kate Bush's Running Up That Hill and eat a pack of Eggo waffles."
+    },
+    "tv_silicon_valley_middle_out": {
+      "title": "\"Compression Algorithm\"",
+      "desc": "Invent the Middle-Out algorithm, escape from Indian investors, survive 100 nervous breakdowns of Richard and understand how the Palo Alto IT scene really works."
+    },
+    "tv_fargo_ok_then": {
+      "title": "\"Aga, Ok Then\"",
+      "desc": "Start a bloody mess in snowy Minnesota, meet strange killers, hear the phrase \"Aga, ok then\" 500 times and wonder how ordinary stupidity leads to a mountain of corpses."
+    },
+    "tv_arcane_league": {
+      "title": "\"Tears of Zaun\"",
+      "desc": "Watch the masterpiece animation from Riot Games, fall in love with the crazy Jinx, go deaf from the soundtrack and swear never to download League of Legends itself."
+    },
+    "anime_konosuba_party": {
+      "title": "\"Party of Idiots\"",
+      "desc": "Assemble a team of a useless alcoholic goddess, a maniac bomber with one spell a day and a masochist who cums from slaps, so that under the control of a nerdy owl with a panty fetish they accidentally save the world through the ass."
+    },
+    "anime_pingpong_club": {
+      "title": "\"Masters of Cringe and Degenerate Sports\"",
+      "desc": "Watch all episodes of this ancient masterpiece, get a lifelong psychological trauma from the local jokes of the 300 level and forever forget what normal, healthy ping-pong even looked like."
+    },
+    "anime_prison_school": {
+      "title": "\"Masters of Prison Shit-Mining\"",
+      "desc": "Go through all circles of school GULAG under the supervision of cruel whip-wielding wardens, where survival is built on absolute shame, escapes through toilets and proof that human dignity is an empty sound."
+    },
+    "anime_redo_healer": {
+      "title": "\"The Kindest Healer in the Area\"",
+      "desc": "Watch all episodes of this exemplary hybrid of hard hentai and dark fantasy, where the protagonist 'heals' princesses and guards so hard that the viewer themselves should be sent to compulsory psychotherapy."
+    },
+    "anime_death_note": {
+      "title": "\"Battle of the Hunchbacked Schizophrenics\"",
+      "desc": "Watch two genius autists play tennis for 35 episodes straight, eat strawberry cakes by the handful, sit on chairs with their feet up and build such multi-step schemes as if they were deciding the fate of the galaxy, not skipping class."
+    },
+    "anime_nagatoro": {
+      "title": "\"Toxic Pickup for Dummies\"",
+      "desc": "Go through all circles of squinting, crimson cheeks, stuttering and mental slavery, watching how bullying of a downtrodden geek slowly but surely turns into sappy romance under the approving laughter of friends."
+    },
+    "anime_elfen_lied": {
+      "title": "\"Requiem for Dismembered Youth\"",
+      "desc": "Pick up a naked pink-haired girl with amnesia on the beach who only makes 'Nyu' sounds, and five minutes later start a bloody massacre with severed limbs and brains flying across the walls to the divine choral chanting of Lilium."
+    },
+    "anime_higurashi": {
+      "title": "\"Whirlpool of Schizophrenia\"",
+      "desc": "Go through all the sadistic arcs of this mental meat grinder, where every few episodes the timeline resets so you can watch your favorite girlfriends take turns going insane and start cutting each other with rusty knives again."
+    },
+    "anime_chainsaw_man": {
+      "title": "\"Meat Sandwich\"",
+      "desc": "Sell your kidney, eye and conscience for the right to eat bread with jam, make a contract with a devil dog and turn into a walking chainsaw to die endlessly for a kiss."
+    },
+    "anime_black_lagoon": {
+      "title": "\"Lead Rain\"",
+      "desc": "Watch both seasons under the endless roar of heavy machine guns, mercenary curses, cigarette smoke and moral decay in a god-forsaken smuggler town."
+    },
+    "anime_naruto_legend": {
+      "title": "\"Legend of the Hidden Leaf\"",
+      "desc": "Sit through 700+ episodes for a great goal, but spend three hundred of them on mushroom battles, stupid dreams in a tent and memories of how Sasuke ate a tomato. At the end, scream 'dattebayo'!"
+    },
+    "anime_yani_neko": {
+      "title": "\"Drug Cat\"",
+      "desc": "Watch this acid indie trash under the acrid smell of tobacco, hopelessness, surreal pixels and endless nervous breakdowns at the bottom of everyday life."
+    },
+    "anime_gurren_lagann": {
+      "title": "\"Alpha Pathos\"",
+      "desc": "Yell at the top of your lungs pathetic speeches about drilling the heavens, ride on the armor of a robot without a shirt and win any fight solely on the power of brotherly love and screams."
+    },
+    "anime_toradora": {
+      "title": "\"Tsundere Factory\"",
+      "desc": "Spend 25 episodes in permanent Spanish shame, trying to set up two absolutely insane and blind slowpokes while you yourself are slowly but surely tied to this toxic kitchen."
+    },
+    "anime_chi_sweet_home": {
+      "title": "\"Cat Terror\"",
+      "desc": "Get an acute overdose of cloying cuteness, where the worst crime per season is accidentally peeing past the litter box or stealing a piece of fish."
+    },
+    "anime_made_in_abyss": {
+      "title": "\"Children's Minced Meat\"",
+      "desc": "Watch a colorful cartoon about cute chibis that suddenly turns into a sophisticated festival of biopunk, dismemberment, psychological trauma and turning children into cutlery."
+    },
+    "anime_mushoku_tensei": {
+      "title": "\"Uncle from the Back Alley\"",
+      "desc": "Get transported to a fantasy world as a newborn baby, keeping the mind of a 34-year-old shut-in virgin, and immediately start groping your own nanny's panties with the face of a maniac."
+    },
+    "anime_fullmetal_alchemist": {
+      "title": "\"Coroner of the Year\"",
+      "desc": "Try to resurrect your dead mom with chalk, a circle and a couple of cans of chemicals, only to get a fleshy nightmare in return and pay with an arm, a leg and your brother."
+    },
+    "anime_bleach": {
+      "title": "\"Professional Recycler\"",
+      "desc": "Die of boredom watching hundreds of filler episodes about some no-names invading, just so the main villain can be defeated in the arc finale by a single deus ex machina strike."
+    },
+    "anime_sword_art_online": {
+      "title": "\"Lord of Random\"",
+      "desc": "Get stuck in a VR game where dying in-game means a real coffin, but instead of grinding and surviving, quickly assemble a harem of schoolgirls and open a cafe in an alt-save."
+    },
+    "anime_berserk": {
+      "title": "\"Therapist with a Club\"",
+      "desc": "Go through so much mental and physical abuse from the plot that even your personal demon guardian starts patting you on the shoulder sympathetically in the rain."
+    },
+    "anime_count_10": {
+      "title": "\"TV Tourist\"",
+      "desc": "Barged into anime with your foot, watched Death Note, a couple of Miyazaki films and now think you've reached zen. You think everyone else is crazy, but you're already eyeing pink-haired waifus."
+    },
+    "anime_count_50": {
+      "title": "\"Desk Neighbor\"",
+      "desc": "You can already tell Naruto from Bleach, stopped flinching at Japanese names, and confidently navigate school romance. Slowly giving up on real life and starting to order figures."
+    },
+    "anime_count_150": {
+      "title": "\"Hardened Otaku\"",
+      "desc": "The boss has arrived. You know all the isekai cliches by heart, can lecture for hours about the quality of animation in fillers, and strictly watch everything only with subs, despising dubs."
+    },
+    "anime_count_300": {
+      "title": "\"Professional Night Owl\"",
+      "desc": "Curtains drawn shut, the sun causes third-degree burns, and the last time you were outside was under President Yeltsin. Mom has stopped knocking when bringing dumplings to your PC."
+    },
+    "anime_count_500": {
+      "title": "\"Mental Samurai\"",
+      "desc": "You've watched the entire backbone of the industry. Your brain has smoothly rebuilt itself to perceive Japanese humor, you get references to decade-old memes, and you sincerely await season 2 of Highschool of the Dead."
+    },
+    "anime_count_750": {
+      "title": "\"Insomnia Syndicate\"",
+      "desc": "Sleep is for the weak. You binge three seasons a night, feed on energy drinks and chips, and your eyes glow brighter in the dark than a monitor with an open MyAnimeList."
+    },
+    "anime_count_1000": {
+      "title": "\"Archivist of the Abyss\"",
+      "desc": "Congratulations, bro, you've hit rock bottom. You know by heart all the passing isekai of 2014, remember the plots of fifty different school harems, and can quote villain monologues in Japanese (by sound)."
+    },
+    "anime_count_1500": {
+      "title": "\"Anime Deity\"",
+      "desc": "Your soul has finally separated from your body and now resides somewhere on Crunchyroll servers. You've seen such shit and such masterpieces that you can no longer be shaken by any gore, glass, or isekai dad. You are a samurai without fear or reproach, whose room has turned into a temple of plastic waifus."
+    },
+    "movie_count_10": {
+      "title": "\"Popcorn Lover\"",
+      "desc": "You enter the cinema club with blockbusters from the top of Kinopoisk. You know Marcellus Wallace from memes, Christopher Nolan from a dream within a dream, and if you turn on an art film without explosions, you fall asleep at the fifteenth minute."
+    },
+    "movie_count_50": {
+      "title": "\"Night Movie Night\"",
+      "desc": "You confidently distinguish Scorsese from Spielberg, on Friday evenings you stock up on beer for thrillers with David Fincher, and you can already join the debate about who is cooler — Christian Bale's Batman or Ben Affleck's."
+    },
+    "movie_count_150": {
+      "title": "\"Sofa Critic\"",
+      "desc": "Your room is littered with empty cans, and you're seriously lecturing in the comments about 'music video editing' and 'depth of metaphors' in yet another five-hour arthouse. You only go to cinemas with a serious face, judging popcorn munchers."
+    },
+    "movie_count_300": {
+      "title": "\"Lord of the Torrents\"",
+      "desc": "You know by heart the filmographies of all 'New Wave' directors, download films in 4K Remux weighing 80 gigs via VPN, and look down on people for whom the pinnacle of cinema is 'Fast & Furious'."
+    },
+    "movie_count_500": {
+      "title": "\"Cinephile in Rehab\"",
+      "desc": "Your hard drive is stuffed with black-and-white classics of the 40s, French existentialism, and Iranian dramas about boys on bicycles. You've long forgotten what the street smells like, and the sun irritates your retina."
+    },
+    "movie_count_750": {
+      "title": "\"Morgue Operator\"",
+      "desc": "You've watched all the world cinema of category 'B', the trash shriekers of the seventies, body horror with polymer dismemberment, and festival arthouse where they silently stare at a wall for three hours. Your psyche is rolled in concrete."
+    },
+    "movie_count_1000": {
+      "title": "\"Matrix Architect\"",
+      "desc": "You know the plots of all existing scripts, guessing the ending from the first frame is a piece of cake for you, and you quote character dialogues in real life instead of normal words."
+    },
+    "movie_count_1500": {
+      "title": "\"Living Cinematograph\"",
+      "desc": "Your brain has completely turned into film. You exist outside of time and space, your life is divided into a three-act structure with a twist at the end. Reality itself seems to you like a dull cinematic with bad casting."
+    },
+    "tv_count_10": {
+      "title": "\"Pilot Dinner\"",
+      "desc": "You sat down to watch a couple of episodes with dumplings and woke up at 3 AM saying 'just one more and then definitely sleep'. You know who Walter White is and sincerely believe you can stop at one season."
+    },
+    "tv_count_50": {
+      "title": "\"Weekend Marathoner\"",
+      "desc": "You swallow entire seasons in one sitting. Your weekends are officially booked by streaming services, and the phrase 'skip intro' causes you genuine discomfort."
+    },
+    "tv_count_150": {
+      "title": "\"Cliffhanger Victim\"",
+      "desc": "Your psyche is shaken by constant season finales where the main character is blown up in the last second. You sincerely hate the writers, but still turn on the next season at 4 AM before work."
+    },
+    "tv_count_300": {
+      "title": "\"Professional Couch Potato\"",
+      "desc": "You remember the plots of all eight seasons of House M.D., can list all the babes from Supernatural, and seriously explain to your friends why the dumped finale of Game of Thrones is a personal trauma for your entire life."
+    },
+    "tv_count_500": {
+      "title": "\"Spoiler Catcher\"",
+      "desc": "You don't go online the day before a new episode drops to avoid ruining your trip. Your life has turned into an endless release calendar, and friends are afraid to open their mouths around you in case they accidentally spoil a twist."
+    },
+    "tv_count_750": {
+      "title": "\"Serial Alcoholic\"",
+      "desc": "You've rewatched everything: from gloomy British detective shows where they search for a missing sock for three seasons, to 80-episode Korean dramas about the love of a rich man and a poor waitress. Closing your eyes means missing an important plot thread."
+    },
+    "tv_count_1000": {
+      "title": "\"Master of Binge Watching\"",
+      "desc": "You don't just watch — you live at 1.5x and 2x speed. Your brain has learned to process four storylines at once, and the reflected light from the laptop screen is forever frozen in your eyes."
+    },
+    "tv_count_1500": {
+      "title": "\"Living Netflix\"",
+      "desc": "Congratulations, bro, you've devoured your entire real life for the sake of others' virtual stories. You remember every 90s sitcom, all soap operas and procedural fillers. Your room is a film set, and you've long been waiting for the renewal of your own season."
+    },
+    "movie_bond": {
+      "title": "\"British Gentleman\"",
+      "desc": "Change the faces of 007 agents, but keep three things unchanged: the signature martini (shaken, not stirred), a pile of corpses behind you, and a wrecked Aston Martin."
+    },
+    "movie_avatar": {
+      "title": "\"Blue Collector\"",
+      "desc": "Make the internet joke for 15 years that \"nobody remembers the names of the Avatar characters\", then release a sequel and collect three billion bucks again on beautiful blue graphics."
+    },
+    "movie_brat": {
+      "title": "\"Brotherly Showdown\"",
+      "desc": "Quote the cult Balabanov dilogy about the power of truth and rotten Americans, buy chunky knit sweaters, and sincerely believe that Danila Bagrov would approve of your vibe."
+    },
+    "movie_xmen": {
+      "title": "\"Unfinished Retcon\"",
+      "desc": "Confuse the timeline so much that even the writers have no idea in what year Wolverine lost his memory, why Professor Xavier walks, dies, and goes bald again in turns."
+    },
+    "movie_taken": {
+      "title": "\"Hollywood's Main Thug\"",
+      "desc": "Rebrand dramatic actor Liam Neeson as a grandpa killer who calls Albanian bandits on a flip phone in every part and promises to stab them."
+    },
+    "movie_bumer": {
+      "title": "\"Gopnik Quote Book\"",
+      "desc": "Sell a million polyphonic ringtones for button phones and make all the 2000s schoolkids scream \"That's not who we are, that's just life\" in unison during breaks."
+    },
+    "movie_home_alone": {
+      "title": "\"New Year Sadist\"",
+      "desc": "You rewatch this every December with mandarins, rooting not for the kid, but for the burglars who by the laws of physics should have died from a fractured skull in the first ten minutes."
+    },
+    "movie_wrong_turn": {
+      "title": "\"Hellish Resort\"",
+      "desc": "You will never in your life turn onto a forest dirt road in the middle of nowhere, because you know: a family of inbred cannibals with cleavers is already waiting for you there."
+    },
+    "movie_red": {
+      "title": "\"Retired Secret Agent\"",
+      "desc": "You laugh at how a gang of pensioners led by Bruce Willis and Helen Mirren with machine guns destroys an elite special forces unit over morning coffee."
+    },
+    "movie_jaws": {
+      "title": "\"Sea Trip\"",
+      "desc": "You get a panic attack and remember John Williams' ominous two-note theme every time you go into water deeper than your knee."
+    },
+    "movie_kick_ass": {
+      "title": "\"Paper Genocide\"",
+      "desc": "You cringe and admire at the same time how a little girl in a purple wig under cheerful music minces the mafia into meat with knives and a bazooka."
+    },
+    "movie_riddick": {
+      "title": "\"Space Dumpster\"",
+      "desc": "Evolution of the year: start with a cozy niche horror about a bald criminal with a knife and a cup, then ride into a three-hour space opera with necromongers and a hundred-million-dollar budget, so everyone sits there in awe of the abrupt genre shift."
+    },
+    "movie_28_days": {
+      "title": "\"Dead Season\"",
+      "desc": "A turning point in the genre, when Danny Boyle shot an empty London on a cheap digital camera to eerie post-rock and made zombies run at Olympic sprinter speed, burying slow zombies of the past century forever."
+    },
+    "movie_jurassic": {
+      "title": "\"Toothy Arithmetic\"",
+      "desc": "The brilliant business plan of an entire era: pour billions into an island with genetically modified lizards, save on security and sysadmins, and then watch for three hours as a T-Rex eats lawyers to John Williams' orchestral epic."
+    },
+    "movie_jeepers": {
+      "title": "\"Toothy Province\"",
+      "desc": "An endless search for trouble on abandoned American highways, where an ancient winged monster crawls out once every twenty years to eat stupid teenagers, while fans pray that this series is forgotten like a bad dream."
+    },
+    "movie_bttf": {
+      "title": "\"Time Loop on a DeLorean\"",
+      "desc": "The quintessential sci-fi by Robert Zemeckis, where a mad professor and a guy in a denim jacket ride through decades, and the perfect script and 80s atmosphere never age at all."
+    },
+    "movie_police_academy": {
+      "title": "\"Parade of Freaks in Uniforms\"",
+      "desc": "The main reason why all the 2000s yard kids wanted to learn to imitate machine gun sounds like John Jones, laughed their asses off at the Blue Oyster Bar, and memorized Mahoney's antics. Tu-turu-tu-tu-tu."
+    },
+    "movie_nightmare": {
+      "title": "\"Sleepy Nightmare\"",
+      "desc": "Real psychological terror from your childhood, because of which you were afraid to stick your leg out from under the blanket at night, flinched at every rusty basement, and understood the hopelessness of existence: this burned pedophile in a striped rag will still get you in your sleep, no matter how you hide."
+    },
+    "movie_hobbit": {
+      "title": "\"Graphical Burn\"",
+      "desc": "A mad attraction of greed, when a short children's fairy tale was stretched into three three-hour fillers, everything was smeared with soapy CGI plastic, dwarf noses were drawn in on computers, and everyone was forced to watch endless graphical crap instead of the good old soulful magic."
+    },
+    "movie_die_hard": {
+      "title": "\"Christmas Nut\"",
+      "desc": "Remember how this movie replaced New Year fairy tales for you in childhood: blood, broken glass, a sweaty cop and Hans Gruber flying off a skyscraper. Pure delight. It's just a pity that in the end the story about a sweaty unshaven cop was turned into a soapy circus with computer explosions."
+    },
+    "movie_gruz_200": {
+      "title": "\"Cargo 200\"",
+      "desc": "Congratulations, you've officially lost two hours of mental health. Rest in peace, Aleksei Balabanov, and condolences to your nerves."
+    },
+    "movie_human_centipede": {
+      "title": "\"The Human Centipede\"",
+      "desc": "Sewing mastery of the level of \"God\". Now you know more about digestion than a gastroenterologist."
+    },
+    "movie_salo": {
+      "title": "\"Salò, or the 120 Days of Sodom\"",
+      "desc": "An Italian classic that everyone recommends but nobody fucking finishes. You're either a pervert or a schizophrenic film critic."
+    },
+    "movie_serbian_film": {
+      "title": "\"A Serbian Film\"",
+      "desc": "Family movie for Saturday night. After this, your ex will seem like an angel to you."
+    },
+    "movie_eraserhead": {
+      "title": "\"Eraserhead\"",
+      "desc": "The hum of radiators and a mutant chicken in the sink. Lynch was smoking some fierce shit, and now you've joined in."
+    },
+    "movie_pink_flamingos": {
+      "title": "\"Pink Flamingos\"",
+      "desc": "Holy saints, dog shit in the frame is just the beginning. Your stomach is officially hardened with tar."
+    },
+    "movie_antichrist": {
+      "title": "\"Antichrist\"",
+      "desc": "Nature is calling from the forest and asking to take this madness back. Von Trier sends you warm greetings through a therapist."
+    },
+    "movie_das_experiment": {
+      "title": "\"Das Experiment\"",
+      "desc": "Executioners and victims have swapped places, and you're sitting there thinking: \"Why the fuck did I even turn this on?\""
+    },
+    "movie_dogtooth": {
+      "title": "\"Dogtooth\"",
+      "desc": "A family where a cat is a scary beast and the fence is the end of the world. Healthy relationships of a healthy person."
+    },
+    "movie_under_the_skin": {
+      "title": "\"Under the Skin\"",
+      "desc": "Two hours of staring at an alien woman drowning men in black goo to ambient music. Art, fuck!"
+    },
+    "movie_holy_mountain": {
+      "title": "\"The Holy Mountain\"",
+      "desc": "Alchemy, naked alchemists, shit in jars plated with gold, and a complete absence of logic. Acid nervously smokes on the sidelines."
+    },
+    "movie_twin_peaks_fire": {
+      "title": "\"Twin Peaks: Fire Walk with Me\"",
+      "desc": "Bob screams from the mirror, the owls are not what they seem, and only one question spins in your head: \"Where's my coffee?\""
+    },
+    "movie_pi": {
+      "title": "\"Pi\"",
+      "desc": "A guy drills his own brain with a drill because of numbers. Almost like you when you try to debug your movie tracker."
+    },
+    "movie_dead_man": {
+      "title": "\"Dead Man\"",
+      "desc": "\"You are dead, William Blake.\" And you're dead too, if you made it through this slow metaphysical trip to the end credits."
+    },
+    "movie_sexual_parasite": {
+      "title": "\"Sexual Parasite\"",
+      "desc": "The title sounds like a Z-category porno parody shot on an intercom camera in a basement for a bottle of beer, but it's pure Japanese arthouse madness. Your brain has been officially raped by Japanese geniuses."
+    },
+    "movie_cannibal_holocaust": {
+      "title": "\"Cannibal Holocaust\"",
+      "desc": "The turtles are in shock, the cameraman is in prison, and you're sitting there with a straight face at three in the morning."
+    },
+    "movie_hard_to_be_god": {
+      "title": "\"Hard to Be a God\"",
+      "desc": "Three hours of fucking dirt, grunting, and medieval life. Pure cinematographic fetishism."
+    },
+    "movie_five_bottles": {
+      "title": "\"Five Bottles of Vodka\"",
+      "desc": "Pure philosophical madness and existential pain from vocational school graduates who imagine themselves as Tarkovsky. After this, your depression leaves the chat because it's ashamed to compete with this mess."
+    },
+    "movie_toxic_avenger": {
+      "title": "\"The Toxic Avenger\"",
+      "desc": "A guy got dunked head-first into toxic waste and became a superhero with a mop, mowing down scumbags left and right. Quintessential 80s trash where tits, guts, and acid humor are mixed in perfect proportion."
+    },
+    "movie_blood_feast": {
+      "title": "\"Blood Feast\"",
+      "desc": "The fake blood looks like raspberry syrup, the actors perform worse than a stool, and director Herschell Gordon Lewis invented guts on screen long before it became mainstream. Historical shit, fuck!"
+    },
+    "status_planned_10": {
+      "title": "\"Watch Later List\"",
+      "desc": "Added 10 titles to \"Planned\". Started — now all that's left is finding the time."
+    },
+    "status_planned_50": {
+      "title": "\"Eternal List\"",
+      "desc": "50 titles in \"Planned\". You already understand that watching everything is impossible, but you keep adding."
+    },
+    "status_planned_100": {
+      "title": "\"Promise Collector\"",
+      "desc": "100 titles in \"Planned\". You promised yourself to watch them all. You're lying."
+    },
+    "status_planned_300": {
+      "title": "\"Archive of Unfulfilled\"",
+      "desc": "300 titles in \"Planned\". This is no longer a list, it's a graveyard of hopes."
+    },
+    "status_on_hold_10": {
+      "title": "\"Postponed\"",
+      "desc": "10 titles in \"On Hold\". Not exactly dropped, but not watched either."
+    },
+    "status_on_hold_50": {
+      "title": "\"Master of Pause\"",
+      "desc": "50 titles in \"On Hold\". You can pause not only movies but life too."
+    },
+    "status_on_hold_100": {
+      "title": "\"Frozen Collection\"",
+      "desc": "100 titles in \"On Hold\". Your library looks like a warehouse with a \"later\" sign."
+    },
+    "status_dropped_10": {
+      "title": "\"First Drop\"",
+      "desc": "10 titles in \"Dropped\". You're not afraid to admit it wasn't for you."
+    },
+    "status_dropped_50": {
+      "title": "\"No Regrets\"",
+      "desc": "50 titles in \"Dropped\". You know when to stop. Some people don't."
+    },
+    "status_dropped_100": {
+      "title": "\"Title Graveyard\"",
+      "desc": "100 titles in \"Dropped\". You don't drop, you bury."
+    },
+    "tv_wire_streets": {
+      "title": "Elite Nervous System Dissection",
+      "desc": "Stringer, Marlo and endless cops on the wire. The smartest show you fell asleep to four times."
+    },
+    "tv_succession_boar": {
+      "title": "Rich People Cry Too (Fuck Off)",
+      "desc": "Twenty hours straight of rich old men in expensive suits telling you to fuck off. Go watch more."
+    },
+    "tv_last_of_us_clicker": {
+      "title": "Mushroom Soup from Pedro",
+      "desc": "A video game adaptation that didn't suck? What the fuck. Waiting for Pedro to lose his adopted daughter again."
+    },
+    "tv_dark_loop": {
+      "title": "German Mindfuck with a Loop",
+      "desc": "\"Everything is connected\". Who is whose grandpa, nephew, and grandson? Your brain burned out in episode 2, but you pretended to get it."
+    },
+    "tv_leftovers_departure": {
+      "title": "Existential Mindfuck",
+      "desc": "Everyone just vanished, and the leftovers walk around with sour faces. Philosophy level: \"I fell and I can't get up\"."
+    },
+    "tv_true_detective_flat_circle": {
+      "title": "Rust Cohle's Pessimism",
+      "desc": "Time is a flat circle, and life is meaningless shit. But the intro and cinematography are sex."
+    },
+    "tv_fargo_oh_geez": {
+      "title": "Oh Geez, Corpse in the Meat Grinder",
+      "desc": "\"Oh geez\", a corpse in a meat grinder, and stubborn cops. Minnesota never seemed so fucked up."
+    },
+    "tv_sense8_psychic": {
+      "title": "Orgiastic Cyberpunk",
+      "desc": "Eight people feel each other's pain. Especially when the writers' minds go crazy."
+    },
+    "tv_taboo_hardy": {
+      "title": "Tom Hardy Growls",
+      "desc": "Two hours of Tom just walking around London with shitty stubble and terrifying everyone. Life."
+    },
+    "tv_mare_easttown": {
+      "title": "Beer Depression",
+      "desc": "Beer, snot, family affairs, smoking on the porch, and shattered hopes. A classic Monday."
+    },
+    "tv_sharp_objects": {
+      "title": "Southern Gothic and Trauma",
+      "desc": "Southern gothic, alcoholism, and mental trauma. You urgently want a shower after watching."
+    },
+    "tv_mr_robot_hello_friend": {
+      "title": "Hacker in a Balaclava",
+      "desc": "\"Hello, friend\". You're either a hacker in a balaclava or a schizophrenic talking to a chair."
+    },
+    "tv_foundation_empire": {
+      "title": "Mathematicians vs. Empire",
+      "desc": "The empire is crumbling, mathematicians argue, and you're trying not to fall asleep during three-hour dialogues in glass scenery."
+    },
+    "tv_andor_rebellion": {
+      "title": "Star Wars for Adults",
+      "desc": "Political intrigue, prison riots, and grumpy uncles. Turns out Star Wars can exist without Jedi and cringe."
+    },
+    "tv_sen_cal_kapimi": {
+      "title": "Turkish Nonsense for 200 Episodes",
+      "desc": "The main character's abs are sharper than your bread knife. Grandma is happy, your masculinity is undermined."
+    },
+    "tv_good_omens_angel_demon": {
+      "title": "Gay Drama Amidst the Apocalypse",
+      "desc": "Two old men set up a gay drama against the backdrop of the end of the world. Your inner fanfic fan is rejoicing."
+    },
+    "tv_white_lotus_resort": {
+      "title": "Suffering of Rich Snobs",
+      "desc": "An elite vacation turns into a parade of hypocrisy and corpses. The bourgeoisie have it bad too, but at our expense."
+    },
+    "tv_yellowstone_ranch": {
+      "title": "Cowboys with Shotguns",
+      "desc": "Lots of horses, cowboy hats, and shooting at neighbors. Your inner farming urge is activated."
+    },
+    "tv_american_gods_acid": {
+      "title": "Acid Trip",
+      "desc": "Old gods suck their paws, new gods are smartphones and the internet. Stylish, trendy, understandable as fuck all."
+    },
+    "tv_in_treatment_couch": {
+      "title": "Therapy Session",
+      "desc": "Fifty minutes of other people's mental problems. You don't have enough of your own, so chew on someone else's."
+    },
+    "tv_himym_bro_code": {
+      "title": "Ruined Ending",
+      "desc": "You listened to an old man's boring story for nine years just to find out he ran back to Aunt Robin anyway. Classic troll father-in-law."
+    },
+    "tv_bbt_bazinga": {
+      "title": "Bazinga",
+      "desc": "Every time Sheldon says \"Bazinga\", your IQ drops by 5 points. But you kept watching."
+    },
+    "tv_b99_noice": {
+      "title": "Noice",
+      "desc": "Terry loves yogurt, Jake acts like a dumbass, and Captain Holt doesn't blink. The best precinct in the neighborhood."
+    },
+    "tv_parks_ron_swanson": {
+      "title": "Meat and Waffles",
+      "desc": "Ron Swanson approves of your meat, Leslie Knope — of your waffles. Bureaucracy has never been this hilarious."
+    },
+    "tv_community_greendale": {
+      "title": "Six Seasons and a Movie",
+      "desc": "You officially know your way around meta-irony and insane Christmas episodes."
+    },
+    "tv_modern_family_dunphy": {
+      "title": "Phil Dunphy Is Your Dad",
+      "desc": "Phil Dunphy is your spiritual dad, and Claire is a walking heart attack. The perfect American dream with a twist."
+    },
+    "tv_scrubs_eagle": {
+      "title": "Eagle!",
+      "desc": "\"Eagle!\", the grumpy Janitor, and tears during the final song. You grew up on this show, old man."
+    },
+    "tv_always_sunny_gang": {
+      "title": "Worst People on Earth",
+      "desc": "No morals, pure schizophrenia, screaming, and degradation. The nicest sitcom about the worst people on Earth."
+    },
+    "tv_fawlty_towers_cringe": {
+      "title": "Don't Tread on My Foot",
+      "desc": "Your hand won't leave your face from the second episode. The British joke so hard it makes your teeth ache."
+    },
+    "tv_office_uk_cringe": {
+      "title": "Office Cringe",
+      "desc": "Your hand won't leave your face from the second episode. The British joke so hard it makes your teeth ache."
+    },
+    "tv_silicon_valley_pied_piper": {
+      "title": "Urine Compression",
+      "desc": "Urine compression algorithm, lawsuits over the \"average weight\" patent, and Erlich Bachman sucking on a hookah. Real IT life."
+    },
+    "tv_two_half_men_charlie": {
+      "title": "Womanizing Alcoholic",
+      "desc": "Charlie Sheen drank, played piano, and banged models before it was mainstream. Golden cable classic."
+    },
+    "tv_good_place_kant": {
+      "title": "Kantian Philosophy with Beer",
+      "desc": "Holy shrimp! You're in heaven, even though you've been a bastard in life. Kantian philosophy with beer."
+    },
+    "tv_bojack_horseman": {
+      "title": "Five Wagons of Depression",
+      "desc": "You thought it was a comedy? Here are five wagons of depression, alcoholism, and loneliness. Enjoy."
+    },
+    "tv_key_peele_ayy": {
+      "title": "Ayy-ayy-ayy!",
+      "desc": "\"Ayy-ayy-ayy!\" — you scream when you remember American football players' names. Pure kekable."
+    },
+    "tv_wwdits_vampires": {
+      "title": "Hipster Vampires",
+      "desc": "Batou, Laszlo, and Colin Robinson (an energy vampire that makes you want to hang yourself). Immortal alcoholics' life in all its glory."
+    },
+    "tv_ted_lasso_believe": {
+      "title": "Ultimate Optimism",
+      "desc": "An American football coach teaches Brits to play soccer using biscuits. That level of kindness made your teeth ache."
+    },
+    "tv_after_life_jervey": {
+      "title": "Life on Max",
+      "desc": "Wife died, nothing to lose, so now you can be rude to every bastard you meet. Life on max."
+    },
+    "tv_fleabag_camera": {
+      "title": "Look at the Camera",
+      "desc": "British humor, existential mindfuck, and a hot priest. The perfect recipe for ruining your own life."
+    },
+    "tv_the_bear_kitchen": {
+      "title": "Give Me Sandwiches!",
+      "desc": "\"Herd, fuck you! Give me sandwiches!\". After this show, working at a factory will seem like a sanatorium to you."
+    },
+    "tv_monty_python_inquisition": {
+      "title": "Spanish Inquisition",
+      "desc": "Nobody expects the Spanish Inquisition! Your brain is officially broken from walking the line."
+    },
+    "tv_csi_evidence": {
+      "title": "UV Lamp",
+      "desc": "Shined a blue flashlight, shined it on semen — the criminal is found. 2000s tech that makes modern experts' asses burn."
+    },
+    "tv_mentalist_blink": {
+      "title": "Guess by the Blink",
+      "desc": "Smiled, drank tea, solved 15 secret conspiracies in 40 minutes. Patrick Jane is the daddy of mentalism, Red John can suck it."
+    },
+    "tv_bones_skeleton": {
+      "title": "Decomposition of 100+ Skeletons",
+      "desc": "Licking skulls, anthropology on fingers, and romance over a decomposed corpse from a swamp."
+    },
+    "tv_criminal_minds_profile": {
+      "title": "Psychotype of 50 Maniacs",
+      "desc": "Now you know that any quiet neighbor collecting stamps actually keeps three people in his basement."
+    },
+    "tv_fringe_walter": {
+      "title": "Acid and Cows",
+      "desc": "Acid, parallel worlds, cows in the lab, and LSD with a cup of tea. X-Files on steroids."
+    },
+    "tv_hannibal_dinner": {
+      "title": "Exquisite Cuisine",
+      "desc": "Aesthetics, cinematography, and meat of unknown origin. After this show, supermarket mincemeat raises questions."
+    },
+    "tv_castle_writer": {
+      "title": "Writer Gets in Cops' Way",
+      "desc": "He just came to troll and bang the detective, but ended up solving half of New York's crimes."
+    },
+    "tv_bsg_so_say_we_all": {
+      "title": "So Say We All",
+      "desc": "Are we Cylons or not?! Military space, drama, paranoia, and the phrase \"So say we all\" that gives you goosebumps on your balls."
+    },
+    "tv_doctor_who_tardis": {
+      "title": "Blue Box",
+      "desc": "Blue box, sonic screwdriver, and cardboard aliens from the 60s. The most fucked up and greatest sci-fi in history."
+    },
+    "tv_star_trek_picard": {
+      "title": "Facepalm with Picard",
+      "desc": "Diplomacy in space, teleportation, and phasers. You've officially joined the old-timer Trekkie club."
+    },
+    "tv_expanse_protomolecule": {
+      "title": "Real Physics in Space",
+      "desc": "Gravity painfully hits your kidneys, asteroid belts rebel, and the protomolecule mutates its own shit. Realism, bitch."
+    },
+    "tv_stargate_ring": {
+      "title": "Giant Water Ring",
+      "desc": "Gods are just aliens with worms in their heads. Peter Griffin and Colonel O'Neill say hi."
+    },
+    "tv_resident_alien_tudyk": {
+      "title": "Alan Tudyk Pretends to Be a Doctor",
+      "desc": "An alien learns human language from sitcoms and tries not to kill a little kid who can see him. Pure kek."
+    },
+    "tv_orville_macfarlane": {
+      "title": "Parody Better Than the Original",
+      "desc": "Jokes about alien asses smoothly transition into brutal space drama. Seth knows how, when he wants to."
+    },
+    "tv_simpsons_seasons": {
+      "title": "Future Predictors",
+      "desc": "Homer drinks Duff, Bart writes on the board, and the writers guessed the future 20 years ahead again. Masons are resting."
+    },
+    "tv_south_park_seasons": {
+      "title": "They Killed Kenny",
+      "desc": "They killed Kenny! You bastards! Humor on the edge of a criminal code article, which is why we love Matt and Trey."
+    },
+    "tv_family_guy_seasons": {
+      "title": "Cutaway Gag",
+      "desc": "Remember when Peter fought the giant chicken? Yeah, we remember too. Absurdity level: \"hold my beer\"."
+    },
+    "tv_futurama_seasons": {
+      "title": "Seymour the Dog",
+      "desc": "Bender with a shiny metal ass and the tears of a thirty-year-old man over a loyal dog. Painful, bitch."
+    },
+    "tv_american_dad_seasons": {
+      "title": "400 Roger Costumes",
+      "desc": "Roger changed 400 costumes, got drunk, got high, and saved the world. The best animation character."
+    },
+    "tv_king_of_hill_seasons": {
+      "title": "Propane and Propane Accessories",
+      "desc": "Yup. Mm-hmm. The life of simple rednecks from Texas without unnecessary fuss. Pure boomer joy."
+    },
+    "tv_archer_danger_zone": {
+      "title": "Danger Zone!",
+      "desc": "An alcoholic special agent with an Oedipus complex destroys everything he touches."
+    },
+    "tv_twilight_zone": {
+      "title": "Grandfather of TV Mystery",
+      "desc": "Black-and-white plot twists that make Black Mirror shyly smoke on the sidelines. 50s classic."
+    },
+    "tv_ahs_switch": {
+      "title": "Three Setting Changes",
+      "desc": "Evan Peters and Sarah Paulson are screaming again, and Ryan Murphy mixes stylish horror with total chaos."
+    },
+    "tv_twin_peaks_s3": {
+      "title": "Episode 8 Without Doping",
+      "desc": "Atomic explosion, black-and-white bugs, Dougie Jones, and \"Gotta light?\". David Lynch finally shit in everyone's brains."
+    },
+    "tv_inside_no9_twist": {
+      "title": "Twist at the End",
+      "desc": "One room, two actors, and a plot twist that leaves you sitting with your mouth open for ten minutes."
+    },
+    "tv_heroes_save_cheerleader": {
+      "title": "Save the Cheerleader",
+      "desc": "The first season is a legend and a masterpiece. Everything after — forget it like a bad dream, it never existed."
+    },
+    "tv_grimm_wesen": {
+      "title": "True Faces of Creatures",
+      "desc": "Wolves, creatures, and ancient books. Brothers Grimm fairy tales retold by the Mentals in the neighborhood."
+    },
+    "anime_ghibli_miyazaki": {
+      "title": "Grandpa Won't Hold Back the Pension",
+      "desc": "Holy spirits, a walking castle on chicken legs, and eating sweets until you puke. After this, you want to quit your job and live in the forest with the forest gods."
+    },
+    "anime_evangelion": {
+      "title": "Clap-Clap, Emo Kid!",
+      "desc": "Congrats, you watched a spinning pillar for 30 minutes while a depressed teen screamed, and everyone clapped at the end. You understood nothing but felt it."
+    },
+    "anime_cowboy_bebop": {
+      "title": "Smoky Space",
+      "desc": "See you, space cowboy… Now sit in an empty room to Space Lion and think about your worthless life."
+    },
+    "anime_trigun": {
+      "title": "Pacifist with a Machine Gun",
+      "desc": "A man with a 60 billion double-dollar bounty who just wants to eat donuts. Love and peace, bitch!"
+    },
+    "anime_gits_1995": {
+      "title": "Fight in Your Birthday Suit",
+      "desc": "Major Kusanagi doesn't even need clothes to blow your mind with musings on what a soul is in a world of wires."
+    },
+    "anime_akira": {
+      "title": "Goodbye, My Clutch!",
+      "desc": "Tetsuooooo! Kanedaaaaa! The legendary bike drift under the screams of a mutating brute."
+    },
+    "anime_perfect_blue": {
+      "title": "Paranoia Behind the Scenes",
+      "desc": "Nolan's thrillers smoke in the corner while the 3D brain of a pop singer melts from stalkers."
+    },
+    "anime_hellsing_ultimate": {
+      "title": "Nighttime Disinfector",
+      "desc": "\"Bitches from the Millennium battalion, heel!\" Tekken style, rivers of blood, and a sea of pathos."
+    },
+    "anime_samurai_champloo": {
+      "title": "Edo-Era Breakdance",
+      "desc": "Breakdancing with katanas, the stench of sake, and dumb arguments between a samurai and a hip-hopper."
+    },
+    "anime_fma_2003": {
+      "title": "Exchange Rate Not by the Central Bank",
+      "desc": "The version where the ending is a pure emotional wound and tears on a rainy bridge."
+    },
+    "anime_grave_fireflies": {
+      "title": "Emotional Cripple",
+      "desc": "The only thing worse than a bombing raid is watching this anime. You'll never put it on again, promise."
+    },
+    "anime_gantz": {
+      "title": "Let's Assemble a Puzzle from Meat",
+      "desc": "Naked girls, ugly aliens, a meat grinder, and a complete lack of morals."
+    },
+    "anime_monster": {
+      "title": "Doctor with a Savior Complex",
+      "desc": "Johan Liebert didn't even say a word, and half of Europe has already gone mad."
+    },
+    "anime_paranoia_agent": {
+      "title": "Sports Equipment Right to the Forehead",
+      "desc": "Social satire, flying hoodies, and mass psychosis. Satoshi Kon masterfully shat on your rose-colored glasses."
+    },
+    "anime_rurouni_kenshin": {
+      "title": "Dangerous Patient on the Loose",
+      "desc": "A whiny samurai turns into a ruthless daddy at the sight of enemies."
+    },
+    "anime_claymore": {
+      "title": "Unfinished Clinic",
+      "desc": "Monsters eat people, girls slash monsters, and the manga was never properly adapted to the end."
+    },
+    "anime_wolfs_rain": {
+      "title": "Wandering Orderlies",
+      "desc": "Snow, post-apocalypse, edgy wolves in human form, and endless fillers."
+    },
+    "anime_ergo_proxy": {
+      "title": "Philosophy Under Depression",
+      "desc": "Androids become self-aware, philosophize with Descartes quotes, and you sit in the dark trying to figure out what the fuck is going on."
+    },
+    "anime_one_piece": {
+      "title": "One Piece",
+      "desc": "Endure 1000+ episodes to find out what the One Piece is."
+    },
+    "anime_hxh": {
+      "title": "Grandpa's Sciatica",
+      "desc": "Togashi went off to treat his back again, and you were left crying over the off-screen and Gon's depression."
+    },
+    "anime_mha": {
+      "title": "Eat My Hair",
+      "desc": "\"Plus Ultra!\". Eat my hair and go to the trauma ward."
+    },
+    "anime_demon_slayer": {
+      "title": "Water Breathing",
+      "desc": "Plot on half an A4 page, but the water breathing looks better than your wedding."
+    },
+    "anime_jujutsu_kaisen": {
+      "title": "Rotten Finger",
+      "desc": "The kid ate an ancient dried fruit and became a vessel of evil."
+    },
+    "anime_fairy_tail": {
+      "title": "Power of Friendship",
+      "desc": "You got beaten to a pulp, but you remembered the guild, turned on the dragon roar, and wrote the enemy into the textures."
+    },
+    "anime_jojo": {
+      "title": "Pathos Flex",
+      "desc": "Two-meter muscular men in latex flex to Italo-disco and fight with spirits."
+    },
+    "anime_black_clover": {
+      "title": "Vocal Strain",
+      "desc": "Asta screams as if he's being cut without anesthesia."
+    },
+    "anime_magi": {
+      "title": "Eastern Sheikh",
+      "desc": "Aladdin and Alibaba do Eastern stuff, boobs, magic, and economic reforms."
+    },
+    "anime_seven_deadly_sins": {
+      "title": "Paint Render",
+      "desc": "Escanor smacks people in the sun, and in season 3 the frames were drawn on a knee."
+    },
+    "anime_dr_stone": {
+      "title": "Crafting from Shit",
+      "desc": "Everyone turned to stone, but the main nerd rebuilds technology from scratch."
+    },
+    "anime_fire_force": {
+      "title": "Sound Barrier",
+      "desc": "The sound effects of the hits here are like a grenade exploding nearby."
+    },
+    "anime_ippo": {
+      "title": "Dempsey Roll",
+      "desc": "You got inspired, did 5 push-ups, ran out of breath, and went back to eating dumplings."
+    },
+    "anime_haikyuu": {
+      "title": "Jump Over the Net",
+      "desc": "Schoolkids fight over a volleyball with the pathos of ancient gods."
+    },
+    "anime_kuroko": {
+      "title": "Cheating Basketball",
+      "desc": "One throws across the whole court, the second is invisible, the third enters the \"Zone\"."
+    },
+    "anime_blue_exorcist": {
+      "title": "Rebellion Against the Devil",
+      "desc": "Teenage rebellion against hell with blue flames and a pathos sword."
+    },
+    "anime_record_ragnarok": {
+      "title": "Slideshow to Death",
+      "desc": "Zero animation, frames change once a minute, but the testosterone level blows the fuses."
+    },
+    "anime_one_punch_man": {
+      "title": "Bald Cape",
+      "desc": "The bald cape breaks shonen laws in 0.1 seconds while worrying about beef discounts."
+    },
+    "anime_shaman_king": {
+      "title": "Look Around",
+      "desc": "Spirits bond with the disembodied, and Yoh Asakura just wants to lie on the grass and listen to his player."
+    },
+    "anime_fate_ubw": {
+      "title": "Sword Spam",
+      "desc": "Archer throws swords, Shirou yells about justice, and Saber eats food for three."
+    },
+    "anime_rezero": {
+      "title": "PTSD from a Blue-Haired Maid",
+      "desc": "Die 500 times in a row and catch an existential shock. The truck-kun sent you to a fairy tale, but instead of a harem you got PTSD, torture and cultists."
+    },
+    "anime_slime": {
+      "title": "Communism for Slimes",
+      "desc": "Die from a thug's knife and be reborn as an all-powerful slime. You're now blue goo without balls, but you built communism for wolves and orcs."
+    },
+    "anime_shield_hero": {
+      "title": "Lawyer of the Raccoon Slave",
+      "desc": "Take a plank in your hands and get framed in the very first episode."
+    },
+    "anime_realist_hero": {
+      "title": "Middle Manager in Fantasy",
+      "desc": "Conquer the kingdom not with a sword, but with an annual tax report. Economics, bitch!"
+    },
+    "anime_emminence_shadow": {
+      "title": "Sigma-Schizophrenic",
+      "desc": "Yell \"I... AM... ATOMIC!\" with the most serious face possible. The guy plays a mega-edgy superhuman, makes up crazy conspiracies on the fly, and they TURN OUT TO BE TRUE."
+    },
+    "anime_slime_300": {
+      "title": "300 Years of Chilling",
+      "desc": "Die from office overwork and chill on a farm for three centuries. The dream of any tired sysadmin."
+    },
+    "anime_campfire_cooking": {
+      "title": "Fantasy Boss Food Delivery",
+      "desc": "Summon a mythical wolf with the smell of roasted pork from an online store."
+    },
+    "anime_ngnl": {
+      "title": "Ten Years of Waiting",
+      "desc": "Beat a god at chess and grow old waiting for season 2."
+    },
+    "anime_spider": {
+      "title": "Red-Eyed Spider Hikikomori",
+      "desc": "Reincarnate as an eight-legged creature at the bottom of the shittiest dungeon."
+    },
+    "anime_uncle": {
+      "title": "SEGA Fan from a Coma",
+      "desc": "Lie as a vegetable for 17 years and return with imba magic. The base for old-timers."
+    },
+    "anime_cautious_hero": {
+      "title": "Level 80 Paranoid",
+      "desc": "Nuke the weakest slime with an atom bomb \"just in case\"."
+    },
+    "anime_faraway_paladin": {
+      "title": "Raised by a Crypt",
+      "desc": "Grow up under the wing of a ghost, a skeleton and a mummy."
+    },
+    "anime_k_on": {
+      "title": "Tea Club Without a Single Note",
+      "desc": "Drink tea with sweets instead of band practice. Zero plot, almost no music, but your endorphins broke the roof."
+    },
+    "anime_clannad": {
+      "title": "Season 2 Depression",
+      "desc": "Watch the sequel and hide under a blanket for a month. Started as a vanilla harem, ended as harsh adult reality."
+    },
+    "anime_umaru": {
+      "title": "Orange Parasite Ball",
+      "desc": "Put on hamster pajamas, open chips and go into deep degradation."
+    },
+    "anime_rent_a_girlfriend": {
+      "title": "Sponsor of Paid Girlfriends",
+      "desc": "Spend all your savings on renting virtual dates. The main character is a perfect cuck and master of fuck-ups."
+    },
+    "anime_kaguya": {
+      "title": "Intellectual Schizo in Love",
+      "desc": "Set up a chess-tournament-level multi-move to get a date. \"O kawaii...\"."
+    },
+    "anime_nichijou": {
+      "title": "Principal vs. Deer",
+      "desc": "Watch the school principal fight a forest animal in a supermarket."
+    },
+    "anime_your_lie_in_april": {
+      "title": "Bucket of Tears to the Violin",
+      "desc": "Cry to classical music and break your own heart. Spring, sakura and incurable drama."
+    },
+    "anime_silent_voice": {
+      "title": "Bullying and Redemption",
+      "desc": "Realize what a bastard you were in school and try to fix it. Your soul is torn to shreds."
+    },
+    "anime_violet_evergarden": {
+      "title": "A Letter for One Kidney Punch",
+      "desc": "Watch a weapon-girl learn to empathize with people. The animation by KyoAni looks more expensive than your apartment."
+    },
+    "anime_kokoro_connect": {
+      "title": "Swapping Bodies Like Gloves",
+      "desc": "Swap bodies with classmates at the most inappropriate moment. The perfect test for friendship and psyche."
+    },
+    "anime_tokyo_ghoul": {
+      "title": "What's 1000 Minus 7?",
+      "desc": "Crack your fingers to the iconic Unravel opening. Depression grandpa, white hair and cannibalism with coffee."
+    },
+    "anime_psycho_pass": {
+      "title": "Checkup at Sibyl",
+      "desc": "Pass the crime coefficient scan at the local AI. You can be turned into mincemeat for being an anxious introvert."
+    },
+    "anime_terra_formars": {
+      "title": "Martian Gym",
+      "desc": "Watch mutated cockroach-bros cause chaos on Mars. Brutal and fucked up."
+    },
+    "anime_another": {
+      "title": "Phobia of Pointed Umbrellas",
+      "desc": "Catch a panic attack from ordinary stationery. Schoolkids die more elaborately than flies in an insectarium."
+    },
+    "anime_school_days": {
+      "title": "Legendary Nice Boat",
+      "desc": "Watch the love triangle to the bloody finale with a boat. A lesson for dogs!"
+    },
+    "anime_akame_ga_kill": {
+      "title": "Game of Thrones, Japanese Style",
+      "desc": "Get attached to characters so the writers can kill them all off. Everyone dies."
+    },
+    "anime_future_diary": {
+      "title": "Yandere Control with an Axe",
+      "desc": "Start a relationship with a psychopath who has a diary about you on her smartphone. Love is evil, especially with a cleaver."
+    },
+    "anime_deadman_wonderland": {
+      "title": "Meat Amusement Park",
+      "desc": "Fight with your own blood in a maximum-security prison. Fun holidays in the zone."
+    },
+    "anime_inuyashiki": {
+      "title": "Bang-Bang-Bang!",
+      "desc": "Watch a cyborg grandpa do good while a schoolboy does evil with his finger. The wildest techno-thriller about a grandpa with lasers in his ass."
+    },
+    "anime_promised_neverland_s1": {
+      "title": "Season 2 Does Not Exist",
+      "desc": "Find out the terrible secret of a cozy orphanage. (And we don't talk about season 2, it never happened!)."
+    },
+    "anime_dxd": {
+      "title": "Boobs as an Engine of Progress",
+      "desc": "The guy became a powerful demon purely to grope Rias Gremory's breasts. The greatest motivation in human history."
+    },
+    "anime_to_love_ru": {
+      "title": "Gravity Is My Bitch",
+      "desc": "The laws of physics break every second so the main character falls exclusively into anatomically interesting places."
+    },
+    "anime_demon_lord": {
+      "title": "Demon Lord-Sodomite Against His Will",
+      "desc": "The nerd got stuck in his character's body and is forced to play the lord-sodomite. Fanservice drips right onto the keyboard."
+    },
+    "anime_interspecies": {
+      "title": "Brothel Inspector",
+      "desc": "The anime that got banned on almost all streaming services for being too genius. A guide to the nightlife of fantasy worlds."
+    },
+    "anime_ao_chan": {
+      "title": "Algebra vs Lust",
+      "desc": "Dad is an erotic novel writer, and now his daughter's head is a mess from any touch of a boy. Horniness level 100."
+    },
+    "anime_eromanga": {
+      "title": "Family Ties Are No Obstacle",
+      "desc": "\"She's not my blood sister, so it's fine!\". The quintessence of Japanese ecchi trash that you can't tear yourself away from."
+    },
+    "anime_trinity_seven": {
+      "title": "Undressing Magic",
+      "desc": "The main character is the only guy in ecchi anime who is NOT shy about boobs and openly says he wants them all."
+    },
+    "anime_uzaki": {
+      "title": "SUGOI DEKAI!",
+      "desc": "She's annoying, she yells, she keeps you from sleeping, but her curves break any argument. SUGOI DEKAI!"
+    },
+    "anime_domestic_girlfriend": {
+      "title": "Santa Barbara, Japanese Style",
+      "desc": "Japanese Santa Barbara. Inches of Spanish shame, cheating, tears and the best opening in history (Crying for Rain)."
+    },
+    "anime_shinmai_maou": {
+      "title": "Hentai That Slipped onto TV",
+      "desc": "It's literally hentai that accidentally slipped onto regular television disguised as a fantasy action. The physics of boobs reached the intergalactic level."
+    },
+    "anime_paprika": {
+      "title": "Sleep of Reason",
+      "desc": "Watch \"Paprika\" and realize that the sleep of reason produces not only monsters, but also red pepper shakers."
+    },
+    "rewatch_first": {
+      "title": "Rewatcher",
+      "desc": "Log your first rewatch."
+    },
+    "rewatch_5_same": {
+      "title": "Movie Masochist",
+      "desc": "Rewatch one title 5 times."
+    },
+    "rewatch_10_same": {
+      "title": "Eternal Loop",
+      "desc": "Rewatch one title 10 times."
+    },
+    "rewatch_50_total": {
+      "title": "Memory Collector",
+      "desc": "Log 50 rewatches."
+    },
+    "tv_v141_seinfeld_no_soup": {
+      "title": "No Soup for You!",
+      "desc": "Sit through all nine seasons about four grown adults who can't share a parking spot. Remember the house rules: no soup for you, and don't eat before bed — you're not eating anyway."
+    },
+    "tv_v141_crown_duty": {
+      "title": "Duty Over Common Sense",
+      "desc": "The British crown spends decades handling every family scandal with nothing but silence and tea — and you've watched all of it. Compared to them, your relatives are a dream. Duty above all — even above common sense."
+    },
+    "tv_v141_severance_lamp": {
+      "title": "Lamp, Please",
+      "desc": "Sit through both seasons in a windowless office and learn that the dream job looks exactly like this. Your innie is begging for a day off while your outie can't remember where he works. Lamp, please."
+    },
+    "tv_v141_barry_hamlet": {
+      "title": "Hamlet with a Gun",
+      "desc": "A hitman from Ohio moves to LA to study acting — and gets stuck between the stage and the underworld. Be honest — would you cast him? Yeah, me too. He's really trying."
+    },
+    "tv_v141_curb_pretty_good": {
+      "title": "Pretty, Pretty, Pretty Good",
+      "desc": "Spend twelve seasons watching Larry annoy everyone on Earth over nothing — then realize with horror that he is you. Pretty, pretty, pretty good. Okay, pretty, pretty, pretty, pretty good."
+    },
+    "tv_v141_veep_jonah": {
+      "title": "Anyone but Jonah",
+      "desc": "For seven seasons, top-shelf politicians eat each other alive for a promotion without ever blushing. By the end you'd vote for anyone. Anyone. Just not Jonah."
+    },
+    "tv_v141_mad_men_pitch": {
+      "title": "One More Pitch, On the Rocks",
+      "desc": "For seven seasons Don Draper sells happiness, whiskey and toasters — and suddenly you're pitching slogans for your own coffee mug. You now resemble a man in a perfect suit who's forgotten his kids' names. Worth it?"
+    },
+    "tv_v141_west_wing_walk": {
+      "title": "Walk Fast, Talk Smart",
+      "desc": "White House staffers sprint down hallways at the speed of wit while casually deciding the fate of the world — and you're right there with them. Now you can't even walk to the bathroom normally: only briskly, with a folder and 'What's next?' on your lips."
+    },
+    "tv_v141_six_feet_grocer": {
+      "title": "The Family Funeral Business",
+      "desc": "Five seasons inside a family funeral home where death isn't an ending, it's just another reason to argue at dinner. Coffins, tears, sarcasm and a final montage that will burn you to the ground. Turns out even death can be cosy."
+    },
+    "tv_v141_deadwood_swear": {
+      "title": "Swearing, But Make It Shakespeare",
+      "desc": "A gold-rush town builds civilization out of mud, blood and the most inventive swearing in HBO history — and you heard every word. After this, your road-rage vocabulary sounds like a kindergarten recital. Feel free to let loose here."
+    },
+    "tv_v141_boardwalk_nucky": {
+      "title": "Dry Law, Wet Nucky",
+      "desc": "Nucky Thompson dodges Prohibition with more elegance than any of his suits could muster — and you just sit there taking notes. Booze flows like a river, taxes get skipped and his conscience is locked in a safe. Be like Nucky — at least when it comes to the dress code."
+    },
+    "tv_v141_schitts_ew_david": {
+      "title": "Ew, David!",
+      "desc": "A rich family loses everything and learns to live in a motel where David's eyebrows get more screen time than the plot. After this, your own budget holidays feel like a spa. Ew!"
+    },
+    "tv_v141_arrested_never_nude": {
+      "title": "Never Nude",
+      "desc": "The Bluths lose their money, their dignity and a few hands, while Tobias paints himself blue and forbids any questions about his cutoffs. There's always money in the banana stand. Not in yours, though."
+    },
+    "tv_v141_atlanta_teddy": {
+      "title": "Rap, Woods, and Teddy Perkins",
+      "desc": "Earn hustles for his cousin's paycheck while the show keeps morphing into horror, then a cowboy road movie. After the Teddy Perkins episode, you'll never open the door to a stranger with a piano. Especially not in a white suit."
+    },
+    "tv_v141_derry_sister_michael": {
+      "title": "Sister Michael Is Tired",
+      "desc": "Derry's schoolgirls and one stray English lad stumble from one disaster into the next while Sister Michael watches with the face of a woman serving her final day on Earth. You've learned the truth: Catholic school isn't about prayers, it's about survival."
+    },
+    "tv_v141_penguin_fedora": {
+      "title": "The Penguin (Not the Cute Kind)",
+      "desc": "While Batman's out of office, Oswald Cobblepot takes over Gotham. Umbrella, fedora, immaculate tailoring and some very dangerous ambition. The Iceberg Lounge will never feel cosy again."
+    },
+    "tv_v141_tv_count_1": {
+      "title": "Background Noise",
+      "desc": "One show in your library and you've already saved it for later without pressing play. Great start. Now just don't add a second one until you've finished the first. Yeah, right."
+    },
+    "tv_v141_tv_count_3": {
+      "title": "Three, All Saved for Later",
+      "desc": "Three shows in your library. One you're watching, one's 'for background noise', and the third just sits there unopened, judging you. In a month, all three will still be there."
+    },
+    "tv_v141_tv_count_5": {
+      "title": "The Couch Files a Complaint",
+      "desc": "Five shows in the library. Time to admit you're not the 'just one episode before bed' type. Your couch has memorized the shape of your arse, and the kettle now boils on its own."
+    },
+    "tv_v141_tv_count_7": {
+      "title": "Seven Shows, Zero Free Evenings",
+      "desc": "Seven shows, zero free evenings. Your 'weekend list' looks very respectable for something you're never actually going to open. We'll check on Friday."
+    },
+    "tv_v141_tv_count_12": {
+      "title": "Twelve Pilots, No Landings",
+      "desc": "Twelve shows. You can rank every pilot from 'not bad' to 'asleep by minute five'. Honestly, nobody has made it to season two yet."
+    },
+    "tv_v141_tv_count_15": {
+      "title": "Fifteen Shows, Still 'Not a Series Person'",
+      "desc": "Fifteen shows in the library. You call it a collection; your memory calls it 'stuff I meant to watch'. Inviting friends over now means three hours of debating what to put on."
+    },
+    "tv_v141_tv_count_20": {
+      "title": "Twenty Unopened Universes",
+      "desc": "Twenty shows. That's no longer a list — it's a small TV network in your pocket. Some of these you're saving for retirement, fully convinced you'll have time then."
+    },
+    "tv_v141_tv_count_25": {
+      "title": "Twenty-Five Channels of Denial",
+      "desc": "Twenty-five shows in the library. You now say 'I'll check it out sometime' about things you meant to watch three years ago. The 'later' list is the size of a TV network, and you're still deciding where to start."
+    },
+    "tv_v141_tv_count_30": {
+      "title": "Thirty Shows, One-Person Network",
+      "desc": "Thirty shows. You stopped asking 'what should I watch' long ago — the question is now 'what did I forget to add?'. Producers would weep with joy if they knew how much you plan to get through."
+    },
+    "tv_v141_tv_count_40": {
+      "title": "Forty Shows, No Weekends Left",
+      "desc": "Forty shows. You no longer remember what an evening without an episode looks like. Your 'just one more and then bed' has become a whole new time zone, and your alarm clock has accepted its fate."
+    },
+    "tv_v141_tv_count_75": {
+      "title": "Seventy-Five — It's a Lifestyle Now",
+      "desc": "Seventy-five shows. That's not a hobby, it's a small TV channel with one viewer. Your mission is to finish at least one — and no, three episodes don't count as finishing."
+    },
+    "tv_v141_tv_count_100": {
+      "title": "One Hundred Shows, One Couch",
+      "desc": "One hundred shows in the library. The couch has survived a hundred pilots; it'll survive another binge. You used to recommend things to friends — now you just silently point them to your profile."
+    },
+    "tv_v141_tv_count_200": {
+      "title": "Two Hundred Shows, No Life",
+      "desc": "Two hundred shows. You can no longer tell where your watchlist ends and your biography begins. People ask how you're doing, and the only thing on your mind is a title card: 'To be continued.'"
+    },
+    "tv_v141_tv_count_400": {
+      "title": "Four Hundred — You're Not a Viewer Anymore",
+      "desc": "Four hundred shows in your library. You're not a viewer anymore; you're a one-man ministry of television. If someone asks what to watch tonight, you'll just silently open the list and read it to them till morning."
+    },
+    "tv_v141_tv_completed_1": {
+      "title": "Credits, Curtain, Freedom",
+      "desc": "One show watched all the way to the end: no 'later', no fast-forwarding, no 'I'll start from season two'. A nearly historic event. Remember, you're allowed to start something else now."
+    },
+    "tv_v141_tv_completed_2": {
+      "title": "Two Finished? That's Rare",
+      "desc": "Two shows watched to the end and you still haven't drowned in endless pilots. The second finale isn't a reason to start a third at 2 a.m. Ha, who am I kidding."
+    },
+    "tv_v141_tv_completed_5": {
+      "title": "Five Finales, Five Wounds",
+      "desc": "Five shows finished. Each finale took a piece of your soul, and you've already forced your theories on someone who hasn't watched a single episode. An empty evening can only be cured by a new pilot. That's the cycle."
+    },
+    "tv_v141_tv_completed_10": {
+      "title": "A Perfect Ten (With Credits)",
+      "desc": "Ten shows fully finished. You now know the difference between a finale and a 'finale with a caveat', and chats with friends feel like a TV studies exam. Next step: watch something that wraps up in a single evening."
+    },
+    "tv_v141_tv_completed_20": {
+      "title": "Twenty Closed Gestalts",
+      "desc": "Twenty shows completed. You don't start series anymore — you close them. Like a therapist, only cheaper and with popcorn. Some patients die, sure, but that's part of the plot."
+    },
+    "tv_v141_tv_completed_35": {
+      "title": "Thirty-Five Finales and Zero Spoilers",
+      "desc": "Thirty-five shows. You've mastered saying 'nah, I don't really watch TV' and then listing thirty-five of them. You still remember how at least half of them ended. Remarkable memory, all things considered."
+    },
+    "tv_v141_tv_completed_50": {
+      "title": "Fifty Shows Put to Rest",
+      "desc": "Fifty completed series. You've reached a Zen calm about 'to be continued': barely anything in life ends properly anyway. At least now you know a new show always waits after even the worst ending."
+    },
+    "tv_v141_tv_completed_75": {
+      "title": "Seventy-Five — That's a Statistic",
+      "desc": "Seventy-five shows completed. You've long mastered saying 'I'm not really a TV person' while casually naming eight hundred episodes. End credits aren't an ending for you now — they're a habit. And a reason to find the next one."
+    },
+    "tv_v141_tv_completed_100": {
+      "title": "One Hundred Shows. Curtain.",
+      "desc": "One hundred shows watched to the end. This isn't viewing anymore; it's an autopsy of television: a hundred rises, a hundred cliffhangers, a hundred botched finales. And you still believe the next show will be better."
+    },
+    "tv_v141_tv_completed_150": {
+      "title": "One Hundred and Fifty Closed Brackets",
+      "desc": "One hundred and fifty completed shows — that's a profession now. You could lecture on screenwriting based on your viewing history alone. Or just sit in silence while the credits roll in your head. You've earned it."
+    },
+    "tv_v141_tv_episodes_100": {
+      "title": "One Hundred Episodes — Just a Warm-Up",
+      "desc": "One hundred marked episodes — that's no longer 'just one before bed'. Around fifty hours, a slight numbness in your lower back and a growing list of 'should check that out'. It only gets bigger from here."
+    },
+    "tv_v141_tv_episodes_500": {
+      "title": "Five Hundred Episodes, One Person",
+      "desc": "Five hundred episodes watched. Watch them back to back, no sleep and no breaks, and you'd spend nearly two weeks in other people's stories. You didn't do that. Yet."
+    },
+    "tv_v141_tv_episodes_1000": {
+      "title": "A Thousand and One Episodes",
+      "desc": "One thousand episodes watched. Enough to retell War and Peace one episode at a time. People have started asking if you're really okay. You answer: 'Fine, don't interrupt, the episode isn't over.'"
+    },
+    "tv_v141_tv_episodes_2500": {
+      "title": "Two and a Half Thousand Episodes",
+      "desc": "Two and a half thousand episodes is about forty days of nonstop watching. You could have grown a beard if you didn't shave between seasons. Instead you've got slightly puffy eyes and a firm belief that 'there's more where that came from'."
+    },
+    "tv_v141_tv_episodes_5000": {
+      "title": "Five Thousand Episodes — You Are Television",
+      "desc": "Five thousand marked episodes. You're no longer watching shows; you're watching a chronicle of your own life, just better edited. If they paid you a buck per episode you'd be rich. Instead you've got a very long list and slightly worse eyesight."
+    },
+    "tv_v141_tv_seasons_10": {
+      "title": "The Season Leaked",
+      "desc": "Ten completely watched seasons. You were only going to watch one episode, right? Now there are ten seasons behind you and a dent in the couch in the exact shape of your backside. Science has no explanation."
+    },
+    "tv_v141_tv_seasons_25": {
+      "title": "Twenty-Five Seasons of Experience",
+      "desc": "Twenty-five completely watched seasons. With a résumé like that you could be hired as 'person who knows how it all ends'. No annual leave though — you're already on it."
+    },
+    "tv_v141_tv_seasons_50": {
+      "title": "Fifty Full Seasons",
+      "desc": "Fifty seasons, every episode ticked. You can hear commercial breaks in your head even though you're watching without ads. Doctors can't yet guarantee this is reversible — but you don't want to go back."
+    },
+    "tv_v141_tv_seasons_100": {
+      "title": "One Hundred Seasons Deep",
+      "desc": "One hundred seasons, fully watched. That's no background show anymore — that's a second job with no pay and a much more demanding boss. If each finished season earned a diploma, you'd have a doctorate by now."
+    },
+    "tv_v141_tv_seasons_200": {
+      "title": "Two Hundred Seasons?!",
+      "desc": "Two hundred completely watched seasons. You could already rewatch them all a second time, but there are still two hundred more ahead of you. And no, you still haven't picked what to watch next."
+    },
+    "movie_v141_fight_club_soap": {
+      "title": "The First Rule",
+      "desc": "Make it to the end and mentally shake Tyler's hand. Then squint suspiciously at your soap dish. You're not going to tell anyone about this, right?"
+    },
+    "movie_v141_inception_top": {
+      "title": "The Top Is Still Spinning",
+      "desc": "The crew goes into a dream inside a dream inside a dream until you can't remember where you are. Does the top fall? You'll never know. Now you doubt everything, including your own name."
+    },
+    "movie_v141_interstellar_years": {
+      "title": "Call Back in Seven Years",
+      "desc": "One hour on Miller's planet turns into seven years back home — and the first thing you do is check how long your viewing session has taken. You sit down at forty and get up at fifty. And yes, call your daughter."
+    },
+    "movie_v141_pulp_royale": {
+      "title": "Royale with Cheese",
+      "desc": "Pulp Fiction is watched — now spend a week explaining that in Paris they call a Quarter Pounder a 'Royale with Cheese'. Uma Thurman's dancing in your head, your burger's gone cold and the briefcase stays shut. Don't open it."
+    },
+    "movie_v141_gump_shrimp": {
+      "title": "Life Is a Box of Shrimp",
+      "desc": "You've heard the one about the box of chocolates. Now prepare for shrimp, shrimp gumbo and shrimp Provençal. Watch it to the end and let out a single tear at a man running across America for no reason."
+    },
+    "movie_v141_shawshank_pipe": {
+      "title": "Crawl to Freedom",
+      "desc": "Andy acts as if nothing's happening for twenty years, then crawls through a pipe into the best day of his life. Hope is a good thing. The smell afterwards is not. Freedom, though? Absolutely."
+    },
+    "movie_v141_godfather_cannoli": {
+      "title": "Leave the Gun. Take the Cannoli.",
+      "desc": "Don Corleone settles everything with a look, and his sons settle everything with a gun and some pasta. After this you won't accept spaghetti without sauce or a family without a plan. Leave the gun. Take the cannoli."
+    },
+    "movie_v141_dark_knight_serious": {
+      "title": "Why So Serious?",
+      "desc": "The Joker burns a mountain of cash, wrecks a convoy and delivers his signature line — and you catch yourself thinking the psycho is more likeable than the whole Gotham police force. Why so serious?"
+    },
+    "movie_v141_seven_box": {
+      "title": "What's in the Box?!",
+      "desc": "Those final frames where Mills finds out what's in the box and you find out that thrillers don't always get a happy ending. Now every courier at your door sets off a small panic. What's in the box?"
+    },
+    "movie_v141_silence_chianti": {
+      "title": "Fava Beans and a Nice Chianti",
+      "desc": "Clarice hunts one maniac with the help of the politest cannibal in cinema history. Dinner after the movie? No liver, no fava beans, and maybe skip the Chianti too."
+    },
+    "movie_v141_jurassic_life": {
+      "title": "Life Finds a Way",
+      "desc": "Dinosaurs leave their cages while highly educated people insist everything is under control. You haven't trusted a theme park since, and you look at chickens with suspicion. Life, uh, finds a way."
+    },
+    "movie_v141_titanic_door": {
+      "title": "There Was Room on That Door",
+      "desc": "The biggest ship in the world goes down, and you argue for an hour about whether Jack could've fit on that door. Scientists have run the numbers, but don't give up: your movie, your physics. There was enough room."
+    },
+    "movie_v141_truman_sea": {
+      "title": "Exit to the Sea",
+      "desc": "The nicest man on television realizes the whole world is a set. By the finale you're ready to bow to your TV and sail away. Good morning, and in case I don't see ya: good afternoon, good evening and good night."
+    },
+    "movie_v141_lebowski_opinion": {
+      "title": "Yeah, Well, That's Just, Like, Your Opinion, Man",
+      "desc": "Get a rug, pour a White Russian and stop caring about everything. The rug wasn't yours anyway — details. Ever since, you call everybody 'dude' and wear your bathrobe with dignity."
+    },
+    "movie_v141_no_country_coin": {
+      "title": "Call It",
+      "desc": "The tensest coin-flip conversation in cinema history — and you never argue with a cashier again. Anton Chigurh has already decided what to do with you. He just hasn't said it yet. The coin doesn't lie."
+    },
+    "movie_v141_whiplash_tempo": {
+      "title": "Not My Tempo",
+      "desc": "Fletcher screams 'Not my tempo!' and hurls a chair at a kid who only wants more. Afterwards you can't stop tapping the table and you're scared of your own metronome. One question: are you the drummer or the one crying in the corner?"
+    },
+    "movie_v141_parasite_smell": {
+      "title": "It's the Smell",
+      "desc": "A poor family moves into a rich mansion, and everything goes to hell over one smell. It's cosy, it's delicious, and by the finale you can still smell the basement. You've started sniffing every new person. That's what class war smells like."
+    },
+    "movie_v141_eeaao_hotdog": {
+      "title": "Hot Dog Fingers",
+      "desc": "A multiverse where people have hot dogs for fingers, rocks get subtitles and you just want to finish your taxes. Cry at the end, then glue googly eyes to everything in sight. Everything Everywhere All at Once isn't about you. It is you."
+    },
+    "movie_v141_oppenheimer_death": {
+      "title": "Now I Am Become Death",
+      "desc": "Sit through three hours of talk about atoms, walk out feeling like you personally built the bomb, and spend the whole ride home eyeing the sky. The only blockbuster that makes your popcorn taste radioactive. You only wanted to see a pretty explosion."
+    },
+    "movie_v141_barbie_kenough": {
+      "title": "I'm Kenough",
+      "desc": "Ken discovers the patriarchy while Barbie finds out the world doesn't spin around a pink dream. Now you know what it's like to be Ken: living in your friend's shadow and shining anyway. Yes, you are Kenough."
+    },
+    "movie_v141_spiderverse_jump": {
+      "title": "Don't Think, Just Jump",
+      "desc": "Miles finally steps off a skyscraper — and you believe you can too. The style is so gorgeous your eyes can't keep up and the soundtrack stays stuck in your head. Then try climbing a wall. You never know what your bloodline's been hiding."
+    },
+    "movie_v141_memento_tattoo": {
+      "title": "Wait, What Did I Watch?",
+      "desc": "Catch the film backwards, then forget you watched it and enjoy it twice. The tattoo on your chest says: don't trust yourself. You've checked — the tattoo's gone and the case is still unsolved."
+    },
+    "movie_v141_movies_count_1": {
+      "title": "First in Line",
+      "desc": "One movie in your library is already enough to say you're 'into film'. Now just wait for the evening when you finally press play. We believe in you."
+    },
+    "movie_v141_movies_count_3": {
+      "title": "Three Movies — That's an Alibi",
+      "desc": "Three films in your library. Enough to confidently recommend things to friends without ever verifying them. Feeling like a film expert already? Slow down."
+    },
+    "movie_v141_movies_count_5": {
+      "title": "Five — Almost a Video Store",
+      "desc": "Five films on the shelf. All that's missing is a handwritten cassette label and a sign on the door: 'Screening at 6 p.m.' You already feel like the owner of a small but proud video rental shop."
+    },
+    "movie_v141_movies_count_20": {
+      "title": "Twenty — No Longer an Accident",
+      "desc": "Twenty films in the library. There's a favourite genre now, a favourite director and one film you regret adding at all. That's how taste forms. Or a list of things you didn't like."
+    },
+    "movie_v141_movies_count_25": {
+      "title": "Twenty-Five for the Couch",
+      "desc": "Twenty-five films. You've started sorting people into those who've seen it and those you can't talk to. For now you're just a person with an ambitious list and very selective memory."
+    },
+    "movie_v141_movies_count_75": {
+      "title": "Seventy-Five and Not One Review",
+      "desc": "Seventy-five films in your library and still nobody to discuss them with. At least you've mastered the answer to 'so what's it about?': 'Well, you kind of have to see it.' Brilliant. Carry on."
+    },
+    "movie_v141_movies_count_400": {
+      "title": "Four Hundred Films and a Wednesday Film Club",
+      "desc": "Four hundred films in your library. You could lecture on Italian neorealism having seen at most two of them. Your memory holds all the titles, though, and your face holds the eternal exhaustion of hearing 'recommend me something'."
+    },
+    "movie_v141_movies_count_600": {
+      "title": "Six Hundred and You've Stopped Counting",
+      "desc": "Six hundred films. You no longer remember what you added — you just trust that you'll like it. Either that's love of cinema or an early hoarding disorder. No signs of stopping have been detected."
+    },
+    "movie_v141_movies_count_1200": {
+      "title": "1,200 — That's a Film Archive",
+      "desc": "One thousand two hundred films in your library. The Ministry of Culture doesn't know it has competition yet. You're not watching cinema anymore — you're curating it. And yes, your favourite film is the same one it's been for ten years."
+    },
+    "movie_v141_movies_completed_1": {
+      "title": "You Actually Reached the Credits",
+      "desc": "One film watched all the way through, from first frame to last credit, without fast-forwarding through the kiss. Your conscience is quiet for the first time in ages. Enjoy it — the next two hundred will be harder."
+    },
+    "movie_v141_movies_completed_10": {
+      "title": "Ten — And Not a Single Series",
+      "desc": "Ten feature films watched to the end. You can sit through more than an hour without reaching for your phone. Sure, there's a list of seventy more spinning in your head, but that's a different disease."
+    },
+    "movie_v141_movies_completed_50": {
+      "title": "Fifty to the Final Frame",
+      "desc": "Fifty films, conscience clear. You've seen more than your average YouTube reviewer — only you did it out of love, not for money. Or because there was nothing else to do all winter."
+    },
+    "movie_v141_movies_completed_200": {
+      "title": "Two Hundred Completed. Seriously?",
+      "desc": "Two hundred films seen through. By now you could have finished two directing courses. Instead you're on the couch still calling yourself an amateur. Modesty is a virtue, I suppose."
+    },
+    "movie_v141_movies_rated_1": {
+      "title": "Verdict Delivered",
+      "desc": "For the first time, you've passed judgement on a film: stars, hearts or numbers, doesn't matter. You rated somebody's hard work with one tap and you feel a bit like a critic. No Oscar for you, but the aftertaste lingers."
+    },
+    "movie_v141_movies_rated_25": {
+      "title": "Twenty-Five Ratings",
+      "desc": "Twenty-five films have received your utterly subjective verdict. One got a ten, one got a well-deserved one, one got a random tap. Either way, you're already more dangerous than half the critics."
+    },
+    "movie_v141_movies_rated_100": {
+      "title": "One Hundred Ratings",
+      "desc": "One hundred films rated. You now give high marks to old arthouse films and a lazy two to the trendy blockbuster. Your scale stopped being linear long ago, but who cares apart from you?"
+    },
+    "movie_v141_movies_rated_300": {
+      "title": "Three Hundred Verdicts",
+      "desc": "Three hundred films rated. You could launch your own review site, but instead you just slap down another number and go to bed. In your head lives a private ranking nobody can dispute."
+    },
+    "movie_v141_runtime_total_1440": {
+      "title": "Twenty-Four Hours in the Dark",
+      "desc": "A full twenty-four hours spent in films. Not in a row, obviously — you're not a lunatic. Altogether, you've simply lived one whole day of your life inside a movie, and you don't regret a second."
+    },
+    "movie_v141_runtime_total_10000": {
+      "title": "Ten Thousand Minutes in the Dark",
+      "desc": "Nearly a hundred and seventy hours, or a week of continuous cinema. You could've learned a language in that time. Instead you know exactly how to sit through the credits without falling asleep."
+    },
+    "movie_v141_runtime_total_50000": {
+      "title": "Thirty-Five Days Hugging the Screen",
+      "desc": "Fifty thousand minutes of viewing is roughly thirty-five days of non-stop cinema. If movies were a job, you'd have earned a holiday long ago. But what holiday — look how much is still on your list."
+    },
+    "movie_v141_runtime_gt_150": {
+      "title": "Two and a Half Hours? That's a Warm-Up",
+      "desc": "You watched a film longer than two and a half hours and barely looked at the clock. Almost. People usually call these 'serious cinema' and the ones who watch them 'people with opinions'. You're one of them now."
+    },
+    "movie_v141_runtime_gt_300": {
+      "title": "Five Hours Is Just a Warm-Up",
+      "desc": "A film longer than five hours and you watched it all the way through. You managed dinner, a nap and another round of hunger in between. You've stopped asking friends how long a film is — you ask whether one night is enough."
+    },
+    "movie_v141_runtime_lt_60": {
+      "title": "Done in Under an Hour",
+      "desc": "A feature film shorter than one hour. Perfect for an evening when you're too tired for anything serious. You even wondered for a second if you'd accidentally watched an episode — nope, whole movie. Quick, cheap, no bloated intro."
+    },
+    "movie_v141_year_lt_1980": {
+      "title": "Before the VHS Era",
+      "desc": "Watch a film made before 1980. You don't need to tell your friends you're 'into old cinema' — they'll figure it out from your new catchphrase: 'they don't make them like this anymore.'"
+    },
+    "movie_v141_daily_3": {
+      "title": "Three Screenings in a Row",
+      "desc": "Three films in one day. In the morning you still had plans for your life; by evening you can't remember what day it is. But you've got three endings fused into one in your head and a slight guilt towards your own eyesight."
+    },
+    "movie_v141_daily_8": {
+      "title": "Eight in a Day Is a Shift",
+      "desc": "Eight films in one day. By evening you're speaking in quotes and can't remember where the real world is. In the mirror: someone who didn't sleep but did watch. Don't do this to yourself. Or do, but at least on a day off."
+    },
+    "movie_v141_rewatch_5": {
+      "title": "Rewatch Number Five",
+      "desc": "Five rewatch entries on your film diary. You revisit favourites more often than you brush your teeth, and that's not a figure of speech. At least you know exactly what Friday evening holds: the same thing as last Friday. And you like it."
+    },
+    "movie_v141_rewatch_25": {
+      "title": "Twenty-Five Rewatches",
+      "desc": "Twenty-five rewatches and you're still finding new details in your favourites. Or you just forgot what they were about and are genuinely surprised. A rewatch is when you know exactly how it ends and still get invested."
+    },
+    "anime_v141_steins_gate_kongroo": {
+      "title": "El Psy Kongroo",
+      "desc": "A self-proclaimed mad scientist cooks bananas in a microwave and accidentally invents time travel. Now you're muttering 'El Psy Kongroo' at strangers and praying nobody sends your old texts back in time. Too late. They're already sent."
+    },
+    "anime_v141_code_geass_yes_lord": {
+      "title": "Yes, My Lord",
+      "desc": "A schoolboy gets a hypnotic eye and starts sorting the world into people who do his bidding and people who don't. After this, your polite request to do the dishes sounds pathetic. You're one step from bowing and saying 'Yes, my lord!'"
+    },
+    "anime_v141_aot_basement": {
+      "title": "No Basement Allowed",
+      "desc": "Humanity hides behind a giant wall while the biggest secret in the world just sits there, in a basement. Now you know a house key is never just a key — it's plot. And no, you're not allowed in the basement."
+    },
+    "anime_v141_frieren_fifty_years": {
+      "title": "Sorry, Did I Miss Fifty Years?",
+      "desc": "An elf loses track of time while the humans around her grow old, have grandchildren and die. You've started hoarding useless spells and appreciating the little things. Fifty years? Barely a weekend."
+    },
+    "anime_v141_solo_leveling_arise": {
+      "title": "Arise.",
+      "desc": "The weakest hunter gets a cheat-code system and starts grinding solo. Now every attempt to 'just play for the evening' turns into a ten-hour quest. Get up — your daily quests aren't done."
+    },
+    "anime_v141_spy_family_heh": {
+      "title": "Hey, Anya!",
+      "desc": "A spy, a hired killer and a telepath fake the perfect family — and turn out to be the most functional people in the show. You've started making Anya's smug face whenever you overhear gossip. Just say 'heh' — nobody will notice."
+    },
+    "anime_v141_oshi_no_ko_stars": {
+      "title": "Starry Eyes",
+      "desc": "Twins with stars for eyes, and an idol industry that slowly turns into a crime drama. You came for the pop idols and got a lecture on how people break under stage lights. So — you a fan now?"
+    },
+    "anime_v141_dandadan_turbo_granny": {
+      "title": "Turbo Granny's on Line One",
+      "desc": "A boy believes in aliens, a girl believes in ghosts — and both turn out to be right. Your idea of grandmas will never be the same: any of them could have a turbo mode. Maybe stop laughing at the occult forums now."
+    },
+    "anime_v141_blue_lock_egoist": {
+      "title": "Egoist with a Ball",
+      "desc": "Three hundred strikers locked up together to prove who's hungriest for a goal. After this your idea of teamwork is clear: you score, everyone else runs. A goalkeeper? Never heard of him."
+    },
+    "anime_v141_mob_psycho_percent": {
+      "title": "One Hundred Percent",
+      "desc": "The most powerful psychic on Earth can't talk to girls and works part-time for a con man. Soon your anxiety will have a percentage counter too. You're at about seventy right now. Hold on."
+    },
+    "anime_v141_fate_zero_grail": {
+      "title": "The Cup Overfloweth With Trauma",
+      "desc": "Seven mages summon ancient heroes and squabble over one golden cup while everybody around them suffers for no reason. By the finale you realize nobody needs to win — except your need to finish the show. Your cup of patience runneth over too."
+    },
+    "anime_v141_overlord_skeleton": {
+      "title": "Skeleton in a Black Robe",
+      "desc": "An office drone gets stuck as a skeleton overlord and decides he might as well be the villain now. His servants will do anything; he just wants to be left alone. You now introduce yourself as Ainz Ooal Gown and hope nobody checks."
+    },
+    "anime_v141_erased_cocoa": {
+      "title": "Five Minutes Before the Murder",
+      "desc": "A grown man jumps back to his school days to save his classmates and gets it right — except when he doesn't. The hot cocoa in the snow scene will stay with you longer than you'd like. This time it'll be different. Maybe."
+    },
+    "anime_v141_vinland_enemies": {
+      "title": "I Have No Enemies",
+      "desc": "A kid sets out to avenge his father and ends up learning not to avenge anyone at all. It's a show about Vikings, yet it's really about not devouring yourself from the inside. You now say 'I have no enemies' — with your fists clenched."
+    },
+    "anime_v141_edgerunners_house": {
+      "title": "I Really Want to Stay at Your House",
+      "desc": "A street kid becomes an edgerunner chasing a dream about the moon, then the ending plays a song that tears you clean in half. You'll never hear it the same way again. And you'll never look at the moon without a lump in your throat."
+    },
+    "anime_v141_onepiece_100": {
+      "title": "One Hundred, Still Sailing",
+      "desc": "One hundred episodes of One Piece is roughly forty hours — you're not even through the first stretch. You're not a pirate yet, just a very stubborn viewer with a generous supply of patience. And there's a lot more where that came from."
+    },
+    "anime_v141_onepiece_500": {
+      "title": "Five Hundred and Still No Treasure",
+      "desc": "Five hundred episodes down. You've lost count of how many flashbacks made you cry, how many ships sank and how many times the crew almost died. One thing you know for sure: the finale is still light years away."
+    },
+    "anime_v141_onepiece_1500": {
+      "title": "1,500 Episodes. You Serious?",
+      "desc": "One thousand five hundred episodes. You've spent more time on this than some people spend on a degree, and you don't even get a diploma. But you've got a beloved crew and a growing suspicion that the One Piece isn't treasure at all. Next stop: two thousand."
+    },
+    "anime_v141_onepiece_2000": {
+      "title": "Two Thousand Episodes, No Treasure Yet",
+      "desc": "Two thousand episodes is around forty days of pure viewing time. You could have earned a captain's licence by now, but at least you know the important part: it's the crew, not the treasure. You're still waiting for the treasure, though."
+    },
+    "anime_v141_conan_100": {
+      "title": "Fell Asleep, Solved It Again",
+      "desc": "One hundred episodes: a hundred murders, a hundred tricks and one boy who still refuses to grow up. You suspect the tranquilizer dart reloads itself and the criminals only kill so you can have a dramatic reveal. And where the hell is the antidote?"
+    },
+    "anime_v141_conan_500": {
+      "title": "Five Hundred Cases, Still in Grade School",
+      "desc": "Five hundred episodes of detective work: you can spot the killer from a silhouette now. Conan's still in grade school and your faith in humanity has already retired. But hey — what deduction!"
+    },
+    "anime_v141_conan_1000": {
+      "title": "A Thousand Cases, One Eternal Child",
+      "desc": "One thousand episodes. You've survived more deaths than the average graveyard, and he still hasn't grown an inch back. At least you now have a theory about everyone and a nagging feeling the Black Organization will be defeated before this anime ends."
+    },
+    "anime_v141_naruto_100": {
+      "title": "One Hundred Episodes and He's Still Yelling",
+      "desc": "One hundred episodes of Naruto. You've memorized his favourite 'Dattebayo!' and didn't notice when it slipped into your everyday speech. Chunin exams, the Village Hidden in the Leaves, and two hundred filler episodes await. You're hooked. Admit it."
+    },
+    "anime_v141_bleach_100": {
+      "title": "Say the Bankai Name Already",
+      "desc": "One hundred episodes of Bleach: swords talk, spirits board the ship and you still can't pronounce the name of his bankai. Your credit card is no less loyal to you than Aizen. Hang in there."
+    },
+    "anime_v141_gintama_100": {
+      "title": "Hard to Be Serious When Everyone's an Idiot",
+      "desc": "One hundred episodes of Gintama. You came for samurai and serious fights; you got parodies, toilet humour and a lunatic with a wooden sword. Now every drama in your life seems insufficiently absurd. And this is only the beginning."
+    },
+    "anime_v141_black_clover_100": {
+      "title": "Asta, Can You Ever Shut Up?",
+      "desc": "One hundred episodes of Black Clover and you're used to the protagonist never shutting up. 'I'm gonna be the Wizard King!' he yells while you quietly turn the volume down. Your ears are ringing, but you're still watching. Magic, huh."
+    },
+    "anime_v141_shinchan_500": {
+      "title": "Five Hundred Episodes of a Five-Year-Old",
+      "desc": "Five hundred episodes of Crayon Shin-chan and you've accepted that five-year-old Shinnosuke is never growing up. He's still trashing the house and flashing his bum, and you're still watching. Which of you is the child is a rhetorical question."
+    },
+    "anime_v141_pokemon_100": {
+      "title": "Pokémon, I Choose You... Again",
+      "desc": "One hundred episodes of Ash in his cap and Pikachu refusing to give up. You now understand why Team Rocket keeps losing: it's just not their fate. Same as your fate to stop watching. And yes, that electric mouse is still cuter than you."
+    },
+    "anime_v141_anime_count_1": {
+      "title": "Anime for Normal People",
+      "desc": "One title in your library. You're still sure you'll watch one anime and stop. That's exactly how the road starts — the one nobody ever leaves. Welcome to the club. They say there's no way back."
+    },
+    "anime_v141_anime_count_3": {
+      "title": "Three Shows, Totally in Control",
+      "desc": "Three anime in your library. You already know what an opening is, and you probably skip it. You can stop anytime for now, right? Right?"
+    },
+    "anime_v141_anime_count_5": {
+      "title": "Five In, Openings Skipped",
+      "desc": "Five anime in your library. You skip the opening automatically to 'get to the story' and then hear it in your head all day. At least you admit it's anime now. Progress."
+    },
+    "anime_v141_anime_count_12": {
+      "title": "Twelve Shows, Same Face",
+      "desc": "Twelve anime. You've started noticing half the heroes have the same hairstyle and half the voices belong to the same person. You keep watching anyway. Openings? Skipped by now, obviously."
+    },
+    "anime_v141_anime_count_20": {
+      "title": "Twenty — You're in the Loop",
+      "desc": "Twenty anime in your library. You get the 'I'll watch it later' jokes and know 'season' can mean twelve episodes or three hundred. You still haven't stopped skipping openings. Well, almost."
+    },
+    "anime_v141_anime_count_30": {
+      "title": "Thirty Titles — Now You Argue About Taste",
+      "desc": "Thirty anime. You've got a personal top and you've already fallen out with half the chat over it. Openings still get skipped, but you know which episode is filler. An enlightened being."
+    },
+    "anime_v141_anime_count_75": {
+      "title": "Seventy-Five. It's Not a Hobby Anymore",
+      "desc": "Seventy-five anime in the library. You've stopped calling it a hobby and just say 'eh, I watch stuff'. Openings get skipped on autopilot, you can smell filler from a mile away, and friends come to you for recommendations. You just don't remember what the first ten were about."
+    },
+    "anime_v141_anime_count_100": {
+      "title": "One Hundred Titles — You're the Sensei Now",
+      "desc": "One hundred anime in your library. You're no longer just a viewer; you're a walking encyclopedia with half the entries marked 'watch later'. You've learned to skip openings, filler and entire seasons, but you've never learned to give up."
+    },
+    "anime_v141_anime_count_250": {
+      "title": "Two Hundred and Fifty — That's a Lifestyle",
+      "desc": "Two hundred and fifty anime in your library. You've seen so many school festivals you could host your own. The 'watch later' list is no longer a list; it's a budget line. And yes, you still skip the opening."
+    },
+    "anime_v141_anime_completed_1": {
+      "title": "First Show Ever Completed",
+      "desc": "One anime watched to the end. The hardest part is the first one — after that, a second 'accidentally' appears. You're not an anime fan yet, but the seed has landed in fertile soil. You'll be needing a bigger shelf soon."
+    },
+    "anime_v141_anime_completed_5": {
+      "title": "Five Completed. It's a Collection Now",
+      "desc": "Five anime done. You know a final episode can be either perfect or 'well, the season isn't the last one'. You're still counting how many you've watched rather than regretting the time spent. That won't last."
+    },
+    "anime_v141_anime_completed_10": {
+      "title": "Ten Finales, One Obsession",
+      "desc": "Ten anime watched to the end. You've got a private pantheon of titles you recommend to literally everyone, colleagues included. You can tell shonen from shojo now and you sheepishly hide the last show you watched from your coworkers. You won't be able to stop, and you know it."
+    },
+    "anime_v141_anime_completed_25": {
+      "title": "Twenty-Five Completed — You Know the Tropes",
+      "desc": "Twenty-five completed shows. You can tell a tsundere from a yandere and hold your own in a conversation about whose opening is better. You still skip openings, but you've got opinions about them."
+    },
+    "anime_v141_anime_completed_50": {
+      "title": "Fifty Completed, Still Recommending",
+      "desc": "Fifty anime watched. You could open an anime club by now, but for now you just hand out recommendations in chat. Half of them are 'watch it later', and you know exactly what that means. You've been meaning to watch half your own list for ages."
+    },
+    "anime_v141_anime_completed_100": {
+      "title": "One Hundred Titles Completed",
+      "desc": "One hundred anime watched to the credits. This is no longer a pastime; it's a second way of life. You've got an answer ready for 'anime is for kids' and a recommendation for every taste. And yes, you still skip the opening."
+    },
+    "anime_v141_anime_completed_200": {
+      "title": "Two Hundred Completed — A Walking Encyclopedia",
+      "desc": "Two hundred anime finished. You could lecture on the history of the medium, but you'd rather sit in chat insisting 'they drew it better back in the day'. Openings, by the way, still get skipped. Some things never change."
+    },
+    "anime_v141_anime_completed_365": {
+      "title": "Three Hundred and Sixty-Five. One a Day",
+      "desc": "Three hundred and sixty-five completed anime. One title a day would take you exactly a year. You didn't do that — you just lived in it. Your life now runs by seasons, and your calendar by release dates."
+    },
+    "anime_v141_anime_episodes_100": {
+      "title": "First Hundred Episodes",
+      "desc": "One hundred anime episodes watched. You're still at the start: you've only just run out of familiar titles, and the 'later' list is already swelling. Thousands of episodes await. Rest while you can."
+    },
+    "anime_v141_anime_episodes_1000": {
+      "title": "One Thousand Episodes, No Skipping (Except Openings)",
+      "desc": "One thousand anime episodes. That's not 'one anime for the evening' anymore — that's proper work experience. You hear openings in your sleep even when you skip them. Maybe you should go outside. At least once a season."
+    },
+    "anime_v141_anime_episodes_5000": {
+      "title": "Five Thousand Episodes — You Are the Opening Now",
+      "desc": "Five thousand episodes watched. You stopped counting them long ago — they count you. You could have learned Japanese in that time, but why bother when you already understand 'sugoi' without subtitles? You're not a viewer. You're part of the industry."
+    },
+    "anime_v141_anime_episodes_10000": {
+      "title": "Ten Thousand Episodes — A Season-Long Life",
+      "desc": "Ten thousand anime episodes. That's roughly how many hours you've spent inside other people's lives while yours walked on by. But you've got beloved characters, soundtracks and the firm feeling that the next show will change everything. It will. For a while."
+    },
+    "anime_v141_anime_episodes_20000": {
+      "title": "Twenty Thousand Episodes — You Are Broadcast",
+      "desc": "Twenty thousand episodes. Played back to back without sleep, that's about a year of continuous viewing. You could have learned several languages; instead you know who Goku is and what Light was doing in episode thirty-seven. You're not an anime fan. You're an era."
+    }
   }
 }

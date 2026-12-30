@@ -7,6 +7,7 @@
   import { onMount } from 'svelte';
   import { invoke } from '@tauri-apps/api/core';
   import { listen } from '@tauri-apps/api/event';
+  import { getCurrentWindow } from '@tauri-apps/api/window';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
@@ -24,6 +25,7 @@
 
   import AboutModal from '$lib/components/AboutModal.svelte';
   import SupportModal from '$lib/components/SupportModal.svelte';
+  import TitleBar from '$lib/components/TitleBar.svelte';
   import AchievementToast, { type ToastData } from '$lib/components/AchievementToast.svelte';
   import ZhVpnWarning from '$lib/components/ZhVpnWarning.svelte';
 
@@ -34,6 +36,7 @@
   let translating = $state(false);
   let sidebarOpen = $state(false);
   let showZhVpnWarning = $state(false);
+  let customTitlebar = $state(false);
 
   type SyncToast = {
     kind: 'done' | 'pairing';
@@ -76,6 +79,22 @@
 
   onMount(() => {
     settings.init();
+
+    // Windows: replace the stock Win32 titlebar with our black one. Native
+    // decorations are removed only after the webview is alive, so a slow
+    // start never leaves the user with an uncontrollable window.
+    if ('__TAURI_INTERNALS__' in window && /Windows/i.test(navigator.userAgent)) {
+      (async () => {
+        try {
+          const win = getCurrentWindow();
+          await win.setDecorations(false);
+          await win.setShadow(true);
+          customTitlebar = true;
+        } catch (e) {
+          console.warn('Custom Windows titlebar unavailable, keeping native decorations:', e);
+        }
+      })();
+    }
 
     const initLocale = localStorage.getItem('35mm-locale')
       || (navigator.language.toLowerCase().startsWith('zh') ? 'zh-CN' : '');
@@ -216,7 +235,11 @@
     <span class="text-zinc-500">Loading...</span>
   </div>
 {:then}
-  <div class="min-h-screen bg-ink text-zinc-100 flex">
+  <div class="h-screen bg-ink text-zinc-100 flex flex-col overflow-hidden">
+    {#if customTitlebar}
+      <TitleBar />
+    {/if}
+    <div class="flex-1 min-h-0 flex overflow-hidden">
     {#if sidebarOpen}
       <div
         class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
@@ -269,7 +292,7 @@
       </div>
     </aside>
 
-    <main class="flex-1 overflow-auto min-w-0 flex flex-col h-screen">
+    <main class="flex-1 overflow-auto min-w-0 flex flex-col h-full">
       <header class="sticky top-0 z-10 bg-ink/80 backdrop-blur-sm border-b border-border px-3 md:px-8 py-3 md:py-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div class="flex items-center gap-2 md:gap-3">
           <button
@@ -316,6 +339,7 @@
         <slot />
       </div>
     </main>
+    </div>
   </div>
 
   {#if showAbout}

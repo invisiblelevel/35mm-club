@@ -66,10 +66,10 @@
       </p>
 
       <!-- Звезда на GitHub: бесплатный и очень полезный способ поддержки -->
-      <div class="mb-5 rounded-xl border border-gold/30 bg-gradient-to-br from-gold/15 via-surface to-surface p-4">
+      <div class="mb-5 rounded-xl border border-gold/30 bg-gradient-to-br from-gold/15 via-surface to-surface p-3.5">
         <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-lg bg-gradient-to-b from-gold to-gold-dark text-ink flex items-center justify-center shrink-0 shadow-lg shadow-gold/20">
-            <Star size={20} fill="currentColor" />
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-b from-gold to-gold-dark text-ink flex items-center justify-center shrink-0 shadow-lg shadow-gold/20">
+            <Star size={18} fill="currentColor" />
           </div>
           <div class="flex-1 min-w-0">
             <h2 class="font-display text-sm font-semibold text-zinc-100">
@@ -83,9 +83,9 @@
         <button
           type="button"
           onclick={() => openUrl(REPO_URL)}
-          class="mt-3 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-100 text-zinc-900 hover:bg-white active:scale-[0.98] text-sm font-semibold transition-all"
+          class="mt-3 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-b from-gold to-gold-dark hover:brightness-110 active:scale-[0.97] text-ink text-xs font-semibold transition-all shadow-sm shadow-gold/20"
         >
-          <ExternalLink size={16} />
+          <ExternalLink size={13} />
           {$t('support.star_button')}
         </button>
       </div>
